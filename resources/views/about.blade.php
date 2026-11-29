@@ -57,4 +57,18 @@
         </ul>
     </div>
 
+    @if ($experiences->isNotEmpty())
+        <div class="card">
+            <h2 class="card-title" style="margin-bottom: 1rem;">Pengalaman</h2>
+            @foreach ($experiences as $experience)
+                <div class="experience-entry">
+                    <div class="education-year">{{ $experience->period }}</div>
+                    <h3 class="card-title" style="font-size: 1rem;">{{ $experience->role }}</h3>
+                    <div class="card-subtitle">{{ $experience->organization }}</div>
+                    <p class="card-text">{{ $experience->description }}</p>
+                </div>
+            @endforeach
+        </div>
+    @endif
+
 @endsection

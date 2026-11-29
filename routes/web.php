@@ -3,6 +3,9 @@
 use App\Http\Controllers\ContactAdminController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EducationAdminController;
+use App\Http\Controllers\ExperienceAdminController;
+use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectGalleryController;
@@ -12,13 +15,9 @@ Route::get('/', function () {
     return view('home');
 })->name('home');
 
-Route::get('/about', function () {
-    return view('about');
-})->name('about');
+Route::get('/about', [PortfolioController::class, 'about'])->name('about');
 
-Route::get('/education', function () {
-    return view('education');
-})->name('education');
+Route::get('/education', [PortfolioController::class, 'education'])->name('education');
 
 Route::get('/contact', [ContactController::class, 'create'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])
@@ -39,9 +38,20 @@ Route::prefix('post')
     ->middleware(['auth', 'admin'])
     ->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+        Route::post('/cache/clear', [DashboardController::class, 'clearCache'])->name('cache.clear');
         Route::get('/projects', [ProjectController::class, 'adminIndex'])->name('projects');
         Route::get('/contacts', [ContactAdminController::class, 'index'])->name('contacts');
         Route::get('/contacts/{contact}', [ContactAdminController::class, 'show'])->name('contacts.show');
+
+        Route::get('/experiences', [ExperienceAdminController::class, 'index'])->name('experiences.index');
+        Route::post('/experiences', [ExperienceAdminController::class, 'store'])->name('experiences.store');
+        Route::put('/experiences/{experience}', [ExperienceAdminController::class, 'update'])->name('experiences.update');
+        Route::delete('/experiences/{experience}', [ExperienceAdminController::class, 'destroy'])->name('experiences.destroy');
+
+        Route::get('/educations', [EducationAdminController::class, 'index'])->name('educations.index');
+        Route::post('/educations', [EducationAdminController::class, 'store'])->name('educations.store');
+        Route::put('/educations/{education}', [EducationAdminController::class, 'update'])->name('educations.update');
+        Route::delete('/educations/{education}', [EducationAdminController::class, 'destroy'])->name('educations.destroy');
     });
 
 Route::middleware(['auth', 'admin'])->group(function () {
