@@ -262,4 +262,48 @@ class Pertemuan13Test extends TestCase
             ->assertViewHas('pendingJobs', 1)
             ->assertViewHas('failedJobs', 1);
     }
+
+    public function test_database_cache_driver_handles_cache_hit_with_serializable_classes_disabled(): void
+    {
+        config([
+            'cache.default' => 'database',
+            'cache.serializable_classes' => false,
+        ]);
+        Cache::forgetDriver('database');
+
+        Experience::create([
+            'role' => 'Laravel Engineer',
+            'organization' => 'UGM SV',
+            'period' => '2025 - 2026',
+            'description' => 'Mengelola caching database pada Laravel 13.',
+            'sort_order' => 1,
+        ]);
+
+        Education::create([
+            'institution' => 'Universitas Gadjah Mada',
+            'program' => 'D4 TRPL',
+            'period' => '2024 - Sekarang',
+            'description' => 'Pendidikan vokasi rekayasa perangkat lunak.',
+            'sort_order' => 1,
+        ]);
+
+        // 1st load (MISS) writes plain arrays to the database cache table
+        $this->get(route('about'))->assertOk()->assertSee('Laravel Engineer');
+        $this->get(route('education'))->assertOk()->assertSee('Universitas Gadjah Mada');
+
+        $this->assertTrue(Cache::store('database')->has('portfolio.experiences'));
+        $this->assertTrue(Cache::store('database')->has('portfolio.educations'));
+
+        // 2nd load (HIT) unserializes safely without HTTP 500 and with 0 table queries
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+        $this->get(route('about'))->assertOk()->assertSee('Laravel Engineer');
+        $this->get(route('education'))->assertOk()->assertSee('Universitas Gadjah Mada');
+
+        $tableQueries = collect(DB::getQueryLog())
+            ->filter(fn ($q) => str_contains($q['query'], '"experiences"') || str_contains($q['query'], '"educations"'))
+            ->count();
+
+        $this->assertSame(0, $tableQueries);
+    }
 }
