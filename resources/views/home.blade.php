@@ -9,38 +9,38 @@
                 <div>
                     <p class="hero-eyebrow">Haydar Istma Ulhaq / HQ.</p>
                     <h1 id="hero-heading" class="hero-display">
-                        Building backend systems and clean web applications.
+                        Halo, aku Haydar.
                     </h1>
                     <p class="hero-lead">
-                        Hey, I'm Haydar (Haqi), a Software Engineering Technology student at Universitas Gadjah Mada. I enjoy building things for the web with PHP, Laravel, and MySQL while growing toward full-stack development.
+                        Mahasiswa Teknologi Rekayasa Perangkat Lunak di Universitas Gadjah Mada yang suka membangun aplikasi web dan mendalami cara kerja software, terutama di sisi backend. Saat ini aku banyak bereksperimen dengan PHP, Laravel, MySQL, dan Kotlin sambil terus berkembang menuju Full-Stack Developer.
                     </p>
 
                     <div class="btn-group">
-                        <a href="{{ route('projects.index') }}" class="btn btn-lime">Explore Projects</a>
+                        <a href="{{ route('projects.index') }}" class="btn btn-lime">Lihat Projects</a>
                         <a href="{{ asset('files/Haydar-Istma-Ulhaq-CV.pdf') }}" target="_blank" rel="noopener" class="btn btn-dark-outline">Download CV</a>
                         <a href="{{ route('contact') }}" class="btn btn-dark-outline">Contact</a>
                     </div>
                 </div>
 
-                <aside class="hero-side" aria-label="Identity overview">
+                <aside class="hero-side" aria-label="Ringkasan identitas">
                     <div class="hero-monogram-plate">
                         <span class="hero-monogram">HQ<span style="color: var(--lime);">.</span></span>
                         <span class="micro-label">D4 TRPL &middot; UGM</span>
                     </div>
                     <p class="hero-side-text">
-                        Currently focusing on backend fundamentals, relational databases, REST APIs, caching, queues, and practical team web &amp; Android projects.
+                        Fokus belajarku saat ini mencakup fundamental backend, desain basis data relasional, REST API, Cache, Queue, serta kolaborasi proyek web dan Android di perkuliahan.
                     </p>
                     <div class="hero-quick-links">
                         <a href="https://github.com/istmaa" target="_blank" rel="noopener" class="hero-quick-link">GitHub</a>
                         <a href="mailto:ulhaqhaydar@gmail.com" class="hero-quick-link">Email</a>
-                        <a href="{{ route('about') }}" class="hero-quick-link">About Me</a>
+                        <a href="{{ route('about') }}" class="hero-quick-link">About</a>
                     </div>
                 </aside>
             </div>
 
             <div class="hero-meta-strip">
                 <div class="hero-meta-cell">
-                    <span class="micro-label">Location</span>
+                    <span class="micro-label">Domisili</span>
                     <span class="hero-meta-val">Yogyakarta, Indonesia</span>
                 </div>
                 <div class="hero-meta-cell">
@@ -48,8 +48,8 @@
                     <span class="hero-meta-val">Universitas Gadjah Mada</span>
                 </div>
                 <div class="hero-meta-cell">
-                    <span class="micro-label">Direction</span>
-                    <span class="hero-meta-val">Backend to Full-Stack</span>
+                    <span class="micro-label">Minat Utama</span>
+                    <span class="hero-meta-val">Backend &amp; Full-Stack Web</span>
                 </div>
                 <div class="hero-meta-cell">
                     <span class="micro-label">Core Stack</span>
@@ -66,16 +66,16 @@
                     <p class="micro-label">01 / Selected Work</p>
                     <h2 id="selected-projects-heading" class="section-title">Selected Projects</h2>
                     <p class="section-subtitle">
-                        Real coursework and team projects built with PHP, Laravel, Java, and Kotlin.
+                        Proyek kuliah dan kolaborasi tim yang pernah kukerjakan menggunakan PHP, Laravel, Java, dan Kotlin.
                     </p>
                 </div>
-                <a href="{{ route('projects.index') }}" class="btn btn-secondary">View All Projects</a>
+                <a href="{{ route('projects.index') }}" class="btn btn-secondary">Lihat Semua Projects</a>
             </div>
 
             @if ($featuredProjects->isEmpty())
                 <div class="card empty-state" data-reveal>
-                    <h3>No published projects yet</h3>
-                    <p class="card-text">Published projects will appear here automatically.</p>
+                    <h3>Belum ada proyek yang dipublikasikan</h3>
+                    <p class="card-text">Proyek berstatus published akan tampil di bagian ini secara otomatis.</p>
                 </div>
             @else
                 @php
@@ -106,9 +106,9 @@
                         </p>
 
                         <div class="btn-group" style="margin-top: 1.35rem;">
-                            <a href="{{ route('projects.show', $leadProject) }}" class="btn btn-primary btn-sm">View Details</a>
+                            <a href="{{ route('projects.show', $leadProject) }}" class="btn btn-primary btn-sm">View Project</a>
                             @if ($leadProject->repository_url)
-                                <a href="{{ $leadProject->repository_url }}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Repo</a>
+                                <a href="{{ $leadProject->repository_url }}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Repository</a>
                             @endif
                             @if ($leadProject->live_url)
                                 <a href="{{ $leadProject->live_url }}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Live Demo</a>
@@ -117,20 +117,22 @@
                     </div>
 
                     <div>
-                        @if ($leadProject->thumbnail)
-                            <a href="{{ route('projects.show', $leadProject) }}" style="display: block;">
+                        @if ($leadProject->thumbnailUrl())
+                            <a href="{{ route('projects.show', $leadProject) }}" style="display: block; overflow: hidden; border-radius: var(--radius-sm); border: 1px solid var(--line);">
                                 <img
-                                    src="{{ asset('storage/' . $leadProject->thumbnail) }}"
-                                    alt="{{ $leadProject->title }}"
+                                    src="{{ $leadProject->thumbnailUrl() }}"
+                                    alt="{{ $leadProject->coverAltText() }}"
                                     class="project-card-thumb"
-                                    style="border-radius: var(--radius-sm); border: 1px solid var(--line);"
                                 >
                             </a>
+                            @if ($leadProject->isIllustrativeCover())
+                                <p class="cover-caption">Ilustrasi sampul konseptual.</p>
+                            @endif
                         @else
                             <div class="project-plate project-plate-dark" style="border-radius: var(--radius-sm); height: 100%; min-height: 220px;">
                                 <div class="project-plate-top">
                                     <span class="project-plate-index">01</span>
-                                    <span class="project-plate-cat">{{ $leadProject->category?->name ?? 'Featured Project' }}</span>
+                                    <span class="project-plate-cat">{{ $leadProject->category?->name ?? 'Selected Work' }}</span>
                                 </div>
                                 <div class="project-plate-title" style="font-size: 1.55rem;">{{ $leadProject->title }}</div>
                             </div>
@@ -142,39 +144,52 @@
                     <div class="showcase-list">
                         @foreach ($secondaryProjects as $project)
                             <article class="showcase-item" data-reveal>
-                                <div class="showcase-item-head">
-                                    <span class="micro-label">0{{ $loop->iteration + 1 }} / {{ $project->category?->name ?? 'Project' }}</span>
-                                    @if ($project->project_type === 'planned')
-                                        <span class="badge-status badge-status-draft">In Planning</span>
-                                    @elseif ($project->project_type === 'actual')
-                                        <span class="tag tag-primary">{{ $project->technology ?: 'Project' }}</span>
-                                    @else
-                                        <span class="tag">Practice / Demo</span>
-                                    @endif
-                                </div>
+                                @if ($project->thumbnailUrl())
+                                    <a href="{{ route('projects.show', $project) }}" class="showcase-item-media" aria-label="Lihat detail {{ $project->title }}">
+                                        <img
+                                            src="{{ $project->thumbnailUrl() }}"
+                                            alt="{{ $project->coverAltText() }}"
+                                            class="showcase-item-thumb"
+                                            loading="lazy"
+                                        >
+                                    </a>
+                                @endif
 
-                                <h3 class="showcase-item-title">
-                                    <a href="{{ route('projects.show', $project) }}">{{ $project->title }}</a>
-                                </h3>
-
-                                <p class="showcase-item-desc">
-                                    {{ \Illuminate\Support\Str::limit($project->description, 175) }}
-                                </p>
-
-                                <div class="showcase-item-foot">
-                                    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-                                        @if ($project->technology && $project->project_type === 'planned')
-                                            <span class="tag">{{ $project->technology }}</span>
-                                        @endif
-                                        @if ($project->project_date)
-                                            <span class="project-date">{{ $project->project_date->format('M Y') }}</span>
+                                <div class="showcase-item-body">
+                                    <div class="showcase-item-head">
+                                        <span class="micro-label">0{{ $loop->iteration + 1 }} / {{ $project->category?->name ?? 'Project' }}</span>
+                                        @if ($project->project_type === 'planned')
+                                            <span class="badge-status badge-status-draft">In Planning</span>
+                                        @elseif ($project->project_type === 'actual')
+                                            <span class="tag tag-primary">{{ $project->technology ?: 'Selected Work' }}</span>
+                                        @else
+                                            <span class="tag">Practice &amp; Demo</span>
                                         @endif
                                     </div>
-                                    <div style="display: flex; align-items: center; gap: 0.85rem;">
-                                        @if ($project->repository_url)
-                                            <a href="{{ $project->repository_url }}" target="_blank" rel="noopener" class="text-link">GitHub</a>
-                                        @endif
-                                        <a href="{{ route('projects.show', $project) }}" class="text-link">Details</a>
+
+                                    <h3 class="showcase-item-title">
+                                        <a href="{{ route('projects.show', $project) }}">{{ $project->title }}</a>
+                                    </h3>
+
+                                    <p class="showcase-item-desc">
+                                        {{ \Illuminate\Support\Str::limit($project->description, 170) }}
+                                    </p>
+
+                                    <div class="showcase-item-foot">
+                                        <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                                            @if ($project->technology && $project->project_type === 'planned')
+                                                <span class="tag">{{ $project->technology }}</span>
+                                            @endif
+                                            @if ($project->project_date)
+                                                <span class="project-date">{{ $project->project_date->format('M Y') }}</span>
+                                            @endif
+                                        </div>
+                                        <div style="display: flex; align-items: center; gap: 0.85rem;">
+                                            @if ($project->repository_url)
+                                                <a href="{{ $project->repository_url }}" target="_blank" rel="noopener" class="text-link">GitHub</a>
+                                            @endif
+                                            <a href="{{ route('projects.show', $project) }}" class="text-link">View Project</a>
+                                        </div>
                                     </div>
                                 </div>
                             </article>
@@ -190,19 +205,19 @@
             <div class="split-layout" data-reveal>
                 <div>
                     <p class="micro-label">02 / Technical Skills</p>
-                    <h2 id="skills-heading" class="section-title">Tools I Work With</h2>
+                    <h2 id="skills-heading" class="section-title">Technical Skills</h2>
                     <p class="section-subtitle">
-                        Practical languages, frameworks, and tools used across web, database, and mobile coursework at UGM.
+                        Bahasa pemrograman, framework, dan perangkat yang biasa kugunakan dalam perkuliahan serta pengembangan proyek web dan mobile.
                     </p>
                     <div class="btn-group">
-                        <a href="{{ route('about') }}" class="btn btn-secondary">Read About Me</a>
+                        <a href="{{ route('about') }}" class="btn btn-secondary">Selengkapnya di About</a>
                     </div>
                 </div>
 
                 <div class="skills-matrix">
                     <div class="skill-group">
-                        <h3 class="skill-group-title">Languages</h3>
-                        <p class="skill-group-items">PHP, JavaScript, Java, Kotlin, Python (Basic)</p>
+                        <h3 class="skill-group-title">Bahasa Pemrograman</h3>
+                        <p class="skill-group-items">PHP, JavaScript, Java, Kotlin, Python (Dasar)</p>
                     </div>
                     <div class="skill-group">
                         <h3 class="skill-group-title">Web Development</h3>
@@ -213,7 +228,7 @@
                         <p class="skill-group-items">MySQL, phpMyAdmin, Kotlin, XML Layouts</p>
                     </div>
                     <div class="skill-group">
-                        <h3 class="skill-group-title">Tools &amp; Design</h3>
+                        <h3 class="skill-group-title">Tools &amp; Desain</h3>
                         <p class="skill-group-items">VS Code, Android Studio, Laragon, Git, GitHub, Figma</p>
                     </div>
                 </div>
@@ -226,12 +241,12 @@
             <div class="connect-grid" data-reveal>
                 <div>
                     <p class="hero-eyebrow">03 / Let's Connect</p>
-                    <h2 id="connect-heading" class="connect-title">Open to discussions, coursework collaborations, and feedback.</h2>
+                    <h2 id="connect-heading" class="connect-title">Tertarik berdiskusi soal proyek atau kolaborasi?</h2>
                     <p class="hero-lead">
-                        Reach out through the contact form or drop an email directly. Messages sent through the site are stored and tracked in the admin inbox.
+                        Silakan kirim pesan lewat halaman Contact atau langsung hubungi lewat email. Pesan yang masuk dari form tersimpan otomatis dan bisa dipantau dari panel Messages.
                     </p>
                     <div class="btn-group">
-                        <a href="{{ route('contact') }}" class="btn btn-lime">Open Contact Form</a>
+                        <a href="{{ route('contact') }}" class="btn btn-lime">Buka Form Contact</a>
                     </div>
                 </div>
 

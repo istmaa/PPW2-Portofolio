@@ -17,18 +17,18 @@
             <h1 class="page-title">{{ $project->title }}</h1>
             <p class="page-subtitle">
                 @if ($project->project_type === 'planned')
-                    Planned academic team project. Currently in the planning stage; implementation has not started.
+                    Rencana proyek tim akademik. Saat ini masih berada di tahap perencanaan dan belum masuk ke tahap implementasi.
                 @elseif ($project->project_type === 'actual')
-                    Academic project documentation, technology stack, and available links.
+                    Ringkasan proyek kuliah dan tim, stack teknologi yang digunakan, serta tautan repositori yang tersedia.
                 @else
-                    Practice and demo project entry kept in the catalog to demonstrate search, filtering, and REST API features.
+                    Entri katalog Practice &amp; Demo untuk menguji fitur pencarian, filter, sorting, pagination, dan REST API pada aplikasi ini.
                 @endif
             </p>
         </div>
 
         <div class="header-actions">
             @if ($project->repository_url)
-                <a href="{{ $project->repository_url }}" target="_blank" rel="noopener" class="btn btn-primary">GitHub Repo</a>
+                <a href="{{ $project->repository_url }}" target="_blank" rel="noopener" class="btn btn-primary">GitHub Repository</a>
             @endif
             @if ($project->live_url)
                 <a href="{{ $project->live_url }}" target="_blank" rel="noopener" class="btn btn-secondary">Live Demo</a>
@@ -44,15 +44,15 @@
     @endif
 
     <div class="project-detail-meta-bar">
-        <span>Type: <strong>{{ $project->typeLabel() }}</strong></span>
+        <span>Tipe: <strong>{{ $project->typeLabel() }}</strong></span>
         @if ($project->category)
-            <span>Category: <strong>{{ $project->category->name }}</strong></span>
+            <span>Kategori: <strong>{{ $project->category->name }}</strong></span>
         @endif
         @if ($project->technology)
             <span>Stack: <strong>{{ $project->technology }}</strong></span>
         @endif
         @if ($project->project_date)
-            <span>Date: <strong>{{ \Carbon\Carbon::parse($project->project_date)->format('d M Y') }}</strong></span>
+            <span>Tanggal: <strong>{{ \Carbon\Carbon::parse($project->project_date)->format('d M Y') }}</strong></span>
         @endif
         <span>
             Status:
@@ -62,18 +62,27 @@
         </span>
     </div>
 
-    @if ($project->thumbnail)
-        <div class="project-detail-hero">
+    @if ($project->thumbnailUrl())
+        <figure class="project-detail-hero">
             <img
-                src="{{ asset('storage/' . $project->thumbnail) }}"
-                alt="{{ $project->title }}"
+                src="{{ $project->thumbnailUrl() }}"
+                alt="{{ $project->coverAltText() }}"
                 class="project-detail-thumb"
             >
-        </div>
+            <figcaption class="cover-caption">
+                @if ($project->project_type === 'planned')
+                    Ilustrasi konsep tahap perencanaan (bukan tangkapan layar aplikasi jadi; implementasi belum dimulai).
+                @elseif ($project->isIllustrativeCover())
+                    Ilustrasi sampul konseptual untuk representasi tema proyek (bukan tangkapan layar antarmuka aplikasi jadi).
+                @else
+                    Tangkapan layar antarmuka asli proyek.
+                @endif
+            </figcaption>
+        </figure>
     @endif
 
     <section class="card" aria-labelledby="desc-heading">
-        <h2 id="desc-heading" class="card-title">Overview</h2>
+        <h2 id="desc-heading" class="card-title">Ringkasan Proyek</h2>
         <p class="card-text" style="white-space: pre-line; max-width: var(--reading-max);">{{ $project->description }}</p>
     </section>
 
@@ -84,17 +93,17 @@
     @if ($project->images->isNotEmpty() || $isAdmin)
         <section class="card" aria-labelledby="gallery-heading">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem;">
-                <h2 id="gallery-heading" class="card-title" style="margin: 0;">Project Gallery</h2>
+                <h2 id="gallery-heading" class="card-title" style="margin: 0;">Galeri Proyek</h2>
                 <span class="tag">{{ $project->images->count() }} Gambar</span>
             </div>
 
             @if ($isAdmin)
                 <div style="margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line);">
-                    <form action="{{ route('projects.gallery.store', $project) }}" method="POST" enctype="multipart/form-data" data-loading-text="Uploading...">
+                    <form action="{{ route('projects.gallery.store', $project) }}" method="POST" enctype="multipart/form-data" data-loading-text="Mengunggah gambar...">
                         @csrf
 
                         <div class="form-group">
-                            <label for="gallery_images" class="form-label">Upload Gallery Images</label>
+                            <label for="gallery_images" class="form-label">Unggah Gambar Galeri</label>
                             <input
                                 type="file"
                                 id="gallery_images"
@@ -105,7 +114,7 @@
                                 required
                             >
                             <small class="form-hint">
-                                Select one or more images (JPG, PNG, WEBP, max 4MB each, min 400x300 px).
+                                Pilih satu atau beberapa gambar (JPG, PNG, WEBP, maksimal 4MB per file, minimal 400x300 px).
                             </small>
 
                             @error('images')
@@ -117,7 +126,7 @@
                         </div>
 
                         <div class="btn-group" style="margin-top: 0.85rem;">
-                            <button type="submit" class="btn btn-primary btn-sm">Upload to Gallery</button>
+                            <button type="submit" class="btn btn-primary btn-sm">Unggah ke Galeri</button>
                         </div>
                     </form>
                 </div>
@@ -125,7 +134,7 @@
 
             @if ($project->images->isEmpty())
                 <div class="gallery-empty-box">
-                    <p style="margin: 0;">No gallery images uploaded for this project yet.</p>
+                    <p style="margin: 0;">Belum ada gambar tambahan pada galeri proyek ini.</p>
                 </div>
             @else
                 <div class="gallery-grid">
@@ -134,23 +143,23 @@
                             <a href="{{ asset('storage/' . $img->image) }}" target="_blank" rel="noopener">
                                 <img
                                     src="{{ asset('storage/' . $img->image) }}"
-                                    alt="{{ $img->caption ?: $project->title . ' screenshot ' . $loop->iteration }}"
+                                    alt="{{ $img->caption ?: 'Tangkapan layar ' . $project->title . ' #' . $loop->iteration }}"
                                     class="gallery-card-img"
                                     loading="lazy"
                                 >
                             </a>
                             <div class="gallery-card-body">
-                                <span class="gallery-card-num">Image #{{ $loop->iteration }}</span>
+                                <span class="gallery-card-num">Gambar #{{ $loop->iteration }}</span>
                                 @if ($isAdmin)
                                     <form
                                         action="{{ route('projects.gallery.destroy', [$project, $img]) }}"
                                         method="POST"
-                                        onsubmit="return confirm('Remove this image from the gallery?');"
+                                        onsubmit="return confirm('Hapus gambar ini dari galeri?');"
                                         style="margin: 0;"
                                     >
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                        <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
                                     </form>
                                 @endif
                             </div>
@@ -168,7 +177,7 @@
             <form
                 action="{{ route('projects.destroy', $project) }}"
                 method="POST"
-                onsubmit="return confirm('Move this project to Trash?');"
+                onsubmit="return confirm('Pindahkan proyek ini ke Trash?');"
                 style="margin: 0;"
             >
                 @csrf
@@ -176,7 +185,7 @@
                 <button type="submit" class="btn btn-danger">Hapus Project</button>
             </form>
 
-            <a href="{{ route('post.projects') }}" class="btn btn-secondary">Back to Admin Projects</a>
+            <a href="{{ route('post.projects') }}" class="btn btn-secondary">Kembali ke Admin Projects</a>
         </div>
     @endif
 @endsection

@@ -5,10 +5,10 @@
 @section('content')
     <div class="page-header page-header-action">
         <div>
-            <p class="micro-label">Archive &amp; Experiments</p>
+            <p class="micro-label">Selected Work &amp; Practice</p>
             <h1 class="page-title">Projects</h1>
             <p class="page-subtitle">
-                Selected academic and team projects come first, followed by practice and demo entries built for coursework testing.
+                Proyek kuliah dan kerja tim ditampilkan lebih dulu, diikuti katalog Practice &amp; Demo yang digunakan untuk menguji pencarian, filter, sorting, pagination, dan REST API.
             </p>
         </div>
 
@@ -29,7 +29,7 @@
         </div>
     @endif
 
-    <nav class="type-tabs" aria-label="Filter by project type">
+    <nav class="type-tabs" aria-label="Filter tipe proyek">
         <a href="{{ route('projects.index', array_filter(['search' => $search, 'technology' => $technology, 'category' => $category, 'sort' => $sort, 'per_page' => $perPage != 10 ? $perPage : null])) }}"
            class="type-tab {{ empty($type) ? 'active' : '' }}">
             All Projects
@@ -57,7 +57,7 @@
                     id="search"
                     name="search"
                     value="{{ $search }}"
-                    placeholder="Search title or description..."
+                    placeholder="Cari judul atau deskripsi proyek..."
                     class="form-control"
                 >
             </div>
@@ -66,7 +66,7 @@
                 <div class="filter-group filter-group-select">
                     <label for="category" class="filter-label">Category</label>
                     <select name="category" id="category" class="form-control" onchange="this.form.submit()">
-                        <option value="">All Categories</option>
+                        <option value="">Semua Kategori</option>
                         @foreach ($categories as $cat)
                             <option value="{{ $cat->slug }}" {{ $category === $cat->slug ? 'selected' : '' }}>
                                 {{ $cat->name }}
@@ -79,7 +79,7 @@
             <div class="filter-group filter-group-select">
                 <label for="technology" class="filter-label">Technology</label>
                 <select name="technology" id="technology" class="form-control" onchange="this.form.submit()">
-                    <option value="">All Stack</option>
+                    <option value="">Semua Stack</option>
                     @foreach ($technologies as $tech)
                         <option value="{{ $tech }}" {{ $technology === $tech ? 'selected' : '' }}>
                             {{ $tech }}
@@ -91,14 +91,14 @@
             <div class="filter-group filter-group-select">
                 <label for="sort" class="filter-label">Sort</label>
                 <select name="sort" id="sort" class="form-control" onchange="this.form.submit()">
-                    <option value="" {{ empty($sort) ? 'selected' : '' }}>Featured First</option>
-                    <option value="newest" {{ $sort === 'newest' ? 'selected' : '' }}>Newest Date</option>
-                    <option value="oldest" {{ $sort === 'oldest' ? 'selected' : '' }}>Oldest Date</option>
+                    <option value="" {{ empty($sort) ? 'selected' : '' }}>Utamakan Selected Work</option>
+                    <option value="newest" {{ $sort === 'newest' ? 'selected' : '' }}>Tanggal Terbaru</option>
+                    <option value="oldest" {{ $sort === 'oldest' ? 'selected' : '' }}>Tanggal Terlama</option>
                 </select>
             </div>
 
             <div class="filter-group filter-group-sm">
-                <label for="per_page" class="filter-label">Per Page</label>
+                <label for="per_page" class="filter-label">Per Halaman</label>
                 <select name="per_page" id="per_page" class="form-control" onchange="this.form.submit()">
                     <option value="5" {{ $perPage == 5 ? 'selected' : '' }}>5</option>
                     <option value="10" {{ $perPage == 10 ? 'selected' : '' }}>10</option>
@@ -107,7 +107,7 @@
             </div>
 
             <div class="filter-actions">
-                <button type="submit" class="btn btn-primary">Search</button>
+                <button type="submit" class="btn btn-primary">Cari</button>
                 @if ($search || $technology || $category || $type || $sort || $perPage != 10)
                     <a href="{{ route('projects.index') }}" class="btn btn-secondary">Reset</a>
                 @endif
@@ -137,7 +137,7 @@
                 <a href="{{ route('projects.index') }}" class="btn btn-secondary">Reset Pencarian</a>
             @else
                 <p class="card-text">
-                    No projects match the current filter combination.
+                    Belum ada proyek yang cocok dengan kombinasi filter yang dipilih.
                 </p>
                 <a href="{{ route('projects.index') }}" class="btn btn-primary">Reset Filter</a>
             @endif
@@ -148,13 +148,14 @@
                 @php
                     $runningNumber = $projects->firstItem() + $loop->index;
                     $isReal = in_array($project->project_type, ['actual', 'planned'], true);
+                    $thumbUrl = $project->thumbnailUrl();
                 @endphp
                 <article class="project-item {{ $isReal ? 'project-item-actual' : '' }}" data-reveal>
-                    <a href="{{ route('projects.show', $project) }}" class="project-card-media-link" aria-label="Open details for {{ $project->title }}">
-                        @if ($project->thumbnail)
+                    <a href="{{ route('projects.show', $project) }}" class="project-card-media-link" aria-label="Buka detail {{ $project->title }}">
+                        @if ($thumbUrl)
                             <img
-                                src="{{ asset('storage/' . $project->thumbnail) }}"
-                                alt="{{ $project->title }}"
+                                src="{{ $thumbUrl }}"
+                                alt="{{ $project->coverAltText() }}"
                                 class="project-card-thumb"
                                 loading="lazy"
                             >
@@ -178,7 +179,7 @@
                                 @elseif ($project->project_type === 'actual')
                                     <span class="tag tag-dark">Selected Work</span>
                                 @else
-                                    <span class="tag">Practice / Demo</span>
+                                    <span class="tag">Practice &amp; Demo</span>
                                 @endif
                                 @if ($project->technology)
                                     <span class="tag tag-primary">{{ $project->technology }}</span>
@@ -208,9 +209,9 @@
                                     <a href="{{ $project->repository_url }}" target="_blank" rel="noopener" class="text-link">GitHub</a>
                                 @endif
                                 @if ($project->live_url)
-                                    <a href="{{ $project->live_url }}" target="_blank" rel="noopener" class="text-link">Live</a>
+                                    <a href="{{ $project->live_url }}" target="_blank" rel="noopener" class="text-link">Live Demo</a>
                                 @endif
-                                <a href="{{ route('projects.show', $project) }}" class="text-link">Details</a>
+                                <a href="{{ route('projects.show', $project) }}" class="text-link">View Project</a>
                             </div>
                         </div>
                     </div>

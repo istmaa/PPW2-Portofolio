@@ -13,19 +13,19 @@
 
     <div class="page-header page-header-action">
         <div>
-            <p class="micro-label">Academic History</p>
+            <p class="micro-label">Education</p>
             <h1 class="page-title">Education</h1>
-            <p class="page-subtitle">Formal education and relevant software engineering coursework.</p>
+            <p class="page-subtitle">Riwayat pendidikan formal dan mata kuliah inti rekayasa perangkat lunak yang sedang ditempuh.</p>
         </div>
         <div class="header-actions">
-            <a href="{{ route('about') }}" class="btn btn-secondary">Back to About</a>
+            <a href="{{ route('about') }}" class="btn btn-secondary">Kembali ke About</a>
         </div>
     </div>
 
     @if ($educations->isEmpty())
         <div class="card empty-state">
-            <h2>No education records yet</h2>
-            <p class="card-text">Education records added in the admin panel will appear here.</p>
+            <h2>Belum ada data Education</h2>
+            <p class="card-text">Riwayat pendidikan yang ditambahkan melalui panel admin akan ditampilkan di halaman ini.</p>
         </div>
     @else
         <div class="card" data-reveal>

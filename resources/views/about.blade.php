@@ -5,10 +5,10 @@
 @section('content')
     <div class="page-header page-header-action">
         <div>
-            <p class="micro-label">About Me</p>
+            <p class="micro-label">About</p>
             <h1 class="page-title">Haydar Istma Ulhaq (HQ)</h1>
             <p class="page-subtitle">
-                Software Engineering Technology student at Universitas Gadjah Mada, based in Yogyakarta.
+                Mahasiswa Sarjana Terapan Teknologi Rekayasa Perangkat Lunak (D4 TRPL) di Universitas Gadjah Mada, berdomisili di Yogyakarta.
             </p>
         </div>
 
@@ -21,19 +21,19 @@
 
     <section class="split-layout" style="margin-bottom: 3.5rem;" data-reveal aria-labelledby="intro-heading">
         <div>
-            <p class="micro-label">Background</p>
-            <h2 id="intro-heading" class="section-title" style="font-size: 1.65rem;">Who I Am</h2>
+            <p class="micro-label">Perkenalan</p>
+            <h2 id="intro-heading" class="section-title" style="font-size: 1.65rem;">Tentang Aku</h2>
         </div>
 
         <div class="prose-block">
             <p>
-                I'm Haydar, often called Haqi or HQ, currently pursuing an Applied Bachelor's Degree in Software Engineering Technology (D4 TRPL) at Universitas Gadjah Mada.
+                Halo, aku Haydar (biasa dipanggil Haqi atau HQ). Saat ini aku sedang menempuh pendidikan Sarjana Terapan Teknologi Rekayasa Perangkat Lunak di Sekolah Vokasi Universitas Gadjah Mada.
             </p>
             <p>
-                Most of my recent hands-on work comes from coursework and academic team projects across web and mobile development. I am especially interested in backend development using PHP, Laravel, and MySQL, and I'm steadily building the frontend and system-design habits needed to work as a Full-Stack Developer.
+                Sebagian besar pengalaman ngodingku berangkat dari proyek perkuliahan dan kolaborasi tim, baik di pengembangan web maupun dasar aplikasi Android. Ketertarikanku paling besar ada di sisi backend menggunakan PHP, Laravel, dan MySQL, sambil terus melatih kemampuan frontend agar kelak bisa berkembang penuh sebagai Full-Stack Developer.
             </p>
             <p>
-                I care about writing code that is straightforward to read, testing critical flows rather than guessing, and learning from real collaboration with teammates.
+                Dalam membangun aplikasi, aku lebih suka menulis kode yang rapi, mudah dibaca ulang, dan benar-benar diuji alurnya ketimbang membuat struktur yang terlalu rumit tanpa alasan jelas.
             </p>
         </div>
     </section>
@@ -46,19 +46,19 @@
 
         <div class="skills-matrix">
             <div class="skill-group">
-                <h3 class="skill-group-title">Programming Languages</h3>
-                <p class="skill-group-items">PHP, JavaScript, Java, Kotlin, Python (Basic)</p>
+                <h3 class="skill-group-title">Bahasa Pemrograman</h3>
+                <p class="skill-group-items">PHP, JavaScript, Java, Kotlin, Python (Dasar)</p>
             </div>
             <div class="skill-group">
                 <h3 class="skill-group-title">Web Development</h3>
-                <p class="skill-group-items">HTML, CSS, PHP Native, Laravel, Blade</p>
+                <p class="skill-group-items">HTML, CSS, PHP Native, Laravel, Blade, REST API</p>
             </div>
             <div class="skill-group">
                 <h3 class="skill-group-title">Database &amp; Mobile</h3>
                 <p class="skill-group-items">MySQL, phpMyAdmin, Kotlin, XML Layouts</p>
             </div>
             <div class="skill-group">
-                <h3 class="skill-group-title">Tools &amp; Design</h3>
+                <h3 class="skill-group-title">Tools &amp; Desain</h3>
                 <p class="skill-group-items">Visual Studio Code, Android Studio, Laragon, Git, GitHub, Figma</p>
             </div>
         </div>
@@ -67,15 +67,15 @@
     <section class="split-layout" style="padding-top: 2.75rem; border-top: 1px solid var(--line); margin-bottom: 3.5rem;" data-reveal aria-labelledby="experience-heading">
         <div>
             <p class="micro-label">Experience</p>
-            <h2 id="experience-heading" class="section-title" style="font-size: 1.65rem;">Organizations &amp; Activities</h2>
-            <p class="section-subtitle">Student organizations and collaborative communities I have been part of.</p>
+            <h2 id="experience-heading" class="section-title" style="font-size: 1.65rem;">Organisasi &amp; Aktivitas</h2>
+            <p class="section-subtitle">Pengalaman organisasi mahasiswa dan sekolah yang ikut melatih kerja tim serta manajemen kegiatan.</p>
         </div>
 
         <div>
             @if ($experiences->isEmpty())
                 <div class="card empty-state">
-                    <h3>No experience entries yet</h3>
-                    <p class="card-text">Entries added from the admin panel will appear here.</p>
+                    <h3>Belum ada data Experience</h3>
+                    <p class="card-text">Data pengalaman yang ditambahkan lewat panel admin akan muncul di bagian ini.</p>
                 </div>
             @else
                 <ol class="timeline">
@@ -97,17 +97,17 @@
     <section class="split-layout" style="padding-top: 2.75rem; border-top: 1px solid var(--line);" data-reveal aria-labelledby="about-education-heading">
         <div>
             <p class="micro-label">Education</p>
-            <h2 id="about-education-heading" class="section-title" style="font-size: 1.65rem;">Academic Path</h2>
+            <h2 id="about-education-heading" class="section-title" style="font-size: 1.65rem;">Riwayat Pendidikan</h2>
             <div style="margin-top: 0.85rem;">
-                <a href="{{ route('education') }}" class="text-link">View standalone education page</a>
+                <a href="{{ route('education') }}" class="text-link">Lihat halaman Education lengkap</a>
             </div>
         </div>
 
         <div>
             @if ($educations->isEmpty())
                 <div class="card empty-state">
-                    <h3>No education entries yet</h3>
-                    <p class="card-text">Education history added in the admin panel will appear here.</p>
+                    <h3>Belum ada data Education</h3>
+                    <p class="card-text">Riwayat pendidikan yang ditambahkan lewat panel admin akan muncul di sini.</p>
                 </div>
             @else
                 <ol class="timeline">
