@@ -5,7 +5,7 @@
 @section('content')
     <div class="page-header page-header-action">
         <div>
-            <p class="micro-label">Settings</p>
+            <p class="micro-label">Akun</p>
             <h1 class="page-title">Profil Saya</h1>
             <p class="page-subtitle">Informasi sesi aktif dan peran akun yang sedang digunakan.</p>
         </div>

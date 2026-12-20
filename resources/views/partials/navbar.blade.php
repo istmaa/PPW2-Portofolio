@@ -4,7 +4,7 @@
 
 <header class="site-header {{ $isDarkHeader ? 'site-header-dark surface-dark' : '' }}">
     <div class="nav-container">
-        <a href="{{ route('home') }}" class="site-brand" aria-label="HQ. Home">HQ<span class="site-brand-dot">.</span></a>
+        <a href="{{ route('home') }}" class="site-brand" aria-label="HQ Home">HQ</a>
 
         <button
             type="button"

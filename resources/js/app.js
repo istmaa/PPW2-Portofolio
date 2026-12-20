@@ -88,4 +88,32 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // 5. Subtle one-shot typing reveal for homepage greeting (zero CLS, reduced-motion safe)
+    const typingContainers = document.querySelectorAll('[data-typing-text]');
+    typingContainers.forEach((container) => {
+        const fullText = container.getAttribute('data-typing-text') || '';
+        const liveEl = container.querySelector('.typing-live');
+        if (!fullText || !liveEl || prefersReduced) {
+            return;
+        }
+
+        container.classList.add('is-typing');
+        liveEl.textContent = '';
+
+        let index = 0;
+        const stepMs = 52;
+        const tick = () => {
+            index += 1;
+            liveEl.textContent = fullText.slice(0, index);
+            if (index < fullText.length) {
+                window.setTimeout(tick, stepMs);
+            } else {
+                container.classList.remove('is-typing');
+                container.classList.add('is-typed');
+            }
+        };
+
+        window.setTimeout(tick, 140);
+    });
 });

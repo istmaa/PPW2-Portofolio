@@ -7,12 +7,15 @@
         <div class="shell">
             <div class="hero-grid">
                 <div>
-                    <p class="hero-eyebrow">Haydar Istma Ulhaq / HQ.</p>
-                    <h1 id="hero-heading" class="hero-display">
-                        Halo, aku Haydar.
+                    <p class="hero-eyebrow">HQ / FULL STACK DEVELOPER</p>
+                    <h1 id="hero-heading" class="hero-display" aria-label="Halo, aku Haqi.">
+                        <span class="typing-wrap" data-typing-text="Halo, aku Haqi.">
+                            <span class="typing-placeholder" aria-hidden="true">Halo, aku Haqi.</span>
+                            <span class="typing-live" aria-hidden="true">Halo, aku Haqi.</span>
+                        </span>
                     </h1>
                     <p class="hero-lead">
-                        Mahasiswa Teknologi Rekayasa Perangkat Lunak di Universitas Gadjah Mada yang suka membangun aplikasi web dan mendalami cara kerja software, terutama di sisi backend. Saat ini aku banyak bereksperimen dengan PHP, Laravel, MySQL, dan Kotlin sambil terus berkembang menuju Full-Stack Developer.
+                        Mahasiswa Teknologi Rekayasa Perangkat Lunak di Universitas Gadjah Mada yang tertarik pada pengembangan aplikasi secara menyeluruh. Aku senang membangun antarmuka yang nyaman digunakan sekaligus mengembangkan sistem backend, API, dan pengelolaan database.
                     </p>
 
                     <div class="btn-group">
@@ -24,11 +27,11 @@
 
                 <aside class="hero-side" aria-label="Ringkasan identitas">
                     <div class="hero-monogram-plate">
-                        <span class="hero-monogram">HQ<span style="color: var(--lime);">.</span></span>
-                        <span class="micro-label">D4 TRPL &middot; UGM</span>
+                        <span class="hero-monogram">HQ</span>
+                        <span class="micro-label">D-IV TRPL &middot; UGM</span>
                     </div>
                     <p class="hero-side-text">
-                        Fokus belajarku saat ini mencakup fundamental backend, desain basis data relasional, REST API, Cache, Queue, serta kolaborasi proyek web dan Android di perkuliahan.
+                        Fokus saat ini mencakup pengembangan antarmuka web responsif, arsitektur backend Laravel &amp; PHP, REST API, manajemen database MySQL, serta kolaborasi proyek web dan Android.
                     </p>
                     <div class="hero-quick-links">
                         <a href="https://github.com/istmaa" target="_blank" rel="noopener" class="hero-quick-link">GitHub</a>
@@ -48,12 +51,12 @@
                     <span class="hero-meta-val">Universitas Gadjah Mada</span>
                 </div>
                 <div class="hero-meta-cell">
-                    <span class="micro-label">Minat Utama</span>
-                    <span class="hero-meta-val">Backend &amp; Full-Stack Web</span>
+                    <span class="micro-label">Fokus Peran</span>
+                    <span class="hero-meta-val">Full Stack Developer</span>
                 </div>
                 <div class="hero-meta-cell">
                     <span class="micro-label">Core Stack</span>
-                    <span class="hero-meta-val">PHP, Laravel, MySQL, Kotlin</span>
+                    <span class="hero-meta-val">PHP, Laravel, JavaScript, MySQL</span>
                 </div>
             </div>
         </div>
@@ -66,7 +69,7 @@
                     <p class="micro-label">01 / Selected Work</p>
                     <h2 id="selected-projects-heading" class="section-title">Selected Projects</h2>
                     <p class="section-subtitle">
-                        Proyek kuliah dan kolaborasi tim yang pernah kukerjakan menggunakan PHP, Laravel, Java, dan Kotlin.
+                        Proyek nyata dan kolaborasi tim yang kukerjakan di perkuliahan menggunakan PHP, Laravel, Java, dan Kotlin.
                     </p>
                 </div>
                 <a href="{{ route('projects.index') }}" class="btn btn-secondary">Lihat Semua Projects</a>
@@ -125,9 +128,6 @@
                                     class="project-card-thumb"
                                 >
                             </a>
-                            @if ($leadProject->isIllustrativeCover())
-                                <p class="cover-caption">Ilustrasi sampul konseptual.</p>
-                            @endif
                         @else
                             <div class="project-plate project-plate-dark" style="border-radius: var(--radius-sm); height: 100%; min-height: 220px;">
                                 <div class="project-plate-top">
@@ -135,6 +135,10 @@
                                     <span class="project-plate-cat">{{ $leadProject->category?->name ?? 'Selected Work' }}</span>
                                 </div>
                                 <div class="project-plate-title" style="font-size: 1.55rem;">{{ $leadProject->title }}</div>
+                                <div class="project-plate-foot">
+                                    <span class="project-plate-stack">{{ $leadProject->technology ?: 'Project' }}</span>
+                                    <span class="project-plate-cat">{{ $leadProject->typeLabel() }}</span>
+                                </div>
                             </div>
                         @endif
                     </div>
@@ -207,7 +211,7 @@
                     <p class="micro-label">02 / Technical Skills</p>
                     <h2 id="skills-heading" class="section-title">Technical Skills</h2>
                     <p class="section-subtitle">
-                        Bahasa pemrograman, framework, dan perangkat yang biasa kugunakan dalam perkuliahan serta pengembangan proyek web dan mobile.
+                        Teknologi frontend, backend, database, dan perangkat pengembangan yang kupakai dalam proyek kuliah maupun kolaborasi tim.
                     </p>
                     <div class="btn-group">
                         <a href="{{ route('about') }}" class="btn btn-secondary">Selengkapnya di About</a>
@@ -216,20 +220,20 @@
 
                 <div class="skills-matrix">
                     <div class="skill-group">
-                        <h3 class="skill-group-title">Bahasa Pemrograman</h3>
-                        <p class="skill-group-items">PHP, JavaScript, Java, Kotlin, Python (Dasar)</p>
+                        <h3 class="skill-group-title">Frontend Development</h3>
+                        <p class="skill-group-items">HTML, CSS, JavaScript, Blade, Responsive UI</p>
                     </div>
                     <div class="skill-group">
-                        <h3 class="skill-group-title">Web Development</h3>
-                        <p class="skill-group-items">Laravel, Blade, PHP Native, HTML, CSS, REST API</p>
+                        <h3 class="skill-group-title">Backend Development</h3>
+                        <p class="skill-group-items">PHP, Laravel, PHP Native, REST API, Java, Kotlin</p>
                     </div>
                     <div class="skill-group">
-                        <h3 class="skill-group-title">Database &amp; Mobile</h3>
-                        <p class="skill-group-items">MySQL, phpMyAdmin, Kotlin, XML Layouts</p>
+                        <h3 class="skill-group-title">Database Management</h3>
+                        <p class="skill-group-items">MySQL, phpMyAdmin, Database Design, Eloquent ORM</p>
                     </div>
                     <div class="skill-group">
-                        <h3 class="skill-group-title">Tools &amp; Desain</h3>
-                        <p class="skill-group-items">VS Code, Android Studio, Laragon, Git, GitHub, Figma</p>
+                        <h3 class="skill-group-title">Tools &amp; Technologies</h3>
+                        <p class="skill-group-items">VS Code, Android Studio, Laragon, Git, GitHub, Figma, PHPUnit</p>
                     </div>
                 </div>
             </div>

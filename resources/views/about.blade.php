@@ -5,10 +5,10 @@
 @section('content')
     <div class="page-header page-header-action">
         <div>
-            <p class="micro-label">About</p>
-            <h1 class="page-title">Haydar Istma Ulhaq (HQ)</h1>
+            <p class="micro-label">About / Full Stack Developer</p>
+            <h1 class="page-title">Haqi (Haydar Istma Ulhaq)</h1>
             <p class="page-subtitle">
-                Mahasiswa Sarjana Terapan Teknologi Rekayasa Perangkat Lunak (D4 TRPL) di Universitas Gadjah Mada, berdomisili di Yogyakarta.
+                Mahasiswa D-IV Teknologi Rekayasa Perangkat Lunak di Universitas Gadjah Mada yang mendalami pengembangan web secara menyeluruh (frontend dan backend).
             </p>
         </div>
 
@@ -27,13 +27,13 @@
 
         <div class="prose-block">
             <p>
-                Halo, aku Haydar (biasa dipanggil Haqi atau HQ). Saat ini aku sedang menempuh pendidikan Sarjana Terapan Teknologi Rekayasa Perangkat Lunak di Sekolah Vokasi Universitas Gadjah Mada.
+                Halo, aku Haqi (nama lengkap: Haydar Istma Ulhaq). Saat ini aku sedang menempuh pendidikan D-IV Teknologi Rekayasa Perangkat Lunak di Sekolah Vokasi Universitas Gadjah Mada, berdomisili di Yogyakarta.
             </p>
             <p>
-                Sebagian besar pengalaman ngodingku berangkat dari proyek perkuliahan dan kolaborasi tim, baik di pengembangan web maupun dasar aplikasi Android. Ketertarikanku paling besar ada di sisi backend menggunakan PHP, Laravel, dan MySQL, sambil terus melatih kemampuan frontend agar kelak bisa berkembang penuh sebagai Full-Stack Developer.
+                Minat utamaku ada pada Full Stack Development. Aku senang merancang antarmuka yang bersih dan mudah dipahami pengguna di sisi frontend, sekaligus membangun logika aplikasi, REST API, autentikasi, serta pengelolaan database yang terstruktur di sisi backend.
             </p>
             <p>
-                Dalam membangun aplikasi, aku lebih suka menulis kode yang rapi, mudah dibaca ulang, dan benar-benar diuji alurnya ketimbang membuat struktur yang terlalu rumit tanpa alasan jelas.
+                Sebagian besar pengalamanku lahir dari proyek perkuliahan dan kolaborasi tim menggunakan PHP, Laravel, Blade, JavaScript, MySQL, Java, dan Kotlin. Aku terbiasa menulis kode yang rapi, mudah dijelaskan ulang, dan teruji pada alur utamanya.
             </p>
         </div>
     </section>
@@ -46,20 +46,20 @@
 
         <div class="skills-matrix">
             <div class="skill-group">
-                <h3 class="skill-group-title">Bahasa Pemrograman</h3>
-                <p class="skill-group-items">PHP, JavaScript, Java, Kotlin, Python (Dasar)</p>
+                <h3 class="skill-group-title">Frontend Development</h3>
+                <p class="skill-group-items">HTML, CSS, JavaScript, Blade, Responsive UI</p>
             </div>
             <div class="skill-group">
-                <h3 class="skill-group-title">Web Development</h3>
-                <p class="skill-group-items">HTML, CSS, PHP Native, Laravel, Blade, REST API</p>
+                <h3 class="skill-group-title">Backend Development</h3>
+                <p class="skill-group-items">PHP, Laravel, PHP Native, REST API, Java, Kotlin</p>
             </div>
             <div class="skill-group">
-                <h3 class="skill-group-title">Database &amp; Mobile</h3>
-                <p class="skill-group-items">MySQL, phpMyAdmin, Kotlin, XML Layouts</p>
+                <h3 class="skill-group-title">Database Management</h3>
+                <p class="skill-group-items">MySQL, phpMyAdmin, Database Design, Eloquent ORM</p>
             </div>
             <div class="skill-group">
-                <h3 class="skill-group-title">Tools &amp; Desain</h3>
-                <p class="skill-group-items">Visual Studio Code, Android Studio, Laragon, Git, GitHub, Figma</p>
+                <h3 class="skill-group-title">Tools &amp; Technologies</h3>
+                <p class="skill-group-items">VS Code, Android Studio, Laragon, Git, GitHub, Figma, PHPUnit</p>
             </div>
         </div>
     </section>
@@ -68,7 +68,7 @@
         <div>
             <p class="micro-label">Experience</p>
             <h2 id="experience-heading" class="section-title" style="font-size: 1.65rem;">Organisasi &amp; Aktivitas</h2>
-            <p class="section-subtitle">Pengalaman organisasi mahasiswa dan sekolah yang ikut melatih kerja tim serta manajemen kegiatan.</p>
+            <p class="section-subtitle">Pengalaman organisasi kampus dan sekolah yang melatih kerja tim serta manajemen kegiatan.</p>
         </div>
 
         <div>

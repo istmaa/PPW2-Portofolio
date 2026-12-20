@@ -1,7 +1,7 @@
 <footer class="site-footer surface-dark">
     <div class="footer-container">
         <div class="footer-brand-wrap">
-            <a href="{{ route('home') }}" class="footer-brand">HQ<span>.</span></a>
+            <a href="{{ route('home') }}" class="footer-brand">HQ</a>
             <p>&copy; {{ date('Y') }} Haydar Istma Ulhaq &middot; Yogyakarta, Indonesia</p>
         </div>
 
