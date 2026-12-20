@@ -176,19 +176,15 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   Site Header & HQ Navigation
+   Site Header & HQ Navigation (Unified Dark Charcoal Header)
    ========================================================================== */
 .site-header {
-    background-color: var(--canvas);
-    border-bottom: 1px solid var(--line);
+    background-color: var(--dark-bg);
+    border-bottom: 1px solid var(--dark-line);
+    color: var(--dark-text);
     position: sticky;
     top: 0;
     z-index: 45;
-}
-
-.site-header-dark {
-    background-color: var(--dark-bg);
-    border-bottom-color: var(--dark-line);
 }
 
 .nav-container {
@@ -207,15 +203,16 @@ textarea:focus-visible {
     font-weight: 800;
     font-size: 1.45rem;
     letter-spacing: -0.04em;
-    color: var(--ink);
+    color: var(--dark-text);
     display: inline-flex;
     align-items: center;
     min-height: 44px;
     flex-shrink: 0;
+    transition: color 0.16s ease;
 }
 
-.site-header-dark .site-brand {
-    color: var(--dark-text);
+.site-brand:hover {
+    color: var(--lime);
 }
 
 .nav-desktop {
@@ -244,7 +241,7 @@ textarea:focus-visible {
     display: inline-flex;
     align-items: center;
     text-decoration: none;
-    color: var(--muted);
+    color: var(--dark-muted);
     font-weight: 500;
     font-size: 0.92rem;
     padding: 0.48rem 0.85rem;
@@ -259,50 +256,26 @@ textarea:focus-visible {
 }
 
 .nav-link:hover {
-    color: var(--ink);
-    background-color: var(--stone);
-}
-
-.nav-link.active {
-    color: var(--accent);
-    background-color: var(--accent-soft);
-    font-weight: 600;
-}
-
-.nav-link-login {
-    color: var(--ink);
-    border-color: var(--control-border);
-    background-color: var(--paper);
-}
-
-.nav-link-login:hover {
-    border-color: var(--ink);
-    background-color: var(--stone);
-}
-
-.site-header-dark .nav-link {
-    color: var(--dark-muted);
-}
-
-.site-header-dark .nav-link:hover {
     color: var(--dark-text);
     background-color: var(--dark-elevated);
 }
 
-.site-header-dark .nav-link.active {
+.nav-link.active {
     color: var(--lime);
     background-color: var(--dark-elevated);
+    font-weight: 600;
 }
 
-.site-header-dark .nav-link-login {
+.nav-link-login {
     color: var(--dark-text);
     background-color: transparent;
     border-color: var(--dark-control-border);
 }
 
-.site-header-dark .nav-link-login:hover {
+.nav-link-login:hover {
     border-color: var(--lime);
     color: var(--lime);
+    background-color: var(--dark-elevated);
 }
 
 .nav-logout-form {
@@ -319,28 +292,22 @@ textarea:focus-visible {
     font-family: inherit;
     font-size: 0.9rem;
     font-weight: 600;
-    color: var(--ink);
-    background-color: var(--paper);
-    border: 1px solid var(--control-border);
+    color: var(--dark-text);
+    background-color: var(--dark-elevated);
+    border: 1px solid var(--dark-control-border);
     border-radius: var(--radius-sm);
     cursor: pointer;
 }
 
-.site-header-dark .nav-mobile-toggle {
-    color: var(--dark-text);
-    background-color: var(--dark-elevated);
-    border-color: var(--dark-control-border);
+.nav-mobile-toggle:hover {
+    border-color: var(--lime);
+    color: var(--lime);
 }
 
 .nav-mobile-drawer {
-    border-top: 1px solid var(--line);
-    background-color: var(--paper);
-    padding: 0.85rem var(--shell-gutter) 1.35rem;
-}
-
-.site-header-dark .nav-mobile-drawer {
-    border-top-color: var(--dark-line);
+    border-top: 1px solid var(--dark-line);
     background-color: var(--dark-bg);
+    padding: 0.85rem var(--shell-gutter) 1.35rem;
 }
 
 .nav-mobile-drawer[hidden] {
@@ -355,12 +322,8 @@ textarea:focus-visible {
 
 .nav-mobile-divider {
     height: 1px;
-    background-color: var(--line);
-    margin: 0.5rem 0;
-}
-
-.site-header-dark .nav-mobile-divider {
     background-color: var(--dark-line);
+    margin: 0.5rem 0;
 }
 
 .nav-mobile-drawer .nav-link {
@@ -378,7 +341,7 @@ textarea:focus-visible {
    Admin Workspace Bar (Distinct from Public Portfolio)
    ========================================================================== */
 .admin-bar {
-    background-color: var(--dark-bg);
+    background-color: var(--dark-elevated);
     border-bottom: 1px solid var(--dark-line);
     color: var(--dark-text);
 }

@@ -1,8 +1,4 @@
-@php
-    $isDarkHeader = request()->routeIs('home');
-@endphp
-
-<header class="site-header {{ $isDarkHeader ? 'site-header-dark surface-dark' : '' }}">
+<header class="site-header surface-dark">
     <div class="nav-container">
         <a href="{{ route('home') }}" class="site-brand" aria-label="HQ Home">HQ</a>
 

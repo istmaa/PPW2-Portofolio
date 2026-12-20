@@ -328,6 +328,7 @@ class PortfolioRegressionTest extends TestCase
         ] as $url) {
             $this->get($url)
                 ->assertOk()
+                ->assertSee('class="site-header surface-dark"', false)
                 ->assertSee('class="site-footer surface-dark"', false)
                 ->assertSee('Haydar Istma Ulhaq')
                 ->assertSee('ulhaqhaydar@gmail.com')
