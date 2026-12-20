@@ -213,6 +213,8 @@ class ProjectSampleSeeder extends Seeder
                 [
                     'description' => $sample['description'],
                     'status' => 'published',
+                    'project_type' => 'sample',
+                    'is_featured' => false,
                     'technology' => $sample['technology'],
                     'category_id' => $categories[$sample['category']],
                     'project_date' => $sample['project_date'],

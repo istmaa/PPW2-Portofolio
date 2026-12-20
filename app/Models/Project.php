@@ -19,7 +19,11 @@ class Project extends Model
         'category_id',
         'description',
         'status',
+        'project_type',
+        'is_featured',
         'thumbnail',
+        'repository_url',
+        'live_url',
         'technology',
         'project_date',
     ];
@@ -48,6 +52,7 @@ class Project extends Model
     {
         return [
             'project_date' => 'date',
+            'is_featured' => 'boolean',
         ];
     }
 
@@ -68,6 +73,18 @@ class Project extends Model
             ->when($filters['technology'] ?? null, function ($q, $tech) {
                 $q->where('technology', $tech);
             })
+            ->when($filters['category'] ?? null, function ($q, $category) {
+                $q->whereHas('category', function ($sub) use ($category) {
+                    $sub->where('slug', $category);
+                });
+            })
+            ->when($filters['type'] ?? null, function ($q, $type) {
+                if ($type === 'actual') {
+                    $q->whereIn('project_type', ['actual', 'planned']);
+                } else {
+                    $q->where('project_type', $type);
+                }
+            })
             ->when($filters['status'] ?? null, function ($q, $status) {
                 $q->where('status', $status);
             });
@@ -83,7 +100,20 @@ class Project extends Model
             return $query->orderBy('project_date', 'desc');
         }
 
-        return $query->latest();
+        // Default listing prioritizes real/planned projects before practice samples.
+        return $query
+            ->orderByRaw("CASE WHEN project_type = 'actual' THEN 0 WHEN project_type = 'planned' THEN 1 ELSE 2 END")
+            ->orderByDesc('is_featured')
+            ->latest();
+    }
+
+    public function typeLabel(): string
+    {
+        return match ($this->project_type) {
+            'actual' => 'Selected Work',
+            'planned' => 'In Planning',
+            default => 'Practice / Demo',
+        };
     }
 
     public function category(): BelongsTo
