@@ -16,7 +16,7 @@ class ProjectResource extends JsonResource
             'description' => $this->description,
             'technology' => $this->technology,
             'project_date' => $this->project_date?->format('Y-m-d'),
-            'thumbnail' => $this->thumbnail ? asset('storage/' . $this->thumbnail) : null,
+            'thumbnail' => $this->thumbnailUrl(),
             'category' => $this->category?->name,
             'category_slug' => $this->category?->slug,
         ];

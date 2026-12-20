@@ -112,8 +112,46 @@ class Project extends Model
         return match ($this->project_type) {
             'actual' => 'Selected Work',
             'planned' => 'In Planning',
-            default => 'Practice / Demo',
+            default => 'Practice & Demo',
         };
+    }
+
+    public function thumbnailUrl(): ?string
+    {
+        if (! $this->thumbnail) {
+            return null;
+        }
+
+        if (str_starts_with($this->thumbnail, 'http://') || str_starts_with($this->thumbnail, 'https://')) {
+            return $this->thumbnail;
+        }
+
+        if (str_starts_with($this->thumbnail, 'images/')) {
+            return asset($this->thumbnail);
+        }
+
+        return asset('storage/' . $this->thumbnail);
+    }
+
+    public function isIllustrativeCover(): bool
+    {
+        if (! $this->thumbnail || ! str_starts_with($this->thumbnail, 'images/projects/')) {
+            return false;
+        }
+
+        return ! in_array($this->thumbnail, [
+            'images/projects/steam-rent.jpg',
+            'images/projects/website-portfolio.jpg',
+        ], true);
+    }
+
+    public function coverAltText(): string
+    {
+        if ($this->isIllustrativeCover()) {
+            return 'Ilustrasi sampul untuk ' . $this->title;
+        }
+
+        return 'Tangkapan layar ' . $this->title;
     }
 
     public function category(): BelongsTo

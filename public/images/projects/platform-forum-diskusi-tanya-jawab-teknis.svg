@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="forum-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F5F0"/><stop offset="100%" stop-color="#E7E2D6"/>
+    </linearGradient>
+    <radialGradient id="forum-spot" cx="28%" cy="22%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#EAE6DC" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="forum-shadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="14" dy="22" stdDeviation="18" flood-color="#141513" flood-opacity="0.16"/>
+    </filter>
+    <filter id="forum-soft" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="6" dy="10" stdDeviation="9" flood-color="#141513" flood-opacity="0.11"/>
+    </filter>
+    <pattern id="forum-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#141513" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#forum-bg)"/>
+  <rect width="1200" height="675" fill="url(#forum-grid)"/>
+  <rect width="1200" height="675" fill="url(#forum-spot)"/>
+    <g filter="url(#forum-shadow)">
+    <path d="M 225 160 H 635 A 26 26 0 0 1 661 186 V 370 A 26 26 0 0 1 635 396 H 335 L 255 462 V 396 H 225 A 26 26 0 0 1 199 370 V 186 A 26 26 0 0 1 225 160 Z" fill="#181A17"/>
+    <rect x="262" y="226" width="250" height="18" rx="9" fill="#F5F3EE"/>
+    <rect x="262" y="266" width="320" height="14" rx="7" fill="#5A5E56"/>
+    <rect x="262" y="298" width="220" height="14" rx="7" fill="#5A5E56"/>
+    <circle cx="595" cy="235" r="14" fill="#C6F135"/>
+  </g>
+  <g filter="url(#forum-shadow)">
+    <path d="M 565 280 H 975 A 26 26 0 0 1 1001 306 V 475 A 26 26 0 0 1 975 501 H 945 V 562 L 865 501 H 565 A 26 26 0 0 1 539 475 V 306 A 26 26 0 0 1 565 280 Z" fill="#FFFFFF" stroke="#D3CDC0" stroke-width="2"/>
+    <rect x="602" y="344" width="210" height="18" rx="9" fill="#2B4C1F"/>
+    <rect x="602" y="384" width="310" height="14" rx="7" fill="#D4CEC1"/>
+    <rect x="602" y="416" width="245" height="14" rx="7" fill="#D4CEC1"/>
+    <rect x="602" y="448" width="130" height="14" rx="7" fill="#C6F135"/>
+  </g>
+  <line x1="661" y1="265" x2="770" y2="265" stroke="#2B4C1F" stroke-width="3" stroke-dasharray="6 6"/>
+  <circle cx="770" cy="265" r="10" fill="#2B4C1F"/>
+</svg>
