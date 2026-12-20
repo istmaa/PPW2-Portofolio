@@ -25,8 +25,7 @@ Disusun mengikuti dokumen resmi **Panduan Video UAS - Praktikum Pemrograman Web 
   git log -1 --oneline
   php artisan --version
   ```
-- **Hasil diharapkan**: Muncul hash commit terbaru di branch `main` (hash ini yang juga dikumpulkan di eLok) serta versi Laravel yang terpasang.
-- **Catatan penting versi Laravel**: Saat ini aplikasi berjalan di `Laravel Framework 13.31.0`. Konfirmasikan ke dosen pengampu apakah Laravel 13 diperbolehkan atau perlu downgrade ke Laravel 12.x sebelum merekam Segmen 1.
+- **Hasil diharapkan**: Muncul hash commit terbaru di branch `main` (hash ini yang juga dikumpulkan di eLok) serta **`Laravel Framework 12.77.0`** (memenuhi syarat wajib `Laravel Framework 12.x`).
 
 ---
 

@@ -2,7 +2,7 @@
 
 Website portofolio pribadi dan katalog proyek milik **Haydar Istma Ulhaq** (`HQ`, panggilan: **Haqi**), mahasiswa D-IV Teknologi Rekayasa Perangkat Lunak (TRPL) Universitas Gadjah Mada, Yogyakarta.
 
-Aplikasi ini dibangun menggunakan **Laravel**, **Blade**, **MySQL**, **Vite + CSS custom design system**, dan **Vanilla JavaScript** tanpa framework SPA, mencakup seluruh fitur Praktikum Pemrograman Web 2 (PPW2) hingga kesiapan UAS.
+Aplikasi ini dibangun menggunakan **Laravel 12** (`PHP 8.3`), **Blade**, **MySQL**, **Vite + CSS custom design system**, dan **Vanilla JavaScript** tanpa framework SPA, mencakup seluruh fitur Praktikum Pemrograman Web 2 (PPW2) hingga kesiapan UAS.
 
 ## Domain Proyek
 
@@ -36,7 +36,7 @@ Dilindungi middleware `auth` dan `admin` (`EnsureAdmin`):
 
 ## Arsitektur Cache & Queue
 
-- **Cache (`CACHE_STORE=database`)**: Data `experiences` dan `educations` disimpan menggunakan `Cache::remember('portfolio.experiences', 3600, ...)` dan `Cache::remember('portfolio.educations', 3600, ...)` dalam format array murni agar aman terhadap serialisasi Laravel 13. Cache dibersihkan otomatis lewat `Cache::forget()` setiap kali data diubah dari admin atau tombol **Bersihkan** di Dashboard ditekan.
+- **Cache (`CACHE_STORE=database`)**: Data `experiences` dan `educations` disimpan menggunakan `Cache::remember('portfolio.experiences', 3600, ...)` dan `Cache::remember('portfolio.educations', 3600, ...)` dalam format array murni agar aman dan cepat di-serialize di database cache. Cache dibersihkan otomatis lewat `Cache::forget()` setiap kali data diubah dari admin atau tombol **Bersihkan** di Dashboard ditekan.
 - **Queue (`QUEUE_CONNECTION=database`)**: Setiap pengiriman form `/contact` mendorong job `App\Jobs\SendContactNotification` (`$tries = 2`) ke tabel `jobs`. Jika job gagal melebihi batas percobaan, method `failed()` mencatat level `ERROR` beserta `contact_id` ke `storage/logs/laravel.log` dan baris tersimpan di tabel `failed_jobs` (dapat diulang dengan `php artisan queue:retry all`).
 
 ## Instalasi Lokal (Laragon / PHP 8.3)
@@ -66,7 +66,7 @@ Akun contoh lokal dibuat melalui `DatabaseSeeder` atau melalui `php artisan tink
 Prasyarat di Windows 11: aktifkan **WSL2** (`wsl --install` di PowerShell Administrator, lalu restart) dan pasang **Docker Desktop** dari [docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/).
 
 Arsitektur 3 container pada [docker-compose.yml](docker-compose.yml):
-1. **`app`**: PHP 8.3 + Apache dengan DocumentRoot mengarah ke `public/` dan aset Vite hasil multi-stage build.
+1. **`app`**: Laravel 12 + PHP 8.3 + Apache dengan DocumentRoot mengarah ke `public/` dan aset Vite hasil multi-stage build.
 2. **`db`**: MySQL 8.0 dengan volume persisten `db-data` dan healthcheck otomatis.
 3. **`queue`**: Worker Laravel (`php artisan queue:work`) yang berbagi kode dan volume `storage-data` dengan `app`.
 

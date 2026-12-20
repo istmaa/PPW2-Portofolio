@@ -6,7 +6,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-# Tahap 2: Image aplikasi Laravel (PHP 8.3 + Apache)
+# Tahap 2: Image aplikasi Laravel 12 (PHP 8.3 + Apache)
 FROM php:8.3-apache
 
 RUN apt-get update \
