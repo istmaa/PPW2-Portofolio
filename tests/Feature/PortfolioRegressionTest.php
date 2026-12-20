@@ -308,4 +308,30 @@ class PortfolioRegressionTest extends TestCase
             ->assertDontSee('>Settings<', false)
             ->assertSee(route('profile.show'));
     }
+
+    public function test_all_public_pages_share_the_same_dark_hq_footer(): void
+    {
+        $project = Project::create([
+            'title' => 'Proyek Footer Check',
+            'description' => 'Memastikan shared dark footer tampil konsisten pada seluruh halaman publik.',
+            'status' => 'published',
+            'project_type' => 'actual',
+        ]);
+
+        foreach ([
+            route('home'),
+            route('about'),
+            route('education'),
+            route('projects.index'),
+            route('projects.show', $project),
+            route('contact'),
+        ] as $url) {
+            $this->get($url)
+                ->assertOk()
+                ->assertSee('class="site-footer surface-dark"', false)
+                ->assertSee('Haydar Istma Ulhaq')
+                ->assertSee('ulhaqhaydar@gmail.com')
+                ->assertSee('github.com/istmaa');
+        }
+    }
 }

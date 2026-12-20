@@ -1000,68 +1000,6 @@ main {
     margin: 0;
 }
 
-.connect-band {
-    background-color: var(--dark-bg);
-    color: var(--dark-text);
-    padding-block: clamp(3.25rem, 6vw, 5rem);
-}
-
-.connect-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
-    gap: 2rem 4rem;
-    align-items: center;
-}
-
-.connect-title {
-    font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.8vw, 3rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    margin: 0.4rem 0 0.85rem 0;
-    color: var(--dark-text);
-}
-
-.connect-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-}
-
-.connect-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.9rem 1.15rem;
-    background-color: var(--dark-elevated);
-    border: 1px solid var(--dark-line);
-    border-radius: var(--radius-sm);
-    text-decoration: none;
-    color: var(--dark-text);
-    transition: border-color 0.16s ease, transform 0.16s ease;
-}
-
-.connect-row:hover {
-    border-color: var(--lime);
-    transform: translateX(3px);
-}
-
-.connect-row-key {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--dark-muted);
-}
-
-.connect-row-val {
-    font-weight: 600;
-    font-size: 0.95rem;
-    color: var(--dark-text);
-}
-
 /* ==========================================================================
    Surfaces, Cards, Tags & Timeline
    ========================================================================== */
@@ -2284,66 +2222,171 @@ textarea.form-control {
 }
 
 /* ==========================================================================
-   Dark Editorial Footer
+   Shared Dark Charcoal Footer
    ========================================================================== */
 .site-footer {
     background-color: var(--dark-bg);
     color: var(--dark-muted);
     border-top: 1px solid var(--dark-line);
-    padding-block: 2.25rem;
+    padding-block: clamp(3rem, 5.5vw, 4.5rem) clamp(1.75rem, 3vw, 2.25rem);
     margin-top: auto;
 }
 
-.footer-container {
+.footer-shell {
     width: min(var(--shell-max), calc(100% - (var(--shell-gutter) * 2)));
     margin-inline: auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1.25rem 2rem;
-    font-size: 0.88rem;
 }
 
-.footer-brand-wrap {
+.footer-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(160px, 0.7fr) minmax(260px, 1.15fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    padding-bottom: clamp(2.25rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--dark-line);
+}
+
+.footer-identity {
     display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
 }
 
 .footer-brand {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 1.25rem;
+    font-size: 1.75rem;
+    line-height: 1;
     letter-spacing: -0.04em;
     color: var(--dark-text);
     text-decoration: none;
+    margin-bottom: 0.35rem;
 }
 
-.footer-brand span {
+.footer-brand:hover {
     color: var(--lime);
 }
 
-.footer-container p {
+.footer-formal-name {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--dark-text);
     margin: 0;
 }
 
-.footer-links {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    flex-wrap: wrap;
-}
-
-.footer-links a {
+.footer-role {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
     color: var(--dark-muted);
-    text-decoration: none;
-    font-weight: 500;
+    letter-spacing: 0.02em;
+    margin: 0;
 }
 
-.footer-links a:hover {
+.footer-note {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--dark-muted);
+    max-width: 40ch;
+    margin: 0.45rem 0 0 0;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.footer-heading {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
     color: var(--lime);
+    margin: 0;
+}
+
+.footer-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.footer-nav-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--dark-text);
+    text-decoration: none;
+    font-size: 0.94rem;
+    font-weight: 500;
+    transition: color 0.15s ease;
+}
+
+.footer-nav-list a:hover {
+    color: var(--lime);
+}
+
+.footer-connect-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.footer-connect-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    min-height: 44px;
+    background-color: var(--dark-elevated);
+    border: 1px solid var(--dark-line);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--dark-text);
+    transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.footer-connect-row:hover {
+    border-color: var(--lime);
+    transform: translateX(3px);
+}
+
+.footer-connect-key {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--dark-muted);
+    flex-shrink: 0;
+}
+
+.footer-connect-val {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--dark-text);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.footer-bottom {
+    padding-top: 1.45rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    font-size: 0.85rem;
+    color: var(--dark-muted);
+}
+
+.footer-bottom p {
+    margin: 0;
 }
 
 /* ==========================================================================
@@ -2363,10 +2406,17 @@ textarea.form-control {
     .hero-grid,
     .showcase-lead,
     .split-layout,
-    .connect-grid,
     .contact-grid,
     .monitoring-grid {
         grid-template-columns: 1fr;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-main > .footer-col:last-child {
+        grid-column: 1 / -1;
     }
 
     .hero-meta-strip {
@@ -2455,7 +2505,15 @@ textarea.form-control {
         text-align: center;
     }
 
-    .footer-container {
+    .footer-main {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-nav-list a {
+        min-height: 44px;
+    }
+
+    .footer-bottom {
         flex-direction: column;
         align-items: flex-start;
     }

@@ -228,36 +228,4 @@
             </div>
         </div>
     </section>
-
-    <section class="connect-band surface-dark" aria-labelledby="connect-heading">
-        <div class="shell">
-            <div class="connect-grid" data-reveal>
-                <div>
-                    <p class="hero-eyebrow">03 / Let's Connect</p>
-                    <h2 id="connect-heading" class="connect-title">Tertarik berdiskusi soal proyek atau kolaborasi?</h2>
-                    <p class="hero-lead">
-                        Silakan kirim pesan lewat halaman Contact atau langsung hubungi lewat email. Pesan yang masuk dari form tersimpan otomatis dan bisa dipantau dari panel Messages.
-                    </p>
-                    <div class="btn-group">
-                        <a href="{{ route('contact') }}" class="btn btn-lime">Buka Form Contact</a>
-                    </div>
-                </div>
-
-                <div class="connect-links">
-                    <a href="mailto:ulhaqhaydar@gmail.com" class="connect-row">
-                        <span class="connect-row-key">Email</span>
-                        <span class="connect-row-val">ulhaqhaydar@gmail.com</span>
-                    </a>
-                    <a href="https://github.com/istmaa" target="_blank" rel="noopener" class="connect-row">
-                        <span class="connect-row-key">GitHub</span>
-                        <span class="connect-row-val">github.com/istmaa</span>
-                    </a>
-                    <a href="{{ asset('files/Haydar-Istma-Ulhaq-CV.pdf') }}" target="_blank" rel="noopener" class="connect-row">
-                        <span class="connect-row-key">Resume</span>
-                        <span class="connect-row-val">Download CV (PDF)</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
 @endsection
