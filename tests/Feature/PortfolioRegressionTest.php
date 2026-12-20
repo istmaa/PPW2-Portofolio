@@ -231,7 +231,7 @@ class PortfolioRegressionTest extends TestCase
             'description' => 'Aplikasi web penyewaan game digital menggunakan PHP Native dan MySQL.',
             'status' => 'published',
             'project_type' => 'actual',
-            'thumbnail' => 'images/projects/steam-rent.jpg',
+            'thumbnail' => 'images/projects/selected/steam-rent.jpg',
         ]);
 
         $plannedMobileConcept = Project::create([
@@ -239,7 +239,15 @@ class PortfolioRegressionTest extends TestCase
             'description' => 'Rencana aplikasi Android adaptasi website TP Laboratory.',
             'status' => 'published',
             'project_type' => 'planned',
-            'thumbnail' => 'images/projects/tp-laboratory-research-group-android-app.jpg',
+            'thumbnail' => 'images/projects/selected/tp-laboratory-research-group-android-app.jpg',
+        ]);
+
+        $demoPhoto = Project::create([
+            'title' => 'E-Commerce UMKM Batik Tradisional',
+            'description' => 'Aplikasi katalog dan pemesanan produk batik UMKM.',
+            'status' => 'published',
+            'project_type' => 'sample',
+            'thumbnail' => 'images/projects/demo/e-commerce-umkm-batik-tradisional.jpg',
         ]);
 
         $uploaded = Project::create([
@@ -250,11 +258,15 @@ class PortfolioRegressionTest extends TestCase
             'thumbnail' => 'projects/thumbnails/example.png',
         ]);
 
-        $this->assertSame(asset('images/projects/steam-rent.jpg'), $realScreenshot->thumbnailUrl());
+        $this->assertSame(asset('images/projects/selected/steam-rent.jpg'), $realScreenshot->thumbnailUrl());
         $this->assertFalse($realScreenshot->isResponsiveConceptCover());
+        $this->assertFalse($realScreenshot->isContextualPhotoCover());
 
-        $this->assertSame(asset('images/projects/tp-laboratory-research-group-android-app.jpg'), $plannedMobileConcept->thumbnailUrl());
+        $this->assertSame(asset('images/projects/selected/tp-laboratory-research-group-android-app.jpg'), $plannedMobileConcept->thumbnailUrl());
         $this->assertTrue($plannedMobileConcept->isResponsiveConceptCover());
+
+        $this->assertSame(asset('images/projects/demo/e-commerce-umkm-batik-tradisional.jpg'), $demoPhoto->thumbnailUrl());
+        $this->assertTrue($demoPhoto->isContextualPhotoCover());
 
         $this->assertSame(asset('storage/projects/thumbnails/example.png'), $uploaded->thumbnailUrl());
         $this->assertFalse($uploaded->isResponsiveConceptCover());
@@ -265,7 +277,11 @@ class PortfolioRegressionTest extends TestCase
 
         $this->get(route('projects.show', $plannedMobileConcept))
             ->assertOk()
-            ->assertSee('viewport responsif mobile');
+            ->assertSee('versi responsif mobile');
+
+        $this->get(route('projects.show', $demoPhoto))
+            ->assertOk()
+            ->assertSee('Foto kontekstual berlisensi terbuka');
     }
 
     public function test_homepage_uses_hq_brand_haqi_greeting_and_full_stack_direction(): void

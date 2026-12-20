@@ -6,9 +6,9 @@
     <div class="page-header page-header-action">
         <div>
             <p class="micro-label">About / Full Stack Developer</p>
-            <h1 class="page-title">Haqi (Haydar Istma Ulhaq)</h1>
+            <h1 class="page-title">Haydar Istma Ulhaq</h1>
             <p class="page-subtitle">
-                Mahasiswa D-IV Teknologi Rekayasa Perangkat Lunak di Universitas Gadjah Mada yang mendalami pengembangan web secara menyeluruh (frontend dan backend).
+                Mahasiswa D-IV Teknologi Rekayasa Perangkat Lunak di Universitas Gadjah Mada yang biasa dipanggil Haqi, dengan fokus pada Full Stack Development.
             </p>
         </div>
 
@@ -27,13 +27,13 @@
 
         <div class="prose-block">
             <p>
-                Halo, aku Haqi (nama lengkap: Haydar Istma Ulhaq). Saat ini aku sedang menempuh pendidikan D-IV Teknologi Rekayasa Perangkat Lunak di Sekolah Vokasi Universitas Gadjah Mada, berdomisili di Yogyakarta.
+                Namaku Haydar Istma Ulhaq, biasa dipanggil Haqi. Saat ini aku menempuh pendidikan D-IV Teknologi Rekayasa Perangkat Lunak di Sekolah Vokasi Universitas Gadjah Mada dan berdomisili di Yogyakarta.
             </p>
             <p>
-                Minat utamaku ada pada Full Stack Development. Aku senang merancang antarmuka yang bersih dan mudah dipahami pengguna di sisi frontend, sekaligus membangun logika aplikasi, REST API, autentikasi, serta pengelolaan database yang terstruktur di sisi backend.
+                Minat utamaku ada pada Full Stack Development. Aku senang merancang antarmuka yang bersih dan nyaman digunakan di sisi frontend, sekaligus membangun logika aplikasi, REST API, autentikasi, serta pengelolaan database yang terstruktur di sisi backend.
             </p>
             <p>
-                Sebagian besar pengalamanku lahir dari proyek perkuliahan dan kolaborasi tim menggunakan PHP, Laravel, Blade, JavaScript, MySQL, Java, dan Kotlin. Aku terbiasa menulis kode yang rapi, mudah dijelaskan ulang, dan teruji pada alur utamanya.
+                Sebagian besar pengalaman ngodingku lahir dari proyek perkuliahan dan kolaborasi tim menggunakan PHP, Laravel, Blade, JavaScript, MySQL, Java, dan Kotlin. Aku terbiasa menulis kode yang rapi, mudah dipahami ulang, dan teruji pada alur utamanya.
             </p>
         </div>
     </section>
@@ -44,24 +44,7 @@
             <h2 id="about-skills-heading" class="section-title" style="font-size: 1.65rem;">Stack &amp; Tools</h2>
         </div>
 
-        <div class="skills-matrix">
-            <div class="skill-group">
-                <h3 class="skill-group-title">Frontend Development</h3>
-                <p class="skill-group-items">HTML, CSS, JavaScript, Blade, Responsive UI</p>
-            </div>
-            <div class="skill-group">
-                <h3 class="skill-group-title">Backend Development</h3>
-                <p class="skill-group-items">PHP, Laravel, PHP Native, REST API, Java, Kotlin</p>
-            </div>
-            <div class="skill-group">
-                <h3 class="skill-group-title">Database Management</h3>
-                <p class="skill-group-items">MySQL, phpMyAdmin, Database Design, Eloquent ORM</p>
-            </div>
-            <div class="skill-group">
-                <h3 class="skill-group-title">Tools &amp; Technologies</h3>
-                <p class="skill-group-items">VS Code, Android Studio, Laragon, Git, GitHub, Figma, PHPUnit</p>
-            </div>
-        </div>
+        @include('partials.technical-skills')
     </section>
 
     <section class="split-layout" style="padding-top: 2.75rem; border-top: 1px solid var(--line); margin-bottom: 3.5rem;" data-reveal aria-labelledby="experience-heading">

@@ -163,6 +163,10 @@ textarea:focus-visible {
         transition: none;
     }
 
+    .typing-wrap.is-typing .typing-live::after {
+        display: none;
+    }
+
     *,
     *::before,
     *::after {
@@ -172,7 +176,7 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   Site Header & HQ. Monogram Navigation
+   Site Header & HQ Navigation
    ========================================================================== */
 .site-header {
     background-color: var(--canvas);
@@ -210,16 +214,8 @@ textarea:focus-visible {
     flex-shrink: 0;
 }
 
-.site-brand-dot {
-    color: var(--accent);
-}
-
 .site-header-dark .site-brand {
     color: var(--dark-text);
-}
-
-.site-header-dark .site-brand-dot {
-    color: var(--lime);
 }
 
 .nav-desktop {
@@ -530,12 +526,6 @@ main {
     margin-left: 0.08em;
     vertical-align: -0.06em;
     background-color: var(--lime);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .typing-wrap.is-typing .typing-live::after {
-        display: none;
-    }
 }
 
 .hero-lead {

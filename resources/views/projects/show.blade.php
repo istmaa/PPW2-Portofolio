@@ -67,11 +67,16 @@
             <img
                 src="{{ $project->thumbnailUrl() }}"
                 alt="{{ $project->coverAltText() }}"
+                width="1200"
+                height="675"
                 class="project-detail-thumb"
+                decoding="async"
             >
             <figcaption class="cover-caption">
                 @if ($project->isResponsiveConceptCover())
-                    Tangkapan layar asli website TP Laboratory Research Group pada viewport responsif mobile (konsep adaptasi aplikasi Android; status In Planning, implementasi belum dimulai).
+                    Tangkapan layar asli versi responsif mobile website TP Laboratory Research Group sebagai gambaran konsep adaptasi (bukan aplikasi Android native jadi; status In Planning).
+                @elseif ($project->isContextualPhotoCover())
+                    Foto kontekstual berlisensi terbuka sebagai ilustrasi tema entri Practice &amp; Demo (bukan tangkapan layar aplikasi).
                 @else
                     Tangkapan layar antarmuka asli proyek.
                 @endif
