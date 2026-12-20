@@ -1,0 +1,16 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+.phpunit.result.cache
+node_modules
+vendor
+public/build
+public/storage
+storage/logs/*.log
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*.php
+docs/screenshots
+docs/laporan_pertemuan_12
