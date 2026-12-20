@@ -2,11 +2,15 @@ name: portfolio-564956
 
 services:
   app:
-    build: .
+    build:
+      context: .
+      target: app
     ports:
-      - "${APP_PORT:-8080}:80"
+      - "8080:80"
+    env_file:
+      - .env.docker
     volumes:
-      - ./.env:/var/www/html/.env
+      - ./.env.docker:/var/www/html/.env:ro
       - storage-data:/var/www/html/storage
     depends_on:
       db:
@@ -16,11 +20,15 @@ services:
       - portfolio-net
 
   queue:
-    build: .
+    build:
+      context: .
+      target: app
     command: php artisan queue:work --sleep=3 --tries=2 --max-time=3600
     user: www-data
+    env_file:
+      - .env.docker
     volumes:
-      - ./.env:/var/www/html/.env
+      - ./.env.docker:/var/www/html/.env:ro
       - storage-data:/var/www/html/storage
     depends_on:
       app:
@@ -33,11 +41,8 @@ services:
 
   db:
     image: mysql:8.0
-    environment:
-      MYSQL_DATABASE: ${DB_DATABASE:-portfolio_db}
-      MYSQL_USER: ${DB_USERNAME:-portfolio_user}
-      MYSQL_PASSWORD: ${DB_PASSWORD:-changeme_db_password}
-      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-changeme_root_password}
+    env_file:
+      - .env.docker
     volumes:
       - db-data:/var/lib/mysql
     healthcheck:
