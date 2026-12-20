@@ -1,20 +1,21 @@
 <x-guest-layout>
-    <x-slot:title>Atur Ulang Kata Sandi</x-slot>
+    <x-slot:title>Reset Password</x-slot>
 
     <div class="page-header">
-        <h1 class="page-title">Atur Ulang Kata Sandi</h1>
-        <p class="page-subtitle">Masukkan kata sandi baru untuk mengamankan akun Anda.</p>
+        <p class="micro-label">Account Recovery</p>
+        <h1 class="page-title">Reset Password</h1>
+        <p class="page-subtitle">Choose a new password for your account.</p>
     </div>
 
     <div class="form-card">
-        <form method="POST" action="{{ route('password.store') }}" data-loading-text="Menyimpan...">
+        <form method="POST" action="{{ route('password.store') }}" data-loading-text="Updating password...">
             @csrf
 
             <input type="hidden" name="token" value="{{ $request->route('token') }}">
 
             <div class="form-group">
                 <label for="email" class="form-label">
-                    Alamat Email <span class="required-mark" aria-hidden="true">*</span>
+                    Email Address <span class="required-mark" aria-hidden="true">*</span>
                 </label>
                 <input
                     type="email"
@@ -33,7 +34,7 @@
 
             <div class="form-group">
                 <label for="password" class="form-label">
-                    Kata Sandi Baru <span class="required-mark" aria-hidden="true">*</span>
+                    New Password <span class="required-mark" aria-hidden="true">*</span>
                 </label>
                 <input
                     type="password"
@@ -42,7 +43,7 @@
                     class="form-control @error('password') is-invalid @enderror"
                     required
                     autocomplete="new-password"
-                    placeholder="Minimal 8 karakter"
+                    placeholder="Minimum 8 characters"
                 >
                 @error('password')
                     <small class="text-danger">{{ $message }}</small>
@@ -51,7 +52,7 @@
 
             <div class="form-group">
                 <label for="password_confirmation" class="form-label">
-                    Konfirmasi Kata Sandi Baru <span class="required-mark" aria-hidden="true">*</span>
+                    Confirm New Password <span class="required-mark" aria-hidden="true">*</span>
                 </label>
                 <input
                     type="password"
@@ -60,7 +61,7 @@
                     class="form-control @error('password_confirmation') is-invalid @enderror"
                     required
                     autocomplete="new-password"
-                    placeholder="Ulangi kata sandi baru"
+                    placeholder="Repeat new password"
                 >
                 @error('password_confirmation')
                     <small class="text-danger">{{ $message }}</small>
@@ -68,7 +69,7 @@
             </div>
 
             <div class="btn-group">
-                <button type="submit" class="btn btn-primary btn-block">Simpan Kata Sandi Baru</button>
+                <button type="submit" class="btn btn-primary btn-block">Save New Password</button>
             </div>
         </form>
     </div>

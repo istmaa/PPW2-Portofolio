@@ -1,9 +1,10 @@
 <x-guest-layout>
-    <x-slot:title>Lupa Kata Sandi</x-slot>
+    <x-slot:title>Forgot Password</x-slot>
 
     <div class="page-header">
-        <h1 class="page-title">Lupa Kata Sandi</h1>
-        <p class="page-subtitle">Masukkan alamat email akun Anda untuk menerima tautan pengaturan ulang kata sandi.</p>
+        <p class="micro-label">Account Recovery</p>
+        <h1 class="page-title">Forgot Password</h1>
+        <p class="page-subtitle">Enter your email address and we will send a password reset link.</p>
     </div>
 
     @if (session('status'))
@@ -13,12 +14,12 @@
     @endif
 
     <div class="form-card">
-        <form method="POST" action="{{ route('password.email') }}" data-loading-text="Mengirim tautan...">
+        <form method="POST" action="{{ route('password.email') }}" data-loading-text="Sending reset link...">
             @csrf
 
             <div class="form-group">
                 <label for="email" class="form-label">
-                    Alamat Email <span class="required-mark" aria-hidden="true">*</span>
+                    Email Address <span class="required-mark" aria-hidden="true">*</span>
                 </label>
                 <input
                     type="email"
@@ -29,7 +30,7 @@
                     required
                     autofocus
                     autocomplete="email"
-                    placeholder="email@example.com"
+                    placeholder="you@example.com"
                 >
                 @error('email')
                     <small class="text-danger">{{ $message }}</small>
@@ -37,8 +38,8 @@
             </div>
 
             <div class="btn-group" style="justify-content: space-between;">
-                <a href="{{ route('login') }}" class="btn btn-secondary">Kembali ke Login</a>
-                <button type="submit" class="btn btn-primary">Kirim Tautan Reset</button>
+                <a href="{{ route('login') }}" class="btn btn-secondary">Back to Login</a>
+                <button type="submit" class="btn btn-primary">Send Reset Link</button>
             </div>
         </form>
     </div>
