@@ -65,16 +65,18 @@ Akun contoh lokal dibuat melalui `DatabaseSeeder` atau melalui `php artisan tink
 
 Prasyarat di Windows 11: aktifkan **WSL2** (`wsl --install` di PowerShell Administrator, lalu restart) dan pasang **Docker Desktop** dari [docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/).
 
+Konfigurasi Docker menggunakan file **`.env.docker`** yang terpisah dan diabaikan Git (`.gitignore`), sehingga file **`.env` Laragon** dan database lokal Laragon Anda tidak pernah tertimpa.
+
 Arsitektur 3 container pada [docker-compose.yml](docker-compose.yml):
-1. **`app`**: Laravel 12 + PHP 8.3 + Apache dengan DocumentRoot mengarah ke `public/` dan aset Vite hasil multi-stage build.
+1. **`app`**: Laravel 12 + PHP 8.3 + Apache (`target: app`, `--no-dev`) dengan DocumentRoot mengarah ke `public/` dan aset Vite hasil multi-stage build.
 2. **`db`**: MySQL 8.0 dengan volume persisten `db-data` dan healthcheck otomatis.
-3. **`queue`**: Worker Laravel (`php artisan queue:work`) yang berbagi kode dan volume `storage-data` dengan `app`.
+3. **`queue`**: Worker Laravel (`php artisan queue:work --sleep=3 --tries=2 --max-time=3600`) yang berbagi kode, `.env.docker`, dan volume `storage-data` dengan `app`.
 
 Langkah menjalankan:
 
 ```bash
-# 1. Salin contoh environment dan atur DB_HOST=db, APP_KEY, DB_PASSWORD, DB_ROOT_PASSWORD
-cp .env.example .env
+# 1. Salin template khusus Docker dan isi APP_KEY serta password database Docker
+cp .env.docker.example .env.docker
 php artisan key:generate --show
 
 # 2. Build image dan jalankan ketiga container (app, db, queue) di background
@@ -83,10 +85,20 @@ docker compose up -d --build
 # 3. Cek status seluruh container (pastikan app, queue Up dan db healthy)
 docker compose ps
 
-# 4. Jalankan migrasi, seeder, dan optimasi di dalam container app
+# 4. Jalankan migrasi, seeder, optimasi, dan restart queue worker di dalam container
 docker compose exec -u www-data app php artisan migrate --force
 docker compose exec -u www-data app php artisan db:seed --force
 docker compose exec -u www-data app php artisan optimize
+docker compose restart queue
+```
+
+Buka aplikasi Docker di browser: `http://localhost:8080`.
+
+Menjalankan seluruh PHPUnit Feature Tests di dalam container Docker (target `testing`):
+
+```bash
+docker build --target testing -t portfolio-564956-test .
+docker run --rm -v "${PWD}/.env.docker:/var/www/html/.env:ro" portfolio-564956-test php artisan test
 ```
 
 Penjelasan perintah utama:

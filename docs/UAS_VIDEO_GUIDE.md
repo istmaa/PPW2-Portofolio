@@ -80,8 +80,8 @@ Buka browser dalam kondisi **belum login** (Incognito / logout dulu).
    - Simulasi failed job: tambahkan sementara `throw new \RuntimeException('Simulasi gagal UAS');` di awal `handle()` pada [SendContactNotification.php](file:///c:/laragon/www/ppw2/app/Jobs/SendContactNotification.php), restart worker, kirim 1 pesan kontak -> setelah 2 percobaan (`$tries = 2`), jalankan `php artisan queue:failed` dan tunjukkan error + `contact_id` di `storage/logs/laravel.log`.
    - **Kembalikan kode `SendContactNotification.php`**, restart worker, lalu jalankan `php artisan queue:retry all` -> job sukses diproses. Pastikan `git status` bersih.
 5. **PHPUnit & Docker Compose**:
-   - Jalankan `php artisan test` -> tunjukkan **93 passed (580 assertions)** hijau.
-   - Jalankan `docker compose ps` (setelah Docker Desktop / server aktif) untuk menunjukkan service `app`, `queue`, dan `db` berstatus `Up` / `healthy`, lalu buka URL deployment di browser.
+   - Jalankan `php artisan test` -> tunjukkan **93 passed (580 assertions)** hijau (juga terverifikasi lulus **93 passed / 580 assertions** di dalam container Linux PHP 8.3 lewat `docker build --target testing`).
+   - Jalankan `docker compose ps` -> tunjukkan `portfolio-564956-app-1` (`Up`, port `8080:80`), `portfolio-564956-db-1` (`Up (healthy)`), dan `portfolio-564956-queue-1` (`Up`), lalu buka `http://localhost:8080` (atau URL server praktikum) di browser.
 
 ---
 
