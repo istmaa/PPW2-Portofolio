@@ -136,13 +136,22 @@ class Project extends Model
     public function isResponsiveConceptCover(): bool
     {
         return $this->project_type === 'planned'
-            && $this->thumbnail === 'images/projects/tp-laboratory-research-group-android-app.jpg';
+            && str_ends_with((string) $this->thumbnail, 'tp-laboratory-research-group-android-app.jpg');
+    }
+
+    public function isContextualPhotoCover(): bool
+    {
+        return str_starts_with((string) $this->thumbnail, 'images/projects/demo/');
     }
 
     public function coverAltText(): string
     {
         if ($this->isResponsiveConceptCover()) {
-            return 'Tangkapan layar tampilan responsif mobile website TP Laboratory Research Group sebagai konsep adaptasi aplikasi Android';
+            return 'Tangkapan layar versi responsif mobile website TP Laboratory Research Group sebagai konsep adaptasi aplikasi Android';
+        }
+
+        if ($this->isContextualPhotoCover()) {
+            return 'Foto kontekstual untuk proyek ' . $this->title;
         }
 
         return 'Tangkapan layar asli ' . $this->title;

@@ -208,6 +208,8 @@ class ProjectSampleSeeder extends Seeder
         ];
 
         foreach ($samples as $sample) {
+            $slug = \Illuminate\Support\Str::slug($sample['title']);
+
             Project::firstOrCreate(
                 ['title' => $sample['title']],
                 [
@@ -218,6 +220,7 @@ class ProjectSampleSeeder extends Seeder
                     'technology' => $sample['technology'],
                     'category_id' => $categories[$sample['category']],
                     'project_date' => $sample['project_date'],
+                    'thumbnail' => 'images/projects/demo/' . $slug . '.jpg',
                 ]
             );
         }
