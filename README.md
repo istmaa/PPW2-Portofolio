@@ -81,8 +81,8 @@ Seluruh tangkapan layar di bawah diambil langsung dari aplikasi yang berjalan di
 │   ├── migrations/             # 16 file migration
 │   └── seeders/                # DatabaseSeeder, ProjectSampleSeeder
 ├── docs/
+│   ├── database/               # PlantUML ERD, PNG, overview, dan data dictionary
 │   ├── screenshots/            # Screenshot dokumentasi README
-│   ├── ERD.md                  # Skema lengkap ERD dan tabel sistem
 │   ├── HOSTINGER_DEPLOYMENT.md # Panduan persiapan deployment Hostinger
 │   └── IMAGE_CREDITS.md        # Sumber dan lisensi gambar proyek
 ├── public/images/projects/     # Aset lokal gambar Selected Work & Practice/Demo
@@ -255,83 +255,14 @@ curl -s "http://localhost:8080/api/categories"
 }
 ```
 
-## Database & ERD
+## Database Documentation
 
-Skema database dibangun dari 16 file migration pada `database/migrations/`. Selain tabel domain di bawah ini, aplikasi menggunakan tabel bawaan Laravel untuk `sessions`, `password_reset_tokens`, `cache`, `cache_locks`, `jobs`, `job_batches`, dan `failed_jobs`.
+Skema basis data MySQL 8.0 terdiri dari 14 tabel aktual hasil 16 file migration (7 tabel domain aplikasi dan 7 tabel infrastruktur Laravel, tanpa tabel pivot). Dokumentasi lengkap tersedia pada direktori `docs/database/`:
 
-```mermaid
-erDiagram
-    CATEGORIES ||--o{ PROJECTS : "has many"
-    PROJECTS ||--o{ PROJECT_IMAGES : "has many"
-
-    CATEGORIES {
-        bigint id PK
-        varchar name
-        varchar slug UK
-    }
-
-    PROJECTS {
-        bigint id PK
-        varchar title
-        varchar slug UK
-        bigint category_id FK
-        mediumtext description
-        enum status
-        varchar project_type
-        boolean is_featured
-        varchar thumbnail
-        varchar repository_url
-        varchar live_url
-        varchar technology
-        date project_date
-        timestamp deleted_at
-    }
-
-    PROJECT_IMAGES {
-        bigint id PK
-        bigint project_id FK
-        varchar image
-        varchar caption
-        int sort_order
-    }
-
-    USERS {
-        bigint id PK
-        varchar name
-        varchar email UK
-        varchar password
-        varchar role
-    }
-
-    CONTACTS {
-        bigint id PK
-        varchar name
-        varchar email
-        varchar subject
-        text message
-        boolean is_read
-    }
-
-    EXPERIENCES {
-        bigint id PK
-        varchar role
-        varchar organization
-        varchar period
-        text description
-        int sort_order
-    }
-
-    EDUCATIONS {
-        bigint id PK
-        varchar institution
-        varchar program
-        varchar period
-        text description
-        int sort_order
-    }
-```
-
-Rincian tipe kolom, constraint foreign key (`ON DELETE SET NULL` dan `ON DELETE CASCADE`), serta tabel sistem tersedia pada [docs/ERD.md](docs/ERD.md).
+- [Database Overview](docs/database/README.md)
+- [Entity Relationship Diagram](docs/database/erd.png)
+- [PlantUML Source](docs/database/erd.puml)
+- [Data Dictionary](docs/database/data-dictionary.md)
 
 ## Testing
 
@@ -360,7 +291,8 @@ docker run --rm -v "${PWD}/.env.docker:/var/www/html/.env:ro" portfolio-564956-t
 
 ## Dokumentasi Pendukung & Kredit Gambar
 
-- [docs/ERD.md](docs/ERD.md): diagram dan penjelasan rinci 16 migration serta relasi model.
+- [docs/database/README.md](docs/database/README.md): dokumentasi arsitektur basis data, relasi, dan panduan regenerasi PlantUML ERD.
+- [docs/database/data-dictionary.md](docs/database/data-dictionary.md): kamus data lengkap 14 tabel beserta tipe kolom, key, index, dan nilai default.
 - [docs/HOSTINGER_DEPLOYMENT.md](docs/HOSTINGER_DEPLOYMENT.md): panduan persiapan deployment ke Hostinger Business Web Hosting.
 - [docs/IMAGE_CREDITS.md](docs/IMAGE_CREDITS.md): sumber tangkapan layar proyek asli dan atribusi lisensi terbuka untuk foto katalog Practice & Demo.
 

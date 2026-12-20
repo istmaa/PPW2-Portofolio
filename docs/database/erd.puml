@@ -1,0 +1,280 @@
+@startuml
+
+' Physical Database ERD - HQ Personal Developer Portfolio (Laravel 12.77.0 / MySQL 8.0)
+' Derived directly from all 16 files in database/migrations/ and cross-checked with app/Models/ and MySQL.
+
+hide circle
+hide empty methods
+skinparam linetype ortho
+skinparam dpi 140
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam nodesep 125
+skinparam ranksep 52
+skinparam packageStyle rectangle
+
+<style>
+document {
+  BackgroundColor #FFFFFF
+  Margin 20
+}
+title {
+  FontName "DejaVu Sans"
+  FontSize 18
+  FontStyle bold
+  FontColor #141513
+  Margin 14
+}
+package {
+  FontName "DejaVu Sans"
+  FontSize 13
+  FontStyle bold
+  FontColor #1F2421
+  LineColor #9AA39C
+  LineThickness 1.2
+  RoundCorner 8
+  Padding 14
+}
+class {
+  FontName "DejaVu Sans"
+  FontSize 12
+  FontStyle bold
+  FontColor #FFFFFF
+  BackgroundColor #FFFFFF
+  LineColor #2F3631
+  LineThickness 1.2
+  RoundCorner 6
+  header {
+    BackgroundColor #1F2421
+    FontColor #FFFFFF
+    FontSize 12
+    FontStyle bold
+  }
+}
+arrow {
+  FontName "DejaVu Sans"
+  FontSize 10
+  FontColor #24292F
+  LineColor #2D3D32
+  LineThickness 1.5
+}
+legend {
+  FontName "DejaVu Sans"
+  FontSize 10
+  FontColor #24292F
+  BackgroundColor #F7F7F4
+  LineColor #B4BCB6
+  RoundCorner 6
+}
+</style>
+
+skinparam classAttributeFontName "DejaVu Sans"
+skinparam classAttributeFontSize 11
+skinparam classAttributeFontColor #1F2328
+skinparam classFontColor #FFFFFF
+skinparam classHeaderBackgroundColor #1F2421
+
+title HQ Portfolio - Physical Database ERD (Laravel 12 / MySQL 8.0)
+
+package "Portfolio Catalog Domain" as pkg_catalog #F3F6F3 {
+    entity "categories" as categories {
+        * **id** : bigint unsigned <<PK>>
+        --
+        * name : varchar(100)
+        * slug : varchar(120) <<UK>>
+        created_at : timestamp <<NULL>>
+        updated_at : timestamp <<NULL>>
+    }
+
+    entity "projects" as projects {
+        * **id** : bigint unsigned <<PK>>
+        --
+        category_id : bigint unsigned <<FK, NULL>>
+        * title : varchar(200)
+        slug : varchar(160) <<UK, NULL>>
+        * description : mediumtext
+        * status : enum('draft','published') [def: 'draft']
+        * project_type : varchar(30) [def: 'sample']
+        * is_featured : tinyint(1) [def: 0]
+        technology : varchar(255) <<NULL>>
+        project_date : date <<NULL>>
+        thumbnail : varchar(255) <<NULL>>
+        repository_url : varchar(255) <<NULL>>
+        live_url : varchar(255) <<NULL>>
+        created_at : timestamp <<NULL>>
+        updated_at : timestamp <<NULL>>
+        deleted_at : timestamp <<NULL>>
+    }
+
+    entity "project_images" as project_images {
+        * **id** : bigint unsigned <<PK>>
+        --
+        * project_id : bigint unsigned <<FK>>
+        * image : varchar(255)
+        caption : varchar(255) <<NULL>>
+        * sort_order : int [def: 0]
+        created_at : timestamp <<NULL>>
+        updated_at : timestamp <<NULL>>
+    }
+}
+
+package "Authentication & Sessions (Laravel)" as pkg_auth #F3F5F8 {
+    entity "users" as users {
+        * **id** : bigint unsigned <<PK>>
+        --
+        * name : varchar(255)
+        * email : varchar(255) <<UK>>
+        email_verified_at : timestamp <<NULL>>
+        * password : varchar(255)
+        * role : varchar(255) [def: 'user']
+        remember_token : varchar(100) <<NULL>>
+        created_at : timestamp <<NULL>>
+        updated_at : timestamp <<NULL>>
+    }
+
+    entity "sessions" as sessions {
+        * **id** : varchar(255) <<PK>>
+        --
+        user_id : bigint unsigned <<IDX, NULL>>
+        ip_address : varchar(45) <<NULL>>
+        user_agent : text <<NULL>>
+        * payload : longtext
+        * last_activity : int <<IDX>>
+    }
+
+    entity "password_reset_tokens" as password_reset_tokens {
+        * **email** : varchar(255) <<PK>>
+        --
+        * token : varchar(255)
+        created_at : timestamp <<NULL>>
+    }
+}
+
+package "Profile & Inbox Domain" as pkg_profile #F8F6F1 {
+    entity "contacts" as contacts {
+        * **id** : bigint unsigned <<PK>>
+        --
+        * name : varchar(100)
+        * email : varchar(100)
+        subject : varchar(200) <<NULL>>
+        * message : text
+        * is_read : tinyint(1) [def: 0]
+        created_at : timestamp <<NULL>>
+        updated_at : timestamp <<NULL>>
+    }
+
+    entity "experiences" as experiences {
+        * **id** : bigint unsigned <<PK>>
+        --
+        * role : varchar(120)
+        * organization : varchar(150)
+        * period : varchar(60)
+        * description : text
+        * sort_order : int unsigned [def: 0]
+        created_at : timestamp <<NULL>>
+        updated_at : timestamp <<NULL>>
+    }
+
+    entity "educations" as educations {
+        * **id** : bigint unsigned <<PK>>
+        --
+        * institution : varchar(150)
+        * program : varchar(150)
+        * period : varchar(60)
+        * description : text
+        * sort_order : int unsigned [def: 0]
+        created_at : timestamp <<NULL>>
+        updated_at : timestamp <<NULL>>
+    }
+}
+
+package "Cache & Queue Infrastructure (Laravel)" as pkg_infra #F6F4F8 {
+    entity "cache" as cache {
+        * **key** : varchar(255) <<PK>>
+        --
+        * value : mediumtext
+        * expiration : bigint <<IDX>>
+    }
+
+    entity "cache_locks" as cache_locks {
+        * **key** : varchar(255) <<PK>>
+        --
+        * owner : varchar(255)
+        * expiration : bigint <<IDX>>
+    }
+
+    entity "jobs" as jobs {
+        * **id** : bigint unsigned <<PK>>
+        --
+        * queue : varchar(255) <<IDX>>
+        * payload : longtext
+        * attempts : smallint unsigned
+        reserved_at : int unsigned <<NULL>>
+        * available_at : int unsigned
+        * created_at : int unsigned
+    }
+
+    entity "job_batches" as job_batches {
+        * **id** : varchar(255) <<PK>>
+        --
+        * name : varchar(255)
+        * total_jobs : int
+        * pending_jobs : int
+        * failed_jobs : int
+        * failed_job_ids : longtext
+        options : mediumtext <<NULL>>
+        cancelled_at : int <<NULL>>
+        * created_at : int
+        finished_at : int <<NULL>>
+    }
+
+    entity "failed_jobs" as failed_jobs {
+        * **id** : bigint unsigned <<PK>>
+        --
+        * uuid : varchar(255) <<UK>>
+        * connection : varchar(255) <<IDX>>
+        * queue : varchar(255) <<IDX>>
+        * payload : longtext
+        * exception : longtext
+        * failed_at : timestamp [def: CURRENT_TIMESTAMP, IDX]
+    }
+}
+
+' Physical Foreign Key Relationships (solid lines)
+categories ||-right-o{ projects : "1 : 0..*\nON DELETE\nSET NULL"
+projects ||-right-o{ project_images : "1 : 0..*\nON DELETE\nCASCADE"
+
+' Indexed Logical Reference without DB Foreign Key Constraint (dashed line)
+users ||..right..o{ sessions : "logical ref\n(indexed,\nno DB FK)"
+
+' Tight 2x2 landscape grid alignment
+sessions -[hidden]right- password_reset_tokens
+project_images -[hidden]right- users
+
+categories -[hidden]down- contacts
+projects -[hidden]down- experiences
+project_images -[hidden]down- educations
+
+contacts -[hidden]right- experiences
+experiences -[hidden]right- educations
+
+users -[hidden]down- cache
+sessions -[hidden]down- cache_locks
+password_reset_tokens -[hidden]down- jobs
+
+cache -[hidden]right- cache_locks
+cache_locks -[hidden]right- jobs
+cache -[hidden]down- job_batches
+cache_locks -[hidden]down- failed_jobs
+job_batches -[hidden]right- failed_jobs
+
+legend bottom
+  |= Symbol |= Meaning |= Symbol |= Meaning |
+  | Filled dot | NOT NULL column | **<<PK>>** | Primary Key |
+  | **<<FK>>** | Physical Foreign Key | **<<UK>>** | Unique Key / Index |
+  | **<<IDX>>** | Non-unique Index | **<<NULL>>** | Nullable column |
+  | Solid line | Physical DB FK constraint | Dashed line | Indexed logical ref (no DB FK) |
+  Scope: 14 tables created by 16 Laravel migrations (7 domain + 7 Laravel infrastructure; 0 pivot tables).
+endlegend
+
+@enduml
