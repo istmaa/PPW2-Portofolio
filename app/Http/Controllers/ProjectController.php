@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Project;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -11,7 +12,7 @@ class ProjectController extends Controller
     public function index(Request $request)
     {
         $perPage = (int) $request->input('per_page', 10);
-        if (!in_array($perPage, [5, 10, 25], true)) {
+        if (! in_array($perPage, [5, 10, 25], true)) {
             $perPage = 10;
         }
 
@@ -26,7 +27,7 @@ class ProjectController extends Controller
             ->pluck('technology');
 
         $projects = Project::published()
-            ->with('images')
+            ->with(['images', 'category'])
             ->filter([
                 'search' => $search,
                 'technology' => $technology,
@@ -51,7 +52,7 @@ class ProjectController extends Controller
     public function adminIndex(Request $request)
     {
         $perPage = (int) $request->input('per_page', 10);
-        if (!in_array($perPage, [5, 10, 25], true)) {
+        if (! in_array($perPage, [5, 10, 25], true)) {
             $perPage = 10;
         }
 
@@ -64,7 +65,7 @@ class ProjectController extends Controller
             ->orderBy('technology')
             ->pluck('technology');
 
-        $projects = Project::with('images')
+        $projects = Project::with(['images', 'category'])
             ->filter([
                 'search' => $search,
                 'status' => $status,
@@ -89,7 +90,9 @@ class ProjectController extends Controller
 
     public function create()
     {
-        return view('projects.create');
+        $categories = Category::orderBy('name')->get();
+
+        return view('projects.create', compact('categories'));
     }
 
     public function store(Request $request)
@@ -98,6 +101,7 @@ class ProjectController extends Controller
             'title' => 'required|string|min:5',
             'description' => 'required|string|min:10',
             'status' => 'required|in:draft,published',
+            'category_id' => 'nullable|exists:categories,id',
             'technology' => 'nullable|string|max:50',
             'project_date' => 'nullable|date',
             'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048|dimensions:min_width=400,min_height=300',
@@ -115,14 +119,20 @@ class ProjectController extends Controller
 
     public function show(Project $project)
     {
-        $project->load('images');
+        if ($project->status !== 'published' && auth()->user()?->role !== 'admin') {
+            abort(404);
+        }
+
+        $project->load(['images', 'category']);
 
         return view('projects.show', compact('project'));
     }
 
     public function edit(Project $project)
     {
-        return view('projects.edit', compact('project'));
+        $categories = Category::orderBy('name')->get();
+
+        return view('projects.edit', compact('project', 'categories'));
     }
 
     public function update(Request $request, Project $project)
@@ -131,6 +141,7 @@ class ProjectController extends Controller
             'title' => 'required|string|min:5',
             'description' => 'required|string|min:10',
             'status' => 'required|in:draft,published',
+            'category_id' => 'nullable|exists:categories,id',
             'technology' => 'nullable|string|max:50',
             'project_date' => 'nullable|date',
             'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048|dimensions:min_width=400,min_height=300',
@@ -161,6 +172,7 @@ class ProjectController extends Controller
     public function trash()
     {
         $projects = Project::onlyTrashed()
+            ->with('category')
             ->latest()
             ->get();
 

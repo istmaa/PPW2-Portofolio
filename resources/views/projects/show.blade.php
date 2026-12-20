@@ -3,66 +3,87 @@
 @section('title', $project->title)
 
 @section('content')
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ route('home') }}">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ route('projects.index') }}">Proyek</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ $project->title }}</span>
+    </nav>
 
-    <div class="page-header">
-        <h1 class="page-title">{{ $project->title }}</h1>
-        <p class="page-subtitle">Detail informasi tentang project perkuliahan.</p>
+    <div class="page-header page-header-action">
+        <div>
+            <h1 class="page-title">{{ $project->title }}</h1>
+            <p class="page-subtitle">Dokumentasi ringkas proyek dan teknologi yang digunakan.</p>
+        </div>
+
+        <div class="header-actions">
+            <a href="{{ route('projects.index') }}" class="btn btn-secondary">Kembali ke Projects</a>
+            @auth
+                @if (Auth::user()->role === 'admin')
+                    <a href="{{ route('projects.edit', $project) }}" class="btn btn-primary">Edit Project</a>
+                @endif
+            @endauth
+        </div>
     </div>
 
     @if (session('success'))
-        <div class="alert alert-success">
-            <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-            </svg>
+        <div class="alert alert-success" role="status">
             <span>{{ session('success') }}</span>
         </div>
     @endif
 
+    <div class="project-detail-meta-bar">
+        @if ($project->category)
+            <span>Kategori: <strong>{{ $project->category->name }}</strong></span>
+        @endif
+        @if ($project->technology)
+            <span>Teknologi: <strong>{{ $project->technology }}</strong></span>
+        @endif
+        @if ($project->project_date)
+            <span>Tanggal: <strong>{{ \Carbon\Carbon::parse($project->project_date)->format('d M Y') }}</strong></span>
+        @endif
+        <span>
+            Status:
+            <span class="badge-status {{ $project->status === 'published' ? 'badge-status-published' : 'badge-status-draft' }}">
+                {{ ucfirst($project->status) }}
+            </span>
+        </span>
+    </div>
+
     @if ($project->thumbnail)
-        <img
-            src="{{ asset('storage/' . $project->thumbnail) }}"
-            alt="{{ $project->title }}"
-            class="project-detail-thumb"
-        >
-    @else
-        <div class="project-detail-thumb-empty">
-            <svg class="placeholder-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
-            </svg>
-            <span>Project ini belum memiliki gambar thumbnail</span>
+        <div class="project-detail-hero">
+            <img
+                src="{{ asset('storage/' . $project->thumbnail) }}"
+                alt="{{ $project->title }}"
+                class="project-detail-thumb"
+            >
         </div>
     @endif
 
-    <div class="card">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
-            <h2 class="card-title" style="margin: 0;">Deskripsi Project</h2>
-            <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-                @if ($project->technology)
-                    <span class="tag" style="background-color: #f1f5f9; color: #0f172a; border-color: #cbd5e1;">{{ $project->technology }}</span>
-                @endif
-                @if ($project->project_date)
-                    <span class="tag" style="font-size: 0.8rem; color: var(--color-text-muted);">{{ \Carbon\Carbon::parse($project->project_date)->format('d M Y') }}</span>
-                @endif
-                <span class="tag {{ $project->status === 'published' ? 'tag-primary' : '' }}">{{ ucfirst($project->status) }}</span>
+    <section class="card" aria-labelledby="desc-heading">
+        <h2 id="desc-heading" class="card-title">Ringkasan Proyek</h2>
+        <p class="card-text" style="white-space: pre-line; max-width: var(--reading-max);">{{ $project->description }}</p>
+    </section>
+
+    @php
+        $isAdmin = Auth::check() && Auth::user()->role === 'admin';
+    @endphp
+
+    @if ($project->images->isNotEmpty() || $isAdmin)
+        <section class="card" aria-labelledby="gallery-heading">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                <h2 id="gallery-heading" class="card-title" style="margin: 0;">Galeri Proyek</h2>
+                <span class="tag">{{ $project->images->count() }} Gambar</span>
             </div>
-        </div>
-        <p class="card-text" style="white-space: pre-line;">{{ $project->description }}</p>
-    </div>
 
-    <div class="card">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-            <h2 class="card-title" style="margin: 0;">Gallery Project</h2>
-            <span class="tag">{{ $project->images->count() }} Gambar</span>
-        </div>
-
-        @auth
-            @if (Auth::user()->role === 'admin')
+            @if ($isAdmin)
                 <div style="margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--color-border);">
-                    <form action="{{ route('projects.gallery.store', $project) }}" method="POST" enctype="multipart/form-data">
+                    <form action="{{ route('projects.gallery.store', $project) }}" method="POST" enctype="multipart/form-data" data-loading-text="Mengunggah gambar...">
                         @csrf
 
-                        <div class="form-group" style="margin-bottom: 0.75rem;">
-                            <label for="gallery_images" class="form-label">Upload Gambar Gallery</label>
+                        <div class="form-group">
+                            <label for="gallery_images" class="form-label">Unggah Gambar Galeri</label>
                             <input
                                 type="file"
                                 id="gallery_images"
@@ -72,7 +93,9 @@
                                 multiple
                                 required
                             >
-                            <small class="form-hint">Dapat memilih beberapa file sekaligus (JPG, PNG, WEBP, maksimal 4MB per file, minimal 400x300 px).</small>
+                            <small class="form-hint">
+                                Pilih satu atau beberapa file (JPG, PNG, WEBP, maksimal 4MB per file, minimal 400x300 px).
+                            </small>
 
                             @error('images')
                                 <small class="text-danger">{{ $message }}</small>
@@ -82,79 +105,67 @@
                             @enderror
                         </div>
 
-                        <button type="submit" class="btn btn-primary">
-                            Upload ke Gallery
-                        </button>
+                        <div class="btn-group" style="margin-top: 0.85rem;">
+                            <button type="submit" class="btn btn-primary btn-sm">Upload ke Gallery</button>
+                        </div>
                     </form>
                 </div>
             @endif
-        @endauth
 
-        @if ($project->images->isEmpty())
-            <div class="gallery-empty-box">
-                <svg class="placeholder-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
-                </svg>
-                <p>Belum ada gambar dalam gallery project ini.</p>
-            </div>
-        @else
-            <div class="gallery-grid">
-                @foreach ($project->images as $img)
-                    <div class="gallery-card">
-                        <a href="{{ asset('storage/' . $img->image) }}" target="_blank">
-                            <img
-                                src="{{ asset('storage/' . $img->image) }}"
-                                alt="{{ $img->caption ?: $project->title }}"
-                                class="gallery-card-img"
-                            >
-                        </a>
-                        <div class="gallery-card-body">
-                            <span class="gallery-card-num">Gambar #{{ $loop->iteration }}</span>
-                            @auth
-                                @if (Auth::user()->role === 'admin')
+            @if ($project->images->isEmpty())
+                <div class="gallery-empty-box">
+                    <p style="margin: 0;">Belum ada gambar galeri untuk proyek ini. Gunakan formulir di atas untuk menambahkan tangkapan layar proyek.</p>
+                </div>
+            @else
+                <div class="gallery-grid">
+                    @foreach ($project->images as $img)
+                        <div class="gallery-card">
+                            <a href="{{ asset('storage/' . $img->image) }}" target="_blank" rel="noopener">
+                                <img
+                                    src="{{ asset('storage/' . $img->image) }}"
+                                    alt="{{ $img->caption ?: $project->title . ' gambar ' . $loop->iteration }}"
+                                    class="gallery-card-img"
+                                    loading="lazy"
+                                >
+                            </a>
+                            <div class="gallery-card-body">
+                                <span class="gallery-card-num">Gambar #{{ $loop->iteration }}</span>
+                                @if ($isAdmin)
                                     <form
                                         action="{{ route('projects.gallery.destroy', [$project, $img]) }}"
                                         method="POST"
-                                        onsubmit="return confirm('Hapus gambar ini dari gallery?');"
+                                        onsubmit="return confirm('Hapus gambar ini dari galeri?');"
                                         style="margin: 0;"
                                     >
                                         @csrf
                                         @method('DELETE')
-
-                                        <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.55rem; font-size: 0.78rem;">
-                                            Hapus
-                                        </button>
+                                        <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
                                     </form>
                                 @endif
-                            @endauth
+                            </div>
                         </div>
-                    </div>
-                @endforeach
-            </div>
-        @endif
-    </div>
+                    @endforeach
+                </div>
+            @endif
+        </section>
+    @endif
 
-    <div class="btn-group">
-        <a href="{{ route('projects.edit', $project) }}" class="btn btn-primary">
-            Edit Project
-        </a>
+    @if ($isAdmin)
+        <div class="btn-group">
+            <a href="{{ route('projects.edit', $project) }}" class="btn btn-primary">Edit Project</a>
 
-        <form
-            action="{{ route('projects.destroy', $project) }}"
-            method="POST"
-            onsubmit="return confirm('Apakah kamu yakin ingin menghapus project ini?');"
-        >
-            @csrf
-            @method('DELETE')
+            <form
+                action="{{ route('projects.destroy', $project) }}"
+                method="POST"
+                onsubmit="return confirm('Pindahkan project ini ke Trash?');"
+                style="margin: 0;"
+            >
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-danger">Hapus Project</button>
+            </form>
 
-            <button type="submit" class="btn btn-danger">
-                Hapus Project
-            </button>
-        </form>
-
-        <a href="{{ route('projects.index') }}" class="btn btn-secondary">
-            Kembali ke Projects
-        </a>
-    </div>
-
+            <a href="{{ route('post.projects') }}" class="btn btn-secondary">Kelola di Admin</a>
+        </div>
+    @endif
 @endsection
