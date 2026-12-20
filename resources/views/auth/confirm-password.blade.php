@@ -1,27 +1,36 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
+    <x-slot:title>Konfirmasi Kata Sandi</x-slot>
+
+    <div class="page-header">
+        <h1 class="page-title">Konfirmasi Kata Sandi</h1>
+        <p class="page-subtitle">Area ini dilindungi. Konfirmasikan kata sandi Anda sebelum melanjutkan.</p>
     </div>
 
-    <form method="POST" action="{{ route('password.confirm') }}">
-        @csrf
+    <div class="form-card">
+        <form method="POST" action="{{ route('password.confirm') }}" data-loading-text="Memeriksa...">
+            @csrf
 
-        <!-- Password -->
-        <div>
-            <x-input-label for="password" :value="__('Password')" />
+            <div class="form-group">
+                <label for="password" class="form-label">
+                    Kata Sandi <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="form-control @error('password') is-invalid @enderror"
+                    required
+                    autocomplete="current-password"
+                    placeholder="Masukkan kata sandi Anda"
+                >
+                @error('password')
+                    <small class="text-danger">{{ $message }}</small>
+                @enderror
+            </div>
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <div class="flex justify-end mt-4">
-            <x-primary-button>
-                {{ __('Confirm') }}
-            </x-primary-button>
-        </div>
-    </form>
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary btn-block">Konfirmasi</button>
+            </div>
+        </form>
+    </div>
 </x-guest-layout>
