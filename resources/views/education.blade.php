@@ -1,20 +1,34 @@
 @extends('layouts.app')
 
-@section('title', 'Pendidikan')
+@section('title', 'Education')
 
 @section('content')
-    <div class="page-header">
-        <h1 class="page-title">Riwayat Pendidikan</h1>
-        <p class="page-subtitle">Jalur pendidikan formal yang telah dan sedang saya tempuh.</p>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ route('home') }}">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ route('about') }}">About</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Education</span>
+    </nav>
+
+    <div class="page-header page-header-action">
+        <div>
+            <p class="micro-label">Academic History</p>
+            <h1 class="page-title">Education</h1>
+            <p class="page-subtitle">Formal education and relevant software engineering coursework.</p>
+        </div>
+        <div class="header-actions">
+            <a href="{{ route('about') }}" class="btn btn-secondary">Back to About</a>
+        </div>
     </div>
 
     @if ($educations->isEmpty())
         <div class="card empty-state">
-            <h2>Belum ada data riwayat pendidikan</h2>
-            <p class="card-text">Data pendidikan formal akan tampil di halaman ini setelah ditambahkan melalui panel admin.</p>
+            <h2>No education records yet</h2>
+            <p class="card-text">Education records added in the admin panel will appear here.</p>
         </div>
     @else
-        <div class="card">
+        <div class="card" data-reveal>
             <ol class="timeline">
                 @foreach ($educations as $education)
                     <li class="timeline-item">

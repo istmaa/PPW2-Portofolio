@@ -15,20 +15,31 @@ class PortfolioController extends Controller
         if (! Schema::hasTable('projects')) {
             return view('home', [
                 'featuredProjects' => collect(),
-                'publishedCount' => 0,
             ]);
         }
 
         $featuredProjects = Project::published()
             ->with('category')
-            ->latest('project_date')
-            ->latest('id')
-            ->take(4)
+            ->where(function ($query) {
+                $query->where('is_featured', true)
+                    ->orWhereIn('project_type', ['actual', 'planned']);
+            })
+            ->orderByRaw("CASE WHEN project_type = 'actual' THEN 0 WHEN project_type = 'planned' THEN 1 ELSE 2 END")
+            ->orderByDesc('project_date')
+            ->take(5)
             ->get();
 
-        $publishedCount = Project::published()->count();
+        // Fallback for fresh test databases that only seed standard published rows.
+        if ($featuredProjects->isEmpty()) {
+            $featuredProjects = Project::published()
+                ->with('category')
+                ->latest('project_date')
+                ->latest('id')
+                ->take(4)
+                ->get();
+        }
 
-        return view('home', compact('featuredProjects', 'publishedCount'));
+        return view('home', compact('featuredProjects'));
     }
 
     public function about()
@@ -39,7 +50,13 @@ class PortfolioController extends Controller
             fn () => Experience::orderBy('sort_order')->latest()->get()->toArray()
         ))->map(fn (array $item) => (object) $item);
 
-        return view('about', compact('experiences'));
+        $educations = collect(Cache::remember(
+            'portfolio.educations',
+            3600,
+            fn () => Education::orderBy('sort_order')->latest()->get()->toArray()
+        ))->map(fn (array $item) => (object) $item);
+
+        return view('about', compact('experiences', 'educations'));
     }
 
     public function education()
