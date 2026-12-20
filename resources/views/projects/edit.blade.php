@@ -6,20 +6,21 @@
     <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="{{ route('post.dashboard') }}">Dashboard</a>
         <span aria-hidden="true">/</span>
-        <a href="{{ route('post.projects') }}">Kelola Proyek</a>
+        <a href="{{ route('post.projects') }}">Projects</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page">Edit Project</span>
     </nav>
 
     <div class="page-header">
+        <p class="micro-label">Projects / Edit</p>
         <h1 class="page-title">Edit Project</h1>
-        <p class="page-subtitle">Perbarui informasi, klasifikasi, atau gambar thumbnail untuk "{{ $project->title }}".</p>
+        <p class="page-subtitle">Update details, classification, links, or thumbnail for "{{ $project->title }}".</p>
     </div>
 
     @if ($errors->any())
         <div class="alert alert-danger" role="alert">
             <div>
-                <p class="alert-title">Periksa kembali data yang Anda masukkan:</p>
+                <p class="alert-title">Please fix the following errors:</p>
                 <ul class="alert-list">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -30,13 +31,12 @@
     @endif
 
     <div class="form-card">
-        <form action="{{ route('projects.update', $project) }}" method="POST" enctype="multipart/form-data" data-loading-text="Menyimpan perubahan...">
+        <form action="{{ route('projects.update', $project) }}" method="POST" enctype="multipart/form-data" data-loading-text="Saving changes...">
             @csrf
             @method('PUT')
 
             <div class="form-section">
-                <h2 class="form-section-title">Informasi Dasar</h2>
-                <p class="form-section-desc">Perbarui judul atau ringkasan proyek.</p>
+                <h2 class="form-section-title">Basic Information</h2>
 
                 <div class="form-group">
                     <label for="title" class="form-label">
@@ -50,7 +50,6 @@
                         value="{{ old('title', $project->title) }}"
                         required
                     >
-                    <small class="form-hint">Minimal 5 karakter.</small>
                     @error('title')
                         <small class="text-danger">{{ $message }}</small>
                     @enderror
@@ -67,7 +66,6 @@
                         rows="5"
                         required
                     >{{ old('description', $project->description) }}</textarea>
-                    <small class="form-hint">Minimal 10 karakter.</small>
                     @error('description')
                         <small class="text-danger">{{ $message }}</small>
                     @enderror
@@ -75,20 +73,27 @@
             </div>
 
             <div class="form-section">
-                <h2 class="form-section-title">Klasifikasi & Status Publikasi</h2>
-                <p class="form-section-desc">Atur kategori, teknologi, tanggal pengerjaan, serta status tayang proyek.</p>
+                <h2 class="form-section-title">Classification &amp; Visibility</h2>
 
                 <div class="form-grid-2">
                     <div class="form-group">
+                        <label for="project_type" class="form-label">Project Type</label>
+                        <select id="project_type" name="project_type" class="form-control @error('project_type') is-invalid @enderror">
+                            <option value="actual" {{ old('project_type', $project->project_type) === 'actual' ? 'selected' : '' }}>Selected Work (Real Project)</option>
+                            <option value="planned" {{ old('project_type', $project->project_type) === 'planned' ? 'selected' : '' }}>In Planning</option>
+                            <option value="sample" {{ old('project_type', $project->project_type) === 'sample' ? 'selected' : '' }}>Practice / Demo</option>
+                        </select>
+                        @error('project_type')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                    <div class="form-group">
                         <label for="category_id" class="form-label">
-                            Kategori <span class="optional-mark">(opsional)</span>
+                            Category <span class="optional-mark">(optional)</span>
                         </label>
-                        <select
-                            id="category_id"
-                            name="category_id"
-                            class="form-control @error('category_id') is-invalid @enderror"
-                        >
-                            <option value="">Pilih Kategori</option>
+                        <select id="category_id" name="category_id" class="form-control @error('category_id') is-invalid @enderror">
+                            <option value="">Select Category</option>
                             @foreach ($categories as $category)
                                 <option value="{{ $category->id }}" {{ (string) old('category_id', $project->category_id) === (string) $category->id ? 'selected' : '' }}>
                                     {{ $category->name }}
@@ -102,14 +107,13 @@
 
                     <div class="form-group">
                         <label for="technology" class="form-label">
-                            Teknologi Utama <span class="optional-mark">(opsional)</span>
+                            Primary Stack <span class="optional-mark">(optional)</span>
                         </label>
                         <input
                             type="text"
                             id="technology"
                             name="technology"
                             class="form-control @error('technology') is-invalid @enderror"
-                            placeholder="Contoh: Laravel, PHP, Java, Python"
                             value="{{ old('technology', $project->technology) }}"
                         >
                         @error('technology')
@@ -119,7 +123,7 @@
 
                     <div class="form-group">
                         <label for="project_date" class="form-label">
-                            Tanggal Project <span class="optional-mark">(opsional)</span>
+                            Project Date <span class="optional-mark">(optional)</span>
                         </label>
                         <input
                             type="date"
@@ -137,39 +141,84 @@
                         <label for="status" class="form-label">
                             Status <span class="required-mark" aria-hidden="true">*</span>
                         </label>
-                        <select
-                            id="status"
-                            name="status"
-                            class="form-control @error('status') is-invalid @enderror"
-                            required
-                        >
-                            <option value="draft" {{ old('status', $project->status) === 'draft' ? 'selected' : '' }}>Draft (Disembunyikan dari publik)</option>
-                            <option value="published" {{ old('status', $project->status) === 'published' ? 'selected' : '' }}>Published (Tampil di publik)</option>
+                        <select id="status" name="status" class="form-control @error('status') is-invalid @enderror" required>
+                            <option value="draft" {{ old('status', $project->status) === 'draft' ? 'selected' : '' }}>Draft (Admin only)</option>
+                            <option value="published" {{ old('status', $project->status) === 'published' ? 'selected' : '' }}>Published (Public)</option>
                         </select>
                         @error('status')
                             <small class="text-danger">{{ $message }}</small>
                         @enderror
                     </div>
+
+                    <div class="form-group" style="display: flex; align-items: flex-end;">
+                        <input type="hidden" name="is_featured" value="0">
+                        <label for="is_featured" style="display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; cursor: pointer; font-weight: 600;">
+                            <input
+                                id="is_featured"
+                                type="checkbox"
+                                name="is_featured"
+                                value="1"
+                                {{ old('is_featured', $project->is_featured) ? 'checked' : '' }}
+                                style="width: 1.15rem; height: 1.15rem; accent-color: var(--accent);"
+                            >
+                            <span>Feature on Homepage</span>
+                        </label>
+                    </div>
                 </div>
             </div>
 
             <div class="form-section">
-                <h2 class="form-section-title">Gambar Thumbnail</h2>
-                <p class="form-section-desc">Biarkan kosong jika tidak ingin mengganti thumbnail saat ini.</p>
+                <h2 class="form-section-title">Links &amp; Media</h2>
+
+                <div class="form-grid-2" style="margin-bottom: 1.15rem;">
+                    <div class="form-group">
+                        <label for="repository_url" class="form-label">
+                            GitHub Repository URL <span class="optional-mark">(optional)</span>
+                        </label>
+                        <input
+                            type="url"
+                            id="repository_url"
+                            name="repository_url"
+                            class="form-control @error('repository_url') is-invalid @enderror"
+                            placeholder="https://github.com/istmaa/..."
+                            value="{{ old('repository_url', $project->repository_url) }}"
+                        >
+                        @error('repository_url')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                    <div class="form-group">
+                        <label for="live_url" class="form-label">
+                            Live Demo URL <span class="optional-mark">(optional)</span>
+                        </label>
+                        <input
+                            type="url"
+                            id="live_url"
+                            name="live_url"
+                            class="form-control @error('live_url') is-invalid @enderror"
+                            placeholder="https://..."
+                            value="{{ old('live_url', $project->live_url) }}"
+                        >
+                        @error('live_url')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+                </div>
 
                 @if ($project->thumbnail)
                     <div class="form-group">
-                        <span class="form-label">Thumbnail Saat Ini</span>
+                        <span class="form-label">Current Thumbnail</span>
                         <img
                             src="{{ asset('storage/' . $project->thumbnail) }}"
                             alt="{{ $project->title }}"
-                            style="max-width: 260px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); display: block;"
+                            style="max-width: 260px; border-radius: var(--radius-sm); border: 1px solid var(--line); display: block;"
                         >
                     </div>
                 @endif
 
                 <div class="form-group">
-                    <label for="thumbnail" class="form-label">{{ $project->thumbnail ? 'Ganti Thumbnail' : 'Unggah Thumbnail' }}</label>
+                    <label for="thumbnail" class="form-label">{{ $project->thumbnail ? 'Replace Thumbnail' : 'Upload Thumbnail' }}</label>
                     <input
                         type="file"
                         id="thumbnail"
@@ -177,7 +226,7 @@
                         class="form-control @error('thumbnail') is-invalid @enderror"
                         accept="image/*"
                     >
-                    <small class="form-hint">Format JPG, JPEG, PNG, atau WEBP. Maksimal 2MB, dimensi minimal 400x300 px.</small>
+                    <small class="form-hint">JPG, JPEG, PNG, or WEBP. Max 2MB, min 400x300 px.</small>
                     @error('thumbnail')
                         <small class="text-danger">{{ $message }}</small>
                     @enderror
@@ -185,20 +234,20 @@
             </div>
 
             <div class="btn-group">
-                <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
-                <a href="{{ route('projects.show', $project) }}" class="btn btn-secondary">Batal</a>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a href="{{ route('projects.show', $project) }}" class="btn btn-secondary">Cancel</a>
             </div>
         </form>
 
-        <div style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+        <div style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
             <div>
-                <span style="font-weight: 600; font-size: 0.94rem; color: var(--color-ink);">Galeri Proyek</span>
-                <p style="margin: 0.2rem 0 0 0; font-size: 0.86rem; color: var(--color-muted);">
-                    Proyek ini saat ini memiliki {{ $project->images->count() }} gambar dalam galeri.
+                <span style="font-weight: 600; font-size: 0.94rem; color: var(--ink);">Project Gallery</span>
+                <p style="margin: 0.2rem 0 0 0; font-size: 0.86rem; color: var(--muted);">
+                    This project currently has {{ $project->images->count() }} gallery images.
                 </p>
             </div>
             <a href="{{ route('projects.show', $project) }}" class="btn btn-secondary btn-sm">
-                Buka Detail & Kelola Galeri
+                Open Detail &amp; Gallery
             </a>
         </div>
     </div>

@@ -1,39 +1,38 @@
 @extends('layouts.app')
 
-@section('title', 'Pesan Masuk')
+@section('title', 'Messages')
 
 @section('content')
     <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="{{ route('post.dashboard') }}">Dashboard</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">Pesan Masuk</span>
+        <span aria-current="page">Messages</span>
     </nav>
 
     <div class="page-header page-header-action">
         <div>
-            <h1 class="page-title">Pesan Masuk</h1>
-            <p class="page-subtitle">Daftar pesan yang dikirim pengunjung melalui halaman kontak.</p>
+            <p class="micro-label">Contact Inbox</p>
+            <h1 class="page-title">Messages</h1>
+            <p class="page-subtitle">Incoming contact form submissions, newest first.</p>
         </div>
         <div class="header-actions">
-            <a href="{{ route('contact') }}" class="btn btn-secondary">Lihat Form Kontak</a>
+            <a href="{{ route('contact') }}" class="btn btn-secondary">Open Contact Form</a>
         </div>
     </div>
 
     <div class="results-info-bar">
         <span>
-            Total <strong>{{ $contacts->total() }}</strong> pesan
+            Total <strong>{{ $contacts->total() }}</strong> messages
             @if ($unreadCount > 0)
-                <span class="badge-filter-active">{{ $unreadCount }} belum dibaca</span>
+                <span class="badge-filter-active">{{ $unreadCount }} unread</span>
             @endif
         </span>
     </div>
 
     @if ($contacts->isEmpty())
         <div class="card empty-state">
-            <h2>Belum ada pesan masuk</h2>
-            <p class="card-text">
-                Pesan yang dikirim melalui halaman <code>/contact</code> akan tercatat otomatis di daftar ini.
-            </p>
+            <h2>No messages yet</h2>
+            <p class="card-text">Messages sent through <code>/contact</code> will appear here.</p>
         </div>
     @else
         <div class="admin-table-card">
@@ -42,11 +41,11 @@
                     <thead>
                         <tr>
                             <th class="col-num">#</th>
-                            <th>Pengirim</th>
-                            <th>Subjek</th>
-                            <th class="col-date">Waktu Kirim</th>
+                            <th>Sender</th>
+                            <th>Subject</th>
+                            <th class="col-date">Received</th>
                             <th class="col-status">Status</th>
-                            <th class="col-actions">Aksi</th>
+                            <th class="col-actions">Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -63,7 +62,7 @@
                                         <span class="admin-project-desc">{{ $contact->email }}</span>
                                     </div>
                                 </td>
-                                <td>{{ $contact->subject ?: '(Tanpa Subjek)' }}</td>
+                                <td>{{ $contact->subject ?: '(No Subject)' }}</td>
                                 <td class="col-date">
                                     <span class="project-date">{{ $contact->created_at->format('d M Y, H:i') }}</span>
                                 </td>
@@ -75,7 +74,7 @@
                                     @endif
                                 </td>
                                 <td class="col-actions">
-                                    <a href="{{ route('post.contacts.show', $contact) }}" class="btn btn-secondary btn-sm">Buka</a>
+                                    <a href="{{ route('post.contacts.show', $contact) }}" class="btn btn-secondary btn-sm">Open</a>
                                 </td>
                             </tr>
                         @endforeach
@@ -87,7 +86,7 @@
         <div class="pagination-wrapper">
             <div class="pagination-summary">
                 <span>
-                    Menampilkan <strong>{{ $contacts->firstItem() }}</strong> &ndash; <strong>{{ $contacts->lastItem() }}</strong> dari <strong>{{ $contacts->total() }}</strong> pesan
+                    Showing <strong>{{ $contacts->firstItem() }}</strong> &ndash; <strong>{{ $contacts->lastItem() }}</strong> of <strong>{{ $contacts->total() }}</strong> messages
                 </span>
             </div>
             {{ $contacts->links() }}

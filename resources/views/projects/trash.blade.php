@@ -1,23 +1,24 @@
 @extends('layouts.app')
 
-@section('title', 'Trash Proyek')
+@section('title', 'Trash')
 
 @section('content')
     <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="{{ route('post.dashboard') }}">Dashboard</a>
         <span aria-hidden="true">/</span>
-        <a href="{{ route('post.projects') }}">Kelola Proyek</a>
+        <a href="{{ route('post.projects') }}">Projects</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page">Trash</span>
     </nav>
 
     <div class="page-header page-header-action">
         <div>
-            <h1 class="page-title">Trash Proyek</h1>
-            <p class="page-subtitle">Daftar proyek yang dihapus sementara (soft delete). Anda dapat memulihkan atau menghapusnya secara permanen.</p>
+            <p class="micro-label">Soft Deletes</p>
+            <h1 class="page-title">Trash</h1>
+            <p class="page-subtitle">Soft-deleted projects can be restored or permanently removed along with their uploaded files.</p>
         </div>
         <div class="header-actions">
-            <a href="{{ route('post.projects') }}" class="btn btn-secondary">Kembali ke Kelola Proyek</a>
+            <a href="{{ route('post.projects') }}" class="btn btn-secondary">Back to Projects</a>
         </div>
     </div>
 
@@ -29,9 +30,9 @@
 
     @if ($projects->isEmpty())
         <div class="card empty-state">
-            <h2>Trash kosong</h2>
-            <p class="card-text">Tidak ada proyek yang sedang berada di Trash.</p>
-            <a href="{{ route('post.projects') }}" class="btn btn-secondary">Kembali ke Kelola Proyek</a>
+            <h2>Trash is empty</h2>
+            <p class="card-text">No soft-deleted projects at the moment.</p>
+            <a href="{{ route('post.projects') }}" class="btn btn-secondary">Back to Projects</a>
         </div>
     @else
         <div class="admin-table-card">
@@ -39,10 +40,10 @@
                 <table class="admin-table">
                     <thead>
                         <tr>
-                            <th>Nama Proyek</th>
+                            <th>Project</th>
                             <th class="col-status">Status</th>
-                            <th class="col-date">Dihapus Pada</th>
-                            <th class="col-actions">Aksi</th>
+                            <th class="col-date">Deleted At</th>
+                            <th class="col-actions">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -67,18 +68,18 @@
                                         <form action="{{ route('projects.restore', $project) }}" method="POST" style="margin: 0;">
                                             @csrf
                                             @method('PATCH')
-                                            <button type="submit" class="btn btn-secondary btn-sm">Pulihkan</button>
+                                            <button type="submit" class="btn btn-secondary btn-sm">Restore</button>
                                         </form>
 
                                         <form
                                             action="{{ route('projects.forceDelete', $project) }}"
                                             method="POST"
-                                            onsubmit="return confirm('Hapus proyek ini secara permanen beserta file gambarnya? Tindakan ini tidak dapat dibatalkan.');"
+                                            onsubmit="return confirm('Permanently delete this project and its uploaded files? This cannot be undone.');"
                                             style="margin: 0;"
                                         >
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-danger btn-sm">Hapus Permanen</button>
+                                            <button type="submit" class="btn btn-danger btn-sm">Delete Permanently</button>
                                         </form>
                                     </div>
                                 </td>

@@ -1,18 +1,19 @@
 @extends('layouts.app')
 
-@section('title', 'Pengelolaan Project')
+@section('title', 'Manage Projects')
 
 @section('content')
     <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="{{ route('post.dashboard') }}">Dashboard</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">Kelola Proyek</span>
+        <span aria-current="page">Projects</span>
     </nav>
 
     <div class="page-header page-header-action">
         <div>
-            <h1 class="page-title">Pengelolaan Project</h1>
-            <p class="page-subtitle">Kelola katalog proyek, status publikasi, kategori, dan galeri gambar.</p>
+            <p class="micro-label">Pengelolaan Project</p>
+            <h1 class="page-title">Manage Projects</h1>
+            <p class="page-subtitle">Filter, edit, categorize, or move projects to Trash.</p>
         </div>
         <div class="header-actions">
             <a href="{{ route('projects.trash') }}" class="btn btn-secondary">Trash</a>
@@ -29,13 +30,13 @@
     <div class="projects-toolbar">
         <form action="{{ route('post.projects') }}" method="GET" class="projects-filter-form">
             <div class="filter-group filter-group-search">
-                <label for="search" class="filter-label">Pencarian</label>
+                <label for="search" class="filter-label">Search</label>
                 <input
                     type="text"
                     id="search"
                     name="search"
                     value="{{ $search }}"
-                    placeholder="Cari judul atau deskripsi proyek..."
+                    placeholder="Search project title or description..."
                     class="form-control"
                 >
             </div>
@@ -43,16 +44,16 @@
             <div class="filter-group filter-group-select">
                 <label for="status" class="filter-label">Status</label>
                 <select name="status" id="status" class="form-control" onchange="this.form.submit()">
-                    <option value="">Semua Status</option>
+                    <option value="">All Status</option>
                     <option value="published" {{ $status === 'published' ? 'selected' : '' }}>Published</option>
                     <option value="draft" {{ $status === 'draft' ? 'selected' : '' }}>Draft</option>
                 </select>
             </div>
 
             <div class="filter-group filter-group-select">
-                <label for="technology" class="filter-label">Teknologi</label>
+                <label for="technology" class="filter-label">Technology</label>
                 <select name="technology" id="technology" class="form-control" onchange="this.form.submit()">
-                    <option value="">Semua Teknologi</option>
+                    <option value="">All Stack</option>
                     @foreach ($technologies as $tech)
                         <option value="{{ $tech }}" {{ $technology === $tech ? 'selected' : '' }}>
                             {{ $tech }}
@@ -62,7 +63,7 @@
             </div>
 
             <div class="filter-group filter-group-sm">
-                <label for="per_page" class="filter-label">Per Halaman</label>
+                <label for="per_page" class="filter-label">Per Page</label>
                 <select name="per_page" id="per_page" class="form-control" onchange="this.form.submit()">
                     <option value="5" {{ $perPage == 5 ? 'selected' : '' }}>5</option>
                     <option value="10" {{ $perPage == 10 ? 'selected' : '' }}>10</option>
@@ -71,7 +72,7 @@
             </div>
 
             <div class="filter-actions">
-                <button type="submit" class="btn btn-primary">Cari</button>
+                <button type="submit" class="btn btn-primary">Search</button>
                 @if ($search || $status || $technology || $perPage != 10)
                     <a href="{{ route('post.projects') }}" class="btn btn-secondary">Reset</a>
                 @endif
@@ -94,9 +95,7 @@
     @if ($projects->isEmpty())
         <div class="card empty-state">
             <h2>0 hasil ditemukan</h2>
-            <p class="card-text">
-                Tidak ada proyek yang sesuai dengan kata kunci atau filter yang dipilih.
-            </p>
+            <p class="card-text">No projects match the active search or status filter.</p>
             <div class="btn-group" style="justify-content: center;">
                 <a href="{{ route('post.projects') }}" class="btn btn-secondary">Reset Filter</a>
                 <a href="{{ route('projects.create') }}" class="btn btn-primary">Tambah Project</a>
@@ -109,11 +108,11 @@
                     <thead>
                         <tr>
                             <th class="col-num">#</th>
-                            <th class="col-project">Nama Proyek</th>
-                            <th class="col-tech">Kategori & Teknologi</th>
-                            <th class="col-date">Tanggal</th>
+                            <th class="col-project">Project</th>
+                            <th class="col-tech">Type &amp; Stack</th>
+                            <th class="col-date">Date</th>
                             <th class="col-status">Status</th>
-                            <th class="col-actions">Aksi</th>
+                            <th class="col-actions">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -152,14 +151,9 @@
                                 </td>
                                 <td class="col-tech">
                                     <div class="tag-list">
-                                        @if ($project->category)
-                                            <span class="tag">{{ $project->category->name }}</span>
-                                        @endif
+                                        <span class="tag {{ $project->project_type === 'actual' ? 'tag-dark' : '' }}">{{ $project->typeLabel() }}</span>
                                         @if ($project->technology)
                                             <span class="tag tag-primary">{{ $project->technology }}</span>
-                                        @endif
-                                        @if (! $project->category && ! $project->technology)
-                                            <span class="text-muted-dash">-</span>
                                         @endif
                                     </div>
                                 </td>
@@ -167,7 +161,7 @@
                                     @if ($project->project_date)
                                         <span class="project-date">{{ \Carbon\Carbon::parse($project->project_date)->format('d M Y') }}</span>
                                     @else
-                                        <span class="text-muted-dash">-</span>
+                                        <span style="color: var(--muted);">-</span>
                                     @endif
                                 </td>
                                 <td class="col-status">
@@ -179,17 +173,17 @@
                                 </td>
                                 <td class="col-actions">
                                     <div class="admin-actions-cell">
-                                        <a href="{{ route('projects.show', $project) }}" class="btn btn-secondary btn-sm">Lihat</a>
+                                        <a href="{{ route('projects.show', $project) }}" class="btn btn-secondary btn-sm">View</a>
                                         <a href="{{ route('projects.edit', $project) }}" class="btn btn-secondary btn-sm">Edit</a>
                                         <form
                                             action="{{ route('projects.destroy', $project) }}"
                                             method="POST"
-                                            onsubmit="return confirm('Pindahkan proyek ini ke Trash?');"
+                                            onsubmit="return confirm('Move this project to Trash?');"
                                             style="margin: 0; display: inline;"
                                         >
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                                         </form>
                                     </div>
                                 </td>

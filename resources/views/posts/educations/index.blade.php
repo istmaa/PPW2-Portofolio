@@ -1,21 +1,22 @@
 @extends('layouts.app')
 
-@section('title', 'Kelola Pendidikan')
+@section('title', 'Education')
 
 @section('content')
     <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="{{ route('post.dashboard') }}">Dashboard</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">Kelola Pendidikan</span>
+        <span aria-current="page">Education</span>
     </nav>
 
     <div class="page-header page-header-action">
         <div>
-            <h1 class="page-title">Kelola Pendidikan</h1>
-            <p class="page-subtitle">Perubahan data di halaman ini otomatis menghapus cache <code>portfolio.educations</code>.</p>
+            <p class="micro-label">Academic History</p>
+            <h1 class="page-title">Education</h1>
+            <p class="page-subtitle">Changes here automatically invalidate the <code>portfolio.educations</code> cache.</p>
         </div>
         <div class="header-actions">
-            <a href="{{ route('education') }}" class="btn btn-secondary">Lihat Halaman Pendidikan</a>
+            <a href="{{ route('education') }}" class="btn btn-secondary">View Education Page</a>
         </div>
     </div>
 
@@ -28,7 +29,7 @@
     @if ($errors->any())
         <div class="alert alert-danger" role="alert">
             <div>
-                <p class="alert-title">Periksa kembali data pendidikan:</p>
+                <p class="alert-title">Please fix the following errors:</p>
                 <ul class="alert-list">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -39,21 +40,21 @@
     @endif
 
     <div class="form-card" style="margin-bottom: 1.75rem;">
-        <h2 class="card-title" style="margin-bottom: 1rem;">Tambah Riwayat Pendidikan</h2>
-        <form action="{{ route('post.educations.store') }}" method="POST" data-loading-text="Menyimpan...">
+        <h2 class="card-title" style="margin-bottom: 1rem;">Add Education</h2>
+        <form action="{{ route('post.educations.store') }}" method="POST" data-loading-text="Saving...">
             @csrf
 
             <div class="form-grid-2">
                 <div class="form-group">
                     <label for="institution" class="form-label">
-                        Institusi <span class="required-mark" aria-hidden="true">*</span>
+                        Institution <span class="required-mark" aria-hidden="true">*</span>
                     </label>
                     <input
                         type="text"
                         id="institution"
                         name="institution"
                         class="form-control @error('institution') is-invalid @enderror"
-                        placeholder="Contoh: Universitas Gadjah Mada"
+                        placeholder="e.g. Universitas Gadjah Mada"
                         value="{{ old('institution') }}"
                         required
                     >
@@ -62,14 +63,14 @@
 
                 <div class="form-group">
                     <label for="program" class="form-label">
-                        Program / Jurusan <span class="required-mark" aria-hidden="true">*</span>
+                        Program / Major <span class="required-mark" aria-hidden="true">*</span>
                     </label>
                     <input
                         type="text"
                         id="program"
                         name="program"
                         class="form-control @error('program') is-invalid @enderror"
-                        placeholder="Contoh: D4 Teknologi Rekayasa Perangkat Lunak"
+                        placeholder="e.g. Applied Bachelor's Degree in Software Engineering Technology"
                         value="{{ old('program') }}"
                         required
                     >
@@ -78,14 +79,14 @@
 
                 <div class="form-group">
                     <label for="period" class="form-label">
-                        Periode <span class="required-mark" aria-hidden="true">*</span>
+                        Period <span class="required-mark" aria-hidden="true">*</span>
                     </label>
                     <input
                         type="text"
                         id="period"
                         name="period"
                         class="form-control @error('period') is-invalid @enderror"
-                        placeholder="Contoh: 2024 - Sekarang"
+                        placeholder="e.g. 2025 - Present"
                         value="{{ old('period') }}"
                         required
                     >
@@ -94,7 +95,7 @@
 
                 <div class="form-group">
                     <label for="sort_order" class="form-label">
-                        Urutan Tampil <span class="optional-mark">(opsional)</span>
+                        Sort Order <span class="optional-mark">(optional)</span>
                     </label>
                     <input
                         type="number"
@@ -102,7 +103,6 @@
                         name="sort_order"
                         min="0"
                         class="form-control @error('sort_order') is-invalid @enderror"
-                        placeholder="0"
                         value="{{ old('sort_order', 0) }}"
                     >
                     @error('sort_order') <small class="text-danger">{{ $message }}</small> @enderror
@@ -111,21 +111,21 @@
 
             <div class="form-group" style="margin-top: 1.15rem;">
                 <label for="description" class="form-label">
-                    Deskripsi <span class="required-mark" aria-hidden="true">*</span>
+                    Description <span class="required-mark" aria-hidden="true">*</span>
                 </label>
                 <textarea
                     id="description"
                     name="description"
                     rows="3"
                     class="form-control @error('description') is-invalid @enderror"
-                    placeholder="Jelaskan fokus studi atau peminatan (minimal 10 karakter)..."
+                    placeholder="Relevant coursework or focus area (minimum 10 characters)..."
                     required
                 >{{ old('description') }}</textarea>
                 @error('description') <small class="text-danger">{{ $message }}</small> @enderror
             </div>
 
             <div class="btn-group">
-                <button type="submit" class="btn btn-primary">Simpan Pendidikan</button>
+                <button type="submit" class="btn btn-primary">Save Education</button>
             </div>
         </form>
     </div>
@@ -133,20 +133,20 @@
     <div class="admin-table-card">
         <div class="admin-table-card-header">
             <div>
-                <h2 class="card-title" style="margin-bottom: 0.1rem;">Daftar Riwayat Pendidikan</h2>
-                <p class="card-text" style="font-size: 0.85rem;">Klik Edit untuk memperbarui data dan mengosongkan cache otomatis.</p>
+                <h2 class="card-title" style="margin-bottom: 0.1rem;">Education Records</h2>
+                <p class="card-text" style="font-size: 0.85rem;">Click Edit on any row to update inline and clear cache.</p>
             </div>
-            <span class="tag">{{ $educations->count() }} data</span>
+            <span class="tag">{{ $educations->count() }} entries</span>
         </div>
 
         <div class="admin-table-wrapper">
             <table class="admin-table">
                 <thead>
                     <tr>
-                        <th>Institusi</th>
+                        <th>Institution</th>
                         <th>Program</th>
-                        <th class="col-date">Periode</th>
-                        <th class="col-actions">Aksi</th>
+                        <th class="col-date">Period</th>
+                        <th class="col-actions">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -172,58 +172,56 @@
                                     <form
                                         action="{{ route('post.educations.destroy', $education) }}"
                                         method="POST"
-                                        onsubmit="return confirm('Hapus riwayat pendidikan ini?');"
+                                        onsubmit="return confirm('Delete this education entry?');"
                                         style="margin: 0; display: inline;"
                                     >
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                                     </form>
                                 </div>
                             </td>
                         </tr>
                         <tr id="edit-education-{{ $education->id }}" class="inline-edit-row" hidden>
                             <td colspan="4">
-                                <form action="{{ route('post.educations.update', $education) }}" method="POST" data-loading-text="Menyimpan...">
+                                <form action="{{ route('post.educations.update', $education) }}" method="POST" data-loading-text="Saving...">
                                     @csrf
                                     @method('PUT')
 
                                     <div class="form-grid-2">
                                         <div class="form-group">
-                                            <label for="edu_inst_{{ $education->id }}" class="form-label">Institusi</label>
+                                            <label for="edu_inst_{{ $education->id }}" class="form-label">Institution</label>
                                             <input type="text" id="edu_inst_{{ $education->id }}" name="institution" class="form-control" value="{{ $education->institution }}" required>
                                         </div>
                                         <div class="form-group">
-                                            <label for="edu_prog_{{ $education->id }}" class="form-label">Program / Jurusan</label>
+                                            <label for="edu_prog_{{ $education->id }}" class="form-label">Program / Major</label>
                                             <input type="text" id="edu_prog_{{ $education->id }}" name="program" class="form-control" value="{{ $education->program }}" required>
                                         </div>
                                         <div class="form-group">
-                                            <label for="edu_period_{{ $education->id }}" class="form-label">Periode</label>
+                                            <label for="edu_period_{{ $education->id }}" class="form-label">Period</label>
                                             <input type="text" id="edu_period_{{ $education->id }}" name="period" class="form-control" value="{{ str_replace('—', '-', $education->period) }}" required>
                                         </div>
                                         <div class="form-group">
-                                            <label for="edu_sort_{{ $education->id }}" class="form-label">Urutan Tampil</label>
+                                            <label for="edu_sort_{{ $education->id }}" class="form-label">Sort Order</label>
                                             <input type="number" id="edu_sort_{{ $education->id }}" name="sort_order" min="0" class="form-control" value="{{ $education->sort_order }}">
                                         </div>
                                     </div>
 
                                     <div class="form-group" style="margin-top: 1rem;">
-                                        <label for="edu_desc_{{ $education->id }}" class="form-label">Deskripsi</label>
+                                        <label for="edu_desc_{{ $education->id }}" class="form-label">Description</label>
                                         <textarea id="edu_desc_{{ $education->id }}" name="description" rows="3" class="form-control" required>{{ $education->description }}</textarea>
                                     </div>
 
                                     <div class="btn-group" style="margin-top: 1rem;">
-                                        <button type="submit" class="btn btn-primary btn-sm">Simpan Perubahan</button>
-                                        <button type="button" class="btn btn-secondary btn-sm" data-edit-toggle="edit-education-{{ $education->id }}">Batal</button>
+                                        <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+                                        <button type="button" class="btn btn-secondary btn-sm" data-edit-toggle="edit-education-{{ $education->id }}">Cancel</button>
                                     </div>
                                 </form>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="empty-state">
-                                Belum ada data riwayat pendidikan. Tambahkan data pertama melalui formulir di atas.
-                            </td>
+                            <td colspan="4" class="empty-state">No education entries recorded yet.</td>
                         </tr>
                     @endforelse
                 </tbody>
