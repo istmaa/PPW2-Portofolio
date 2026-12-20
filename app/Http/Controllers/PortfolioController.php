@@ -4,10 +4,33 @@ namespace App\Http\Controllers;
 
 use App\Models\Education;
 use App\Models\Experience;
+use App\Models\Project;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Schema;
 
 class PortfolioController extends Controller
 {
+    public function home()
+    {
+        if (! Schema::hasTable('projects')) {
+            return view('home', [
+                'featuredProjects' => collect(),
+                'publishedCount' => 0,
+            ]);
+        }
+
+        $featuredProjects = Project::published()
+            ->with('category')
+            ->latest('project_date')
+            ->latest('id')
+            ->take(4)
+            ->get();
+
+        $publishedCount = Project::published()->count();
+
+        return view('home', compact('featuredProjects', 'publishedCount'));
+    }
+
     public function about()
     {
         $experiences = collect(Cache::remember(

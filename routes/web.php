@@ -11,9 +11,7 @@ use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectGalleryController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('home');
-})->name('home');
+Route::get('/', [PortfolioController::class, 'home'])->name('home');
 
 Route::get('/about', [PortfolioController::class, 'about'])->name('about');
 
