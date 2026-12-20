@@ -172,7 +172,7 @@
                                     </h3>
 
                                     <p class="showcase-item-desc">
-                                        {{ \Illuminate\Support\Str::limit($project->description, 170) }}
+                                        {{ \Illuminate\Support\Str::words($project->description, 26) }}
                                     </p>
 
                                     <div class="showcase-item-foot">

@@ -223,4 +223,58 @@ class PortfolioRegressionTest extends TestCase
             'live_url' => 'https://haqi-steamrent.trpl25.com',
         ]);
     }
+
+    public function test_project_cover_url_and_illustrative_disclosure_work_for_bundled_and_uploaded_assets(): void
+    {
+        $realScreenshot = Project::create([
+            'title' => 'SteamRent',
+            'description' => 'Aplikasi web penyewaan game digital menggunakan PHP Native dan MySQL.',
+            'status' => 'published',
+            'project_type' => 'actual',
+            'thumbnail' => 'images/projects/steam-rent.jpg',
+        ]);
+
+        $illustrative = Project::create([
+            'title' => 'Fakultas Sihir UGM',
+            'description' => 'Game RPG turn-based bertema akademi sihir menggunakan Java.',
+            'status' => 'published',
+            'project_type' => 'actual',
+            'thumbnail' => 'images/projects/fakultas-sihir-ugm.jpg',
+        ]);
+
+        $uploaded = Project::create([
+            'title' => 'Unggahan Asli',
+            'description' => 'Proyek dengan thumbnail yang diunggah melalui panel admin.',
+            'status' => 'published',
+            'project_type' => 'sample',
+            'thumbnail' => 'projects/thumbnails/example.png',
+        ]);
+
+        $this->assertSame(asset('images/projects/steam-rent.jpg'), $realScreenshot->thumbnailUrl());
+        $this->assertFalse($realScreenshot->isIllustrativeCover());
+
+        $this->assertSame(asset('images/projects/fakultas-sihir-ugm.jpg'), $illustrative->thumbnailUrl());
+        $this->assertTrue($illustrative->isIllustrativeCover());
+
+        $this->assertSame(asset('storage/projects/thumbnails/example.png'), $uploaded->thumbnailUrl());
+        $this->assertFalse($uploaded->isIllustrativeCover());
+
+        $this->get(route('projects.show', $realScreenshot))
+            ->assertOk()
+            ->assertSee('Tangkapan layar antarmuka asli proyek.');
+
+        $this->get(route('projects.show', $illustrative))
+            ->assertOk()
+            ->assertSee('Ilustrasi sampul konseptual');
+    }
+
+    public function test_homepage_uses_indonesian_content_with_english_interface_labels(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Halo, aku Haydar.')
+            ->assertSee('Selected Projects')
+            ->assertSee('Technical Skills')
+            ->assertSee('Download CV');
+    }
 }

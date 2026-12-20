@@ -91,7 +91,7 @@
             <div class="filter-group filter-group-select">
                 <label for="sort" class="filter-label">Sort</label>
                 <select name="sort" id="sort" class="form-control" onchange="this.form.submit()">
-                    <option value="" {{ empty($sort) ? 'selected' : '' }}>Utamakan Selected Work</option>
+                    <option value="" {{ empty($sort) ? 'selected' : '' }}>Urutan Utama</option>
                     <option value="newest" {{ $sort === 'newest' ? 'selected' : '' }}>Tanggal Terbaru</option>
                     <option value="oldest" {{ $sort === 'oldest' ? 'selected' : '' }}>Tanggal Terlama</option>
                 </select>
