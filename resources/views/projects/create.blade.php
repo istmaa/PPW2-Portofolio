@@ -8,19 +8,19 @@
         <span aria-hidden="true">/</span>
         <a href="{{ route('post.projects') }}">Projects</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">New Project</span>
+        <span aria-current="page">Tambah Project</span>
     </nav>
 
     <div class="page-header">
-        <p class="micro-label">Projects / Create</p>
+        <p class="micro-label">Projects / Baru</p>
         <h1 class="page-title">Tambah Project</h1>
-        <p class="page-subtitle">Add a new project with classification, repository links, and optional thumbnail.</p>
+        <p class="page-subtitle">Tambahkan proyek baru beserta kategori, klasifikasi, tautan repositori, dan gambar sampul.</p>
     </div>
 
     @if ($errors->any())
         <div class="alert alert-danger" role="alert">
             <div>
-                <p class="alert-title">Please fix the following errors:</p>
+                <p class="alert-title">Periksa kembali beberapa kolom berikut:</p>
                 <ul class="alert-list">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -31,12 +31,12 @@
     @endif
 
     <div class="form-card">
-        <form action="{{ route('projects.store') }}" method="POST" enctype="multipart/form-data" data-loading-text="Saving project...">
+        <form action="{{ route('projects.store') }}" method="POST" enctype="multipart/form-data" data-loading-text="Menyimpan proyek...">
             @csrf
 
             <div class="form-section">
-                <h2 class="form-section-title">Basic Information</h2>
-                <p class="form-section-desc">Clear title and concise summary describing what the project does.</p>
+                <h2 class="form-section-title">Informasi Dasar</h2>
+                <p class="form-section-desc">Tuliskan judul yang jelas serta ringkasan singkat mengenai fungsi dan peranmu di proyek ini.</p>
 
                 <div class="form-group">
                     <label for="title" class="form-label">
@@ -47,11 +47,11 @@
                         id="title"
                         name="title"
                         class="form-control @error('title') is-invalid @enderror"
-                        placeholder="e.g. SteamRent Game Rental App"
+                        placeholder="Contoh: SteamRent Game Rental"
                         value="{{ old('title') }}"
                         required
                     >
-                    <small class="form-hint">Minimum 5 characters.</small>
+                    <small class="form-hint">Minimal 5 karakter.</small>
                     @error('title')
                         <small class="text-danger">{{ $message }}</small>
                     @enderror
@@ -66,10 +66,10 @@
                         name="description"
                         class="form-control @error('description') is-invalid @enderror"
                         rows="5"
-                        placeholder="Explain what the project solves, its core stack, and your contribution..."
+                        placeholder="Jelaskan masalah yang diselesaikan, teknologi yang dipakai, dan bagian yang kamu kerjakan..."
                         required
                     >{{ old('description') }}</textarea>
-                    <small class="form-hint">Minimum 10 characters.</small>
+                    <small class="form-hint">Minimal 10 karakter.</small>
                     @error('description')
                         <small class="text-danger">{{ $message }}</small>
                     @enderror
@@ -77,16 +77,16 @@
             </div>
 
             <div class="form-section">
-                <h2 class="form-section-title">Classification &amp; Visibility</h2>
-                <p class="form-section-desc">Control how the project is grouped in the catalog and API.</p>
+                <h2 class="form-section-title">Klasifikasi &amp; Visibilitas</h2>
+                <p class="form-section-desc">Atur pengelompokan proyek di katalog publik maupun response REST API.</p>
 
                 <div class="form-grid-2">
                     <div class="form-group">
-                        <label for="project_type" class="form-label">Project Type</label>
+                        <label for="project_type" class="form-label">Tipe Proyek</label>
                         <select id="project_type" name="project_type" class="form-control @error('project_type') is-invalid @enderror">
-                            <option value="actual" {{ old('project_type', 'actual') === 'actual' ? 'selected' : '' }}>Selected Work (Real Project)</option>
-                            <option value="planned" {{ old('project_type') === 'planned' ? 'selected' : '' }}>In Planning</option>
-                            <option value="sample" {{ old('project_type') === 'sample' ? 'selected' : '' }}>Practice / Demo</option>
+                            <option value="actual" {{ old('project_type', 'actual') === 'actual' ? 'selected' : '' }}>Selected Work (Proyek Nyata)</option>
+                            <option value="planned" {{ old('project_type') === 'planned' ? 'selected' : '' }}>In Planning (Tahap Perencanaan)</option>
+                            <option value="sample" {{ old('project_type') === 'sample' ? 'selected' : '' }}>Practice &amp; Demo</option>
                         </select>
                         @error('project_type')
                             <small class="text-danger">{{ $message }}</small>
@@ -95,10 +95,10 @@
 
                     <div class="form-group">
                         <label for="category_id" class="form-label">
-                            Category <span class="optional-mark">(optional)</span>
+                            Kategori <span class="optional-mark">(opsional)</span>
                         </label>
                         <select id="category_id" name="category_id" class="form-control @error('category_id') is-invalid @enderror">
-                            <option value="">Select Category</option>
+                            <option value="">Pilih Kategori</option>
                             @foreach ($categories as $category)
                                 <option value="{{ $category->id }}" {{ (string) old('category_id') === (string) $category->id ? 'selected' : '' }}>
                                     {{ $category->name }}
@@ -112,14 +112,14 @@
 
                     <div class="form-group">
                         <label for="technology" class="form-label">
-                            Primary Stack <span class="optional-mark">(optional)</span>
+                            Teknologi Utama <span class="optional-mark">(opsional)</span>
                         </label>
                         <input
                             type="text"
                             id="technology"
                             name="technology"
                             class="form-control @error('technology') is-invalid @enderror"
-                            placeholder="e.g. Laravel, PHP, Java, Kotlin"
+                            placeholder="Contoh: Laravel, PHP, Java, Kotlin"
                             value="{{ old('technology') }}"
                         >
                         @error('technology')
@@ -129,7 +129,7 @@
 
                     <div class="form-group">
                         <label for="project_date" class="form-label">
-                            Project Date <span class="optional-mark">(optional)</span>
+                            Tanggal Proyek <span class="optional-mark">(opsional)</span>
                         </label>
                         <input
                             type="date"
@@ -148,8 +148,8 @@
                             Status <span class="required-mark" aria-hidden="true">*</span>
                         </label>
                         <select id="status" name="status" class="form-control @error('status') is-invalid @enderror" required>
-                            <option value="draft" {{ old('status', 'draft') === 'draft' ? 'selected' : '' }}>Draft (Admin only)</option>
-                            <option value="published" {{ old('status') === 'published' ? 'selected' : '' }}>Published (Public)</option>
+                            <option value="draft" {{ old('status', 'draft') === 'draft' ? 'selected' : '' }}>Draft (Hanya admin)</option>
+                            <option value="published" {{ old('status') === 'published' ? 'selected' : '' }}>Published (Tampil publik)</option>
                         </select>
                         @error('status')
                             <small class="text-danger">{{ $message }}</small>
@@ -166,20 +166,20 @@
                                 {{ old('is_featured') ? 'checked' : '' }}
                                 style="width: 1.15rem; height: 1.15rem; accent-color: var(--accent);"
                             >
-                            <span>Feature on Homepage</span>
+                            <span>Tampilkan di Selected Projects (Home)</span>
                         </label>
                     </div>
                 </div>
             </div>
 
             <div class="form-section">
-                <h2 class="form-section-title">Links &amp; Media</h2>
-                <p class="form-section-desc">Only include real repository or live demo URLs.</p>
+                <h2 class="form-section-title">Tautan &amp; Media</h2>
+                <p class="form-section-desc">Masukkan tautan GitHub Repository atau Live Demo jika memang tersedia.</p>
 
                 <div class="form-grid-2" style="margin-bottom: 1.15rem;">
                     <div class="form-group">
                         <label for="repository_url" class="form-label">
-                            GitHub Repository URL <span class="optional-mark">(optional)</span>
+                            URL GitHub Repository <span class="optional-mark">(opsional)</span>
                         </label>
                         <input
                             type="url"
@@ -196,7 +196,7 @@
 
                     <div class="form-group">
                         <label for="live_url" class="form-label">
-                            Live Demo URL <span class="optional-mark">(optional)</span>
+                            URL Live Demo <span class="optional-mark">(opsional)</span>
                         </label>
                         <input
                             type="url"
@@ -213,7 +213,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="thumbnail" class="form-label">Thumbnail Image</label>
+                    <label for="thumbnail" class="form-label">Gambar Sampul (Thumbnail)</label>
                     <input
                         type="file"
                         id="thumbnail"
@@ -221,7 +221,7 @@
                         class="form-control @error('thumbnail') is-invalid @enderror"
                         accept="image/*"
                     >
-                    <small class="form-hint">JPG, JPEG, PNG, or WEBP. Max 2MB, min 400x300 px.</small>
+                    <small class="form-hint">Format JPG, JPEG, PNG, atau WEBP. Maksimal 2MB, dimensi minimal 400x300 px (disarankan rasio 16:9).</small>
                     @error('thumbnail')
                         <small class="text-danger">{{ $message }}</small>
                     @enderror

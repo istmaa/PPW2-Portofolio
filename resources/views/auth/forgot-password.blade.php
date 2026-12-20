@@ -1,10 +1,10 @@
 <x-guest-layout>
-    <x-slot:title>Forgot Password</x-slot>
+    <x-slot:title>Reset Password</x-slot>
 
     <div class="page-header">
-        <p class="micro-label">Account Recovery</p>
-        <h1 class="page-title">Forgot Password</h1>
-        <p class="page-subtitle">Enter your email address and we will send a password reset link.</p>
+        <p class="micro-label">Pemulihan Akun</p>
+        <h1 class="page-title">Lupa Kata Sandi</h1>
+        <p class="page-subtitle">Masukkan alamat email akunmu dan kami akan mengirimkan tautan untuk mengatur ulang kata sandi.</p>
     </div>
 
     @if (session('status'))
@@ -14,12 +14,12 @@
     @endif
 
     <div class="form-card">
-        <form method="POST" action="{{ route('password.email') }}" data-loading-text="Sending reset link...">
+        <form method="POST" action="{{ route('password.email') }}" data-loading-text="Mengirim tautan...">
             @csrf
 
             <div class="form-group">
                 <label for="email" class="form-label">
-                    Email Address <span class="required-mark" aria-hidden="true">*</span>
+                    Alamat Email <span class="required-mark" aria-hidden="true">*</span>
                 </label>
                 <input
                     type="email"
@@ -30,7 +30,7 @@
                     required
                     autofocus
                     autocomplete="email"
-                    placeholder="you@example.com"
+                    placeholder="nama@contoh.com"
                 >
                 @error('email')
                     <small class="text-danger">{{ $message }}</small>
@@ -38,8 +38,8 @@
             </div>
 
             <div class="btn-group" style="justify-content: space-between;">
-                <a href="{{ route('login') }}" class="btn btn-secondary">Back to Login</a>
-                <button type="submit" class="btn btn-primary">Send Reset Link</button>
+                <a href="{{ route('login') }}" class="btn btn-secondary">Kembali ke Login</a>
+                <button type="submit" class="btn btn-primary">Kirim Tautan Reset</button>
             </div>
         </form>
     </div>

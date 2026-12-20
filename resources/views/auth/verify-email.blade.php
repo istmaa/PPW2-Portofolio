@@ -1,27 +1,27 @@
 <x-guest-layout>
-    <x-slot:title>Verify Email</x-slot>
+    <x-slot:title>Verifikasi Email</x-slot>
 
     <div class="page-header">
-        <p class="micro-label">Account Verification</p>
-        <h1 class="page-title">Verify Email Address</h1>
-        <p class="page-subtitle">Please verify your email address using the link sent to your inbox.</p>
+        <p class="micro-label">Verifikasi Akun</p>
+        <h1 class="page-title">Verifikasi Alamat Email</h1>
+        <p class="page-subtitle">Silakan verifikasi alamat emailmu menggunakan tautan yang telah dikirim ke kotak masuk.</p>
     </div>
 
     @if (session('status') === 'verification-link-sent')
         <div class="alert alert-success" role="status">
-            <span>A new verification link has been sent to your email address.</span>
+            <span>Tautan verifikasi baru telah dikirim ke alamat emailmu.</span>
         </div>
     @endif
 
     <div class="form-card">
         <p class="card-text" style="margin-bottom: 1.25rem;">
-            Did not receive the email? Request a fresh verification link below.
+            Belum menerima email verifikasi? Kirim ulang tautan baru melalui tombol di bawah ini.
         </p>
 
         <div class="btn-group" style="justify-content: space-between; margin-top: 0;">
             <form method="POST" action="{{ route('verification.send') }}">
                 @csrf
-                <button type="submit" class="btn btn-primary">Resend Verification</button>
+                <button type="submit" class="btn btn-primary">Kirim Ulang Verifikasi</button>
             </form>
 
             <form method="POST" action="{{ route('logout') }}">

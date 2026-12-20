@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Manage Projects')
+@section('title', 'Projects')
 
 @section('content')
     <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -12,8 +12,8 @@
     <div class="page-header page-header-action">
         <div>
             <p class="micro-label">Pengelolaan Project</p>
-            <h1 class="page-title">Manage Projects</h1>
-            <p class="page-subtitle">Filter, edit, categorize, or move projects to Trash.</p>
+            <h1 class="page-title">Projects</h1>
+            <p class="page-subtitle">Cari, saring status, perbarui informasi, atau pindahkan proyek ke Trash.</p>
         </div>
         <div class="header-actions">
             <a href="{{ route('projects.trash') }}" class="btn btn-secondary">Trash</a>
@@ -36,7 +36,7 @@
                     id="search"
                     name="search"
                     value="{{ $search }}"
-                    placeholder="Search project title or description..."
+                    placeholder="Cari judul atau deskripsi proyek..."
                     class="form-control"
                 >
             </div>
@@ -44,7 +44,7 @@
             <div class="filter-group filter-group-select">
                 <label for="status" class="filter-label">Status</label>
                 <select name="status" id="status" class="form-control" onchange="this.form.submit()">
-                    <option value="">All Status</option>
+                    <option value="">Semua Status</option>
                     <option value="published" {{ $status === 'published' ? 'selected' : '' }}>Published</option>
                     <option value="draft" {{ $status === 'draft' ? 'selected' : '' }}>Draft</option>
                 </select>
@@ -53,7 +53,7 @@
             <div class="filter-group filter-group-select">
                 <label for="technology" class="filter-label">Technology</label>
                 <select name="technology" id="technology" class="form-control" onchange="this.form.submit()">
-                    <option value="">All Stack</option>
+                    <option value="">Semua Stack</option>
                     @foreach ($technologies as $tech)
                         <option value="{{ $tech }}" {{ $technology === $tech ? 'selected' : '' }}>
                             {{ $tech }}
@@ -63,7 +63,7 @@
             </div>
 
             <div class="filter-group filter-group-sm">
-                <label for="per_page" class="filter-label">Per Page</label>
+                <label for="per_page" class="filter-label">Per Halaman</label>
                 <select name="per_page" id="per_page" class="form-control" onchange="this.form.submit()">
                     <option value="5" {{ $perPage == 5 ? 'selected' : '' }}>5</option>
                     <option value="10" {{ $perPage == 10 ? 'selected' : '' }}>10</option>
@@ -72,7 +72,7 @@
             </div>
 
             <div class="filter-actions">
-                <button type="submit" class="btn btn-primary">Search</button>
+                <button type="submit" class="btn btn-primary">Cari</button>
                 @if ($search || $status || $technology || $perPage != 10)
                     <a href="{{ route('post.projects') }}" class="btn btn-secondary">Reset</a>
                 @endif
@@ -95,7 +95,7 @@
     @if ($projects->isEmpty())
         <div class="card empty-state">
             <h2>0 hasil ditemukan</h2>
-            <p class="card-text">No projects match the active search or status filter.</p>
+            <p class="card-text">Belum ada proyek yang sesuai dengan kata kunci atau filter status yang dipilih.</p>
             <div class="btn-group" style="justify-content: center;">
                 <a href="{{ route('post.projects') }}" class="btn btn-secondary">Reset Filter</a>
                 <a href="{{ route('projects.create') }}" class="btn btn-primary">Tambah Project</a>
@@ -108,17 +108,18 @@
                     <thead>
                         <tr>
                             <th class="col-num">#</th>
-                            <th class="col-project">Project</th>
-                            <th class="col-tech">Type &amp; Stack</th>
-                            <th class="col-date">Date</th>
+                            <th class="col-project">Proyek</th>
+                            <th class="col-tech">Tipe &amp; Stack</th>
+                            <th class="col-date">Tanggal</th>
                             <th class="col-status">Status</th>
-                            <th class="col-actions">Actions</th>
+                            <th class="col-actions">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($projects as $project)
                             @php
                                 $rowNum = $projects->firstItem() + $loop->index;
+                                $thumbUrl = $project->thumbnailUrl();
                             @endphp
                             <tr>
                                 <td class="col-num">
@@ -126,11 +127,11 @@
                                 </td>
                                 <td class="col-project">
                                     <div class="admin-project-cell">
-                                        @if ($project->thumbnail)
+                                        @if ($thumbUrl)
                                             <a href="{{ route('projects.show', $project) }}" style="display: block; flex-shrink: 0;">
                                                 <img
-                                                    src="{{ asset('storage/' . $project->thumbnail) }}"
-                                                    alt="{{ $project->title }}"
+                                                    src="{{ $thumbUrl }}"
+                                                    alt="{{ $project->coverAltText() }}"
                                                     class="admin-thumb-mini"
                                                 >
                                             </a>
@@ -173,17 +174,17 @@
                                 </td>
                                 <td class="col-actions">
                                     <div class="admin-actions-cell">
-                                        <a href="{{ route('projects.show', $project) }}" class="btn btn-secondary btn-sm">View</a>
+                                        <a href="{{ route('projects.show', $project) }}" class="btn btn-secondary btn-sm">Lihat</a>
                                         <a href="{{ route('projects.edit', $project) }}" class="btn btn-secondary btn-sm">Edit</a>
                                         <form
                                             action="{{ route('projects.destroy', $project) }}"
                                             method="POST"
-                                            onsubmit="return confirm('Move this project to Trash?');"
+                                            onsubmit="return confirm('Pindahkan proyek ini ke Trash?');"
                                             style="margin: 0; display: inline;"
                                         >
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                            <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
                                         </form>
                                     </div>
                                 </td>

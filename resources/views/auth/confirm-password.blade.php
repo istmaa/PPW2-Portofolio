@@ -1,19 +1,19 @@
 <x-guest-layout>
-    <x-slot:title>Confirm Password</x-slot>
+    <x-slot:title>Konfirmasi Kata Sandi</x-slot>
 
     <div class="page-header">
-        <p class="micro-label">Security Check</p>
-        <h1 class="page-title">Confirm Password</h1>
-        <p class="page-subtitle">This is a protected area. Please confirm your password before continuing.</p>
+        <p class="micro-label">Keamanan Akun</p>
+        <h1 class="page-title">Konfirmasi Kata Sandi</h1>
+        <p class="page-subtitle">Area ini dilindungi. Silakan masukkan kembali kata sandimu sebelum melanjutkan.</p>
     </div>
 
     <div class="form-card">
-        <form method="POST" action="{{ route('password.confirm') }}" data-loading-text="Confirming...">
+        <form method="POST" action="{{ route('password.confirm') }}" data-loading-text="Memverifikasi...">
             @csrf
 
             <div class="form-group">
                 <label for="password" class="form-label">
-                    Password <span class="required-mark" aria-hidden="true">*</span>
+                    Kata Sandi <span class="required-mark" aria-hidden="true">*</span>
                 </label>
                 <input
                     type="password"
@@ -22,7 +22,7 @@
                     class="form-control @error('password') is-invalid @enderror"
                     required
                     autocomplete="current-password"
-                    placeholder="Enter your password"
+                    placeholder="Masukkan kata sandi"
                 >
                 @error('password')
                     <small class="text-danger">{{ $message }}</small>
@@ -30,7 +30,7 @@
             </div>
 
             <div class="btn-group">
-                <button type="submit" class="btn btn-primary btn-block">Confirm</button>
+                <button type="submit" class="btn btn-primary btn-block">Konfirmasi</button>
             </div>
         </form>
     </div>

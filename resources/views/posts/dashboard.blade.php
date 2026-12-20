@@ -1,17 +1,17 @@
 @extends('layouts.app')
 
-@section('title', 'Admin Dashboard')
+@section('title', 'Dashboard')
 
 @section('content')
     <div class="page-header page-header-action">
         <div>
             <p class="micro-label">HQ Admin Workspace</p>
             <h1 class="page-title">Dashboard</h1>
-            <p class="page-subtitle">Overview of projects, categories, inbox messages, database cache, and queue workers.</p>
+            <p class="page-subtitle">Ringkasan data proyek, kategori, pesan masuk, status Cache database, serta antrean Queue Worker.</p>
         </div>
         <div class="header-actions">
-            <a href="{{ route('post.projects') }}" class="btn btn-secondary">Manage Projects</a>
-            <a href="{{ route('post.contacts') }}" class="btn btn-primary">Open Messages</a>
+            <a href="{{ route('post.projects') }}" class="btn btn-secondary">Kelola Projects</a>
+            <a href="{{ route('post.contacts') }}" class="btn btn-primary">Buka Messages</a>
         </div>
     </div>
 
@@ -21,12 +21,12 @@
         </div>
     @endif
 
-    <section aria-label="Core metrics">
+    <section aria-label="Ringkasan statistik">
         <div class="stat-grid">
             <x-stat-card
                 title="Total Projects"
                 :value="$totalProjects"
-                subtitle="All active records"
+                subtitle="Seluruh data aktif"
                 color="blue"
                 :href="route('post.projects')"
             />
@@ -34,7 +34,7 @@
             <x-stat-card
                 title="Published"
                 :value="$publishedProjects"
-                subtitle="Visible publicly"
+                subtitle="Tampil ke publik"
                 color="green"
                 :href="route('post.projects', ['status' => 'published'])"
             />
@@ -42,7 +42,7 @@
             <x-stat-card
                 title="Draft"
                 :value="$draftProjects"
-                subtitle="Admin only"
+                subtitle="Khusus admin"
                 color="amber"
                 :href="route('post.projects', ['status' => 'draft'])"
             />
@@ -50,14 +50,14 @@
             <x-stat-card
                 title="Categories"
                 :value="$totalCategories"
-                subtitle="API categories"
+                subtitle="Kategori REST API"
                 color="slate"
             />
 
             <x-stat-card
                 title="Messages"
                 :value="$totalMessages"
-                subtitle="Contact inbox"
+                subtitle="Pesan masuk"
                 color="indigo"
                 :href="route('post.contacts')"
             />
@@ -65,24 +65,24 @@
             <x-stat-card
                 title="Unread Messages"
                 :value="$unreadMessages"
-                subtitle="Needs review"
+                subtitle="Belum dibaca"
                 color="rose"
                 :href="route('post.contacts')"
             />
         </div>
     </section>
 
-    <section class="monitoring-grid" aria-label="Cache and queue monitoring">
+    <section class="monitoring-grid" aria-label="Monitoring Cache dan Queue">
         <div class="monitoring-card">
             <div class="monitoring-card-header">
                 <div>
                     <h2 class="card-title" style="margin-bottom: 0.15rem;">Monitoring Cache</h2>
-                    <p class="card-text" style="font-size: 0.85rem;">Live key status via <code>Cache::has()</code>.</p>
+                    <p class="card-text" style="font-size: 0.85rem;">Status kunci cache secara langsung melalui <code>Cache::has()</code>.</p>
                 </div>
-                <form action="{{ route('post.cache.clear') }}" method="POST" style="margin: 0;" data-loading-text="Clearing...">
+                <form action="{{ route('post.cache.clear') }}" method="POST" style="margin: 0;" data-loading-text="Membersihkan...">
                     @csrf
                     <input type="hidden" name="key" value="all">
-                    <button type="submit" class="btn btn-secondary btn-sm">Clear All</button>
+                    <button type="submit" class="btn btn-secondary btn-sm">Bersihkan Semua</button>
                 </form>
             </div>
 
@@ -101,7 +101,7 @@
                         <form action="{{ route('post.cache.clear') }}" method="POST" style="margin: 0;">
                             @csrf
                             <input type="hidden" name="key" value="experiences">
-                            <button type="submit" class="btn btn-secondary btn-sm">Clear</button>
+                            <button type="submit" class="btn btn-secondary btn-sm">Bersihkan</button>
                         </form>
                     </div>
                 </div>
@@ -120,15 +120,15 @@
                         <form action="{{ route('post.cache.clear') }}" method="POST" style="margin: 0;">
                             @csrf
                             <input type="hidden" name="key" value="educations">
-                            <button type="submit" class="btn btn-secondary btn-sm">Clear</button>
+                            <button type="submit" class="btn btn-secondary btn-sm">Bersihkan</button>
                         </form>
                     </div>
                 </div>
             </div>
 
             <div class="monitoring-card-footer">
-                <a href="{{ route('post.experiences.index') }}" class="btn btn-secondary btn-sm">Manage Experience</a>
-                <a href="{{ route('post.educations.index') }}" class="btn btn-secondary btn-sm">Manage Education</a>
+                <a href="{{ route('post.experiences.index') }}" class="btn btn-secondary btn-sm">Kelola Experience</a>
+                <a href="{{ route('post.educations.index') }}" class="btn btn-secondary btn-sm">Kelola Education</a>
             </div>
         </div>
 
@@ -136,7 +136,7 @@
             <div class="monitoring-card-header">
                 <div>
                     <h2 class="card-title" style="margin-bottom: 0.15rem;">Monitoring Queue</h2>
-                    <p class="card-text" style="font-size: 0.85rem;">Actual row counts from <code>jobs</code> and <code>failed_jobs</code>.</p>
+                    <p class="card-text" style="font-size: 0.85rem;">Jumlah baris aktual pada tabel <code>jobs</code> dan <code>failed_jobs</code>.</p>
                 </div>
                 <span class="tag">{{ config('queue.default') }}</span>
             </div>
@@ -145,13 +145,13 @@
                 <div class="queue-metric-box queue-metric-pending">
                     <span class="stat-card-title">Pending Jobs</span>
                     <span class="stat-card-value">{{ $pendingJobs }}</span>
-                    <span class="stat-card-subtitle">Waiting for worker</span>
+                    <span class="stat-card-subtitle">Menunggu diproses worker</span>
                 </div>
 
                 <div class="queue-metric-box queue-metric-failed">
                     <span class="stat-card-title">Failed Jobs</span>
                     <span class="stat-card-value">{{ $failedJobs }}</span>
-                    <span class="stat-card-subtitle">Failed after retries</span>
+                    <span class="stat-card-subtitle">Gagal setelah percobaan ulang</span>
                 </div>
             </div>
 
@@ -169,27 +169,27 @@
     <section class="admin-table-card" style="margin-top: 1.75rem;" aria-labelledby="recent-contacts-heading">
         <div class="admin-table-card-header">
             <div>
-                <h2 id="recent-contacts-heading" class="card-title" style="margin-bottom: 0.15rem;">Recent Messages</h2>
-                <p class="card-text" style="font-size: 0.86rem;">Latest five submissions from the contact form.</p>
+                <h2 id="recent-contacts-heading" class="card-title" style="margin-bottom: 0.15rem;">Messages Terbaru</h2>
+                <p class="card-text" style="font-size: 0.86rem;">Lima pesan terakhir yang dikirim melalui formulir Contact.</p>
             </div>
-            <a href="{{ route('post.contacts') }}" class="btn btn-secondary btn-sm">All Messages</a>
+            <a href="{{ route('post.contacts') }}" class="btn btn-secondary btn-sm">Semua Messages</a>
         </div>
 
         @if ($recentContacts->isEmpty())
             <div class="empty-state">
-                <h3>No messages yet</h3>
-                <p class="card-text">Messages sent through <code>/contact</code> will appear here.</p>
+                <h3>Belum ada pesan masuk</h3>
+                <p class="card-text">Pesan yang dikirim pengunjung melalui <code>/contact</code> akan tampil di sini.</p>
             </div>
         @else
             <div class="admin-table-wrapper">
                 <table class="admin-table">
                     <thead>
                         <tr>
-                            <th>Sender</th>
-                            <th>Subject</th>
-                            <th class="col-date">Received</th>
+                            <th>Pengirim</th>
+                            <th>Subjek</th>
+                            <th class="col-date">Waktu Masuk</th>
                             <th class="col-status">Status</th>
-                            <th class="col-actions">Action</th>
+                            <th class="col-actions">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -203,7 +203,7 @@
                                         <span class="admin-project-desc">{{ $contact->email }}</span>
                                     </div>
                                 </td>
-                                <td>{{ $contact->subject ?: '(No Subject)' }}</td>
+                                <td>{{ $contact->subject ?: '(Tanpa Subjek)' }}</td>
                                 <td class="col-date">
                                     <span class="project-date">{{ $contact->created_at->format('d M Y, H:i') }}</span>
                                 </td>
@@ -215,7 +215,7 @@
                                     @endif
                                 </td>
                                 <td class="col-actions">
-                                    <a href="{{ route('post.contacts.show', $contact) }}" class="btn btn-secondary btn-sm">Open</a>
+                                    <a href="{{ route('post.contacts.show', $contact) }}" class="btn btn-secondary btn-sm">Buka</a>
                                 </td>
                             </tr>
                         @endforeach

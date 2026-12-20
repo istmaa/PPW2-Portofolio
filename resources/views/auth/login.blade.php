@@ -3,8 +3,8 @@
 
     <div class="page-header">
         <p class="micro-label">HQ Admin Access</p>
-        <h1 class="page-title">Sign In</h1>
-        <p class="page-subtitle">Enter your account credentials to manage projects, messages, and portfolio content.</p>
+        <h1 class="page-title">Login</h1>
+        <p class="page-subtitle">Masuk dengan akunmu untuk mengelola proyek, pesan masuk, dan konten portofolio.</p>
     </div>
 
     @if (session('status'))
@@ -14,12 +14,12 @@
     @endif
 
     <div class="form-card">
-        <form method="POST" action="{{ route('login') }}" data-loading-text="Signing in...">
+        <form method="POST" action="{{ route('login') }}" data-loading-text="Memproses login...">
             @csrf
 
             <div class="form-group">
                 <label for="email" class="form-label">
-                    Email Address <span class="required-mark" aria-hidden="true">*</span>
+                    Alamat Email <span class="required-mark" aria-hidden="true">*</span>
                 </label>
                 <input
                     type="email"
@@ -30,7 +30,7 @@
                     required
                     autofocus
                     autocomplete="username"
-                    placeholder="you@example.com"
+                    placeholder="nama@contoh.com"
                 >
                 @error('email')
                     <small class="text-danger">{{ $message }}</small>
@@ -39,7 +39,7 @@
 
             <div class="form-group">
                 <label for="password" class="form-label">
-                    Password <span class="required-mark" aria-hidden="true">*</span>
+                    Kata Sandi <span class="required-mark" aria-hidden="true">*</span>
                 </label>
                 <input
                     type="password"
@@ -48,7 +48,7 @@
                     class="form-control @error('password') is-invalid @enderror"
                     required
                     autocomplete="current-password"
-                    placeholder="Enter your password"
+                    placeholder="Masukkan kata sandi"
                 >
                 @error('password')
                     <small class="text-danger">{{ $message }}</small>
@@ -63,15 +63,15 @@
                         name="remember"
                         style="width: 1.1rem; height: 1.1rem; accent-color: var(--accent); cursor: pointer;"
                     >
-                    <span>Remember me</span>
+                    <span>Ingat saya</span>
                 </label>
 
                 @if (Route::has('password.request'))
-                    <a href="{{ route('password.request') }}" class="text-link">Forgot password?</a>
+                    <a href="{{ route('password.request') }}" class="text-link">Lupa kata sandi?</a>
                 @endif
             </div>
 
-            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
         </form>
     </div>
 </x-guest-layout>

@@ -2,18 +2,18 @@
     <x-slot:title>Register</x-slot>
 
     <div class="page-header">
-        <p class="micro-label">Create Account</p>
+        <p class="micro-label">Buat Akun</p>
         <h1 class="page-title">Register</h1>
-        <p class="page-subtitle">Create a new account to access authenticated routes.</p>
+        <p class="page-subtitle">Daftarkan akun baru untuk mengakses halaman yang membutuhkan autentikasi.</p>
     </div>
 
     <div class="form-card">
-        <form method="POST" action="{{ route('register') }}" data-loading-text="Creating account...">
+        <form method="POST" action="{{ route('register') }}" data-loading-text="Mendaftarkan akun...">
             @csrf
 
             <div class="form-group">
                 <label for="name" class="form-label">
-                    Full Name <span class="required-mark" aria-hidden="true">*</span>
+                    Nama Lengkap <span class="required-mark" aria-hidden="true">*</span>
                 </label>
                 <input
                     type="text"
@@ -24,7 +24,7 @@
                     required
                     autofocus
                     autocomplete="name"
-                    placeholder="Your name"
+                    placeholder="Nama kamu"
                 >
                 @error('name')
                     <small class="text-danger">{{ $message }}</small>
@@ -33,7 +33,7 @@
 
             <div class="form-group">
                 <label for="email" class="form-label">
-                    Email Address <span class="required-mark" aria-hidden="true">*</span>
+                    Alamat Email <span class="required-mark" aria-hidden="true">*</span>
                 </label>
                 <input
                     type="email"
@@ -43,7 +43,7 @@
                     value="{{ old('email') }}"
                     required
                     autocomplete="username"
-                    placeholder="you@example.com"
+                    placeholder="nama@contoh.com"
                 >
                 @error('email')
                     <small class="text-danger">{{ $message }}</small>
@@ -52,7 +52,7 @@
 
             <div class="form-group">
                 <label for="password" class="form-label">
-                    Password <span class="required-mark" aria-hidden="true">*</span>
+                    Kata Sandi <span class="required-mark" aria-hidden="true">*</span>
                 </label>
                 <input
                     type="password"
@@ -61,7 +61,7 @@
                     class="form-control @error('password') is-invalid @enderror"
                     required
                     autocomplete="new-password"
-                    placeholder="Minimum 8 characters"
+                    placeholder="Minimal 8 karakter"
                 >
                 @error('password')
                     <small class="text-danger">{{ $message }}</small>
@@ -70,7 +70,7 @@
 
             <div class="form-group">
                 <label for="password_confirmation" class="form-label">
-                    Confirm Password <span class="required-mark" aria-hidden="true">*</span>
+                    Konfirmasi Kata Sandi <span class="required-mark" aria-hidden="true">*</span>
                 </label>
                 <input
                     type="password"
@@ -79,7 +79,7 @@
                     class="form-control @error('password_confirmation') is-invalid @enderror"
                     required
                     autocomplete="new-password"
-                    placeholder="Repeat password"
+                    placeholder="Ulangi kata sandi"
                 >
                 @error('password_confirmation')
                     <small class="text-danger">{{ $message }}</small>
@@ -87,7 +87,7 @@
             </div>
 
             <div class="btn-group" style="justify-content: space-between;">
-                <a href="{{ route('login') }}" class="text-link">Already registered? Login</a>
+                <a href="{{ route('login') }}" class="text-link">Sudah punya akun? Login</a>
                 <button type="submit" class="btn btn-primary">Register</button>
             </div>
         </form>

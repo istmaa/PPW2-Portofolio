@@ -15,10 +15,10 @@
         <div>
             <p class="micro-label">Soft Deletes</p>
             <h1 class="page-title">Trash</h1>
-            <p class="page-subtitle">Soft-deleted projects can be restored or permanently removed along with their uploaded files.</p>
+            <p class="page-subtitle">Proyek yang dihapus sementara bisa dipulihkan kembali atau dihapus permanen beserta file unggahannya.</p>
         </div>
         <div class="header-actions">
-            <a href="{{ route('post.projects') }}" class="btn btn-secondary">Back to Projects</a>
+            <a href="{{ route('post.projects') }}" class="btn btn-secondary">Kembali ke Projects</a>
         </div>
     </div>
 
@@ -30,9 +30,9 @@
 
     @if ($projects->isEmpty())
         <div class="card empty-state">
-            <h2>Trash is empty</h2>
-            <p class="card-text">No soft-deleted projects at the moment.</p>
-            <a href="{{ route('post.projects') }}" class="btn btn-secondary">Back to Projects</a>
+            <h2>Trash kosong</h2>
+            <p class="card-text">Belum ada proyek yang berada di daftar hapus sementara.</p>
+            <a href="{{ route('post.projects') }}" class="btn btn-secondary">Kembali ke Projects</a>
         </div>
     @else
         <div class="admin-table-card">
@@ -40,10 +40,10 @@
                 <table class="admin-table">
                     <thead>
                         <tr>
-                            <th>Project</th>
+                            <th>Proyek</th>
                             <th class="col-status">Status</th>
-                            <th class="col-date">Deleted At</th>
-                            <th class="col-actions">Actions</th>
+                            <th class="col-date">Dihapus Pada</th>
+                            <th class="col-actions">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -68,18 +68,18 @@
                                         <form action="{{ route('projects.restore', $project) }}" method="POST" style="margin: 0;">
                                             @csrf
                                             @method('PATCH')
-                                            <button type="submit" class="btn btn-secondary btn-sm">Restore</button>
+                                            <button type="submit" class="btn btn-secondary btn-sm">Pulihkan</button>
                                         </form>
 
                                         <form
                                             action="{{ route('projects.forceDelete', $project) }}"
                                             method="POST"
-                                            onsubmit="return confirm('Permanently delete this project and its uploaded files? This cannot be undone.');"
+                                            onsubmit="return confirm('Hapus proyek ini secara permanen beserta file unggahannya? Tindakan ini tidak bisa dibatalkan.');"
                                             style="margin: 0;"
                                         >
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-danger btn-sm">Delete Permanently</button>
+                                            <button type="submit" class="btn btn-danger btn-sm">Hapus Permanen</button>
                                         </form>
                                     </div>
                                 </td>
