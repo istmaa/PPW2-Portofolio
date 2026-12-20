@@ -1,64 +1,55 @@
-# Portofolio Web Laravel (PPW2)
+# HQ. - Personal Developer Portfolio (Laravel PPW2)
 
-Website portofolio pribadi dan panel administrasi berbasis Laravel yang dikembangkan oleh **Haydar Istma Ulhaq** (D4 Teknologi Rekayasa Perangkat Lunak, Universitas Gadjah Mada) sepanjang Praktikum Pemrograman Web 2.
+Personal developer portfolio and admin workspace for **Haydar Istma Ulhaq (`HQ.`)**, Applied Bachelor's Degree student in Software Engineering Technology (D4 TRPL) at Universitas Gadjah Mada, Yogyakarta.
 
-## Ringkasan Fitur
+Built with **Laravel 13**, **Blade**, **MySQL**, **Tailwind CSS v4**, and lightweight vanilla JavaScript (no frontend SPA framework), preserving all Praktikum Pemrograman Web 2 (PPW2) UAS requirements.
 
-### Halaman Publik
-- **Beranda (`/`)**: Ringkasan profil akademik, fokus pengembangan, proyek terbaru dari database, dan tautan kontak.
-- **Tentang (`/about`)**: Latar belakang studi, daftar teknologi, serta riwayat pengalaman yang di-cache menggunakan `Cache::remember()`.
-- **Pendidikan (`/education`)**: Timeline riwayat pendidikan formal dari database yang juga memanfaatkan caching.
-- **Katalog Proyek (`/projects`)**: Pencarian judul/deskripsi, filter teknologi, pengurutan berdasarkan tanggal (`newest` / `oldest`), pilihan jumlah per halaman (`5`, `10`, `25`), pagination dengan `withQueryString()`, dan halaman detail beserta galeri gambar.
-- **Kontak (`/contact`)**: Formulir pengiriman pesan dengan validasi input, rate limiting (`3` permintaan per menit per IP), serta pengiriman notifikasi asynchronous melalui Laravel Queue.
+## Key Features
 
-### Panel Admin (`/post/*`)
-Dilindungi middleware `auth` dan `admin` (`EnsureAdmin` berdasarkan kolom `users.role`):
-- **Dashboard Admin (`/post/dashboard`)**: Statistik proyek (total, published, draft), kategori, pesan masuk dan belum dibaca, widget **Monitoring Cache** (`Cache::has()` + tombol bersihkan cache), widget **Monitoring Queue** (`jobs` dan `failed_jobs`), serta ringkasan pesan terbaru.
-- **Kelola Proyek (`/post/projects`)**: Pencarian, filter status dan teknologi, tambah/edit proyek lengkap dengan kategori, unggah dan penggantian thumbnail, pengelolaan galeri multi-gambar, serta soft delete, restore, dan hapus permanen di `/projects/trash`.
-- **Pesan Masuk (`/post/contacts`)**: Daftar pesan terpaginasi dengan penandaan otomatis `is_read = true` saat pesan dibuka.
-- **Kelola Pengalaman & Pendidikan (`/post/experiences`, `/post/educations`)**: Tambah, edit langsung, dan hapus data yang otomatis melakukan cache invalidation (`Cache::forget()`).
+### Public Portfolio
+- **Home (`/`)**: Full-bleed dark studio hero (`HQ.`), selected real coursework and team projects (`SteamRent`, `TP Laboratory Research Group Website`, `Personal Portfolio Website`, `Fakultas Sihir UGM`, and planned `TP Laboratory Research Group Android App`), technical skills, and direct contact links.
+- **About (`/about`) & Education (`/education`)**: Personal introduction, technical stack, downloadable CV (`public/files/Haydar-Istma-Ulhaq-CV.pdf`), organizational experience, and education timeline powered by database caching (`Cache::remember()`).
+- **Projects (`/projects`)**: Prioritizes real projects (`Selected Work` / `In Planning`) ahead of the 25 unique `Practice / Demo` sample records, with tabs by project type, search, category filter, technology filter, date sorting, pagination (`withQueryString()`), and project detail pages with galleries.
+- **Contact (`/contact`)**: Validated contact form with rate limiting (`3 requests/min` per IP) and asynchronous `SendContactNotification` queue dispatch.
+
+### Admin Workspace (`/post/*`)
+Protected by `auth` and role-based `admin` middleware (`EnsureAdmin`):
+- **Dashboard (`/post/dashboard`)**: 6 live metric cards, **Monitoring Cache** widget (`Cache::has()` + clear controls), **Monitoring Queue** widget (`jobs` and `failed_jobs` counts), and recent inbox messages.
+- **Projects CRUD (`/post/projects`, `/projects/create`, `/projects/{id}/edit`, `/projects/trash`)**: Create/edit projects with `category_id`, `project_type`, `is_featured`, `repository_url`, `live_url`, thumbnail replacement/cleanup, multi-image gallery uploads, soft delete, restore, and permanent delete.
+- **Messages (`/post/contacts`)**: Paginated contact inbox that automatically marks messages as read (`is_read = true`) when opened.
+- **Experience & Education (`/post/experiences`, `/post/educations`)**: Create, inline edit (`PUT`), and delete records with automatic cache invalidation (`Cache::forget()`).
 
 ### REST API & Rate Limiting
-- `GET /api/projects`: Daftar proyek `published` terpaginasi (`ProjectResource`) dengan dukungan query `?search=` dan `?category=<slug>`.
-- `GET /api/projects/{project:slug}`: Detail satu proyek dalam format JSON (mengembalikan 404 JSON jika tidak ditemukan atau masih `draft`).
-- `GET /api/categories`: Daftar kategori beserta `projects_count` melalui `withCount('projects')` (`CategoryResource`).
-- Rate limiter `portfolio-api`: maksimal `60` request per menit per IP (mengembalikan HTTP `429 Too Many Requests` saat terlampaui).
+- `GET /api/projects`: Paginated published projects (`ProjectResource`) supporting `?search=` and `?category=<slug>`.
+- `GET /api/projects/{project:slug}`: Single published project JSON response (404 JSON for drafts or unknown slugs).
+- `GET /api/categories`: Categories with `projects_count` via `withCount('projects')` (`CategoryResource`).
+- Named limiter `portfolio-api`: 60 requests/min per IP (HTTP `429 Too Many Requests` when exceeded).
 
-## Teknologi
+## Architecture & Motion
 
-- PHP `^8.3` & Laravel `13`
-- Blade Templates & Tailwind CSS `v4` (Vite)
-- MySQL (database utama, cache, dan queue)
-- PHPUnit untuk automated feature testing
+- **Backend & Views**: Pure Laravel MVC + Blade templates.
+- **Styling**: Custom CSS design system tokens in `resources/css/app.css` compiled with Vite + Tailwind CSS v4.
+- **Client Interactivity**: Lightweight vanilla JavaScript (~80 lines in `resources/js/app.js`) handling the mobile menu drawer (`Escape` support), `IntersectionObserver` scroll-reveal (honoring `prefers-reduced-motion`), form submit loading states, and inline edit toggles.
 
-## Menjalankan Proyek Secara Lokal
+## Local Setup & Testing
 
-1. Salin konfigurasi environment dan siapkan key aplikasi:
-   ```bash
-   cp .env.example .env
-   composer install
-   npm install
-   php artisan key:generate
-   ```
-2. Atur koneksi database pada `.env`, jalankan migrasi, seeder, dan storage symlink:
-   ```bash
-   php artisan migrate
-   php artisan db:seed
-   php artisan storage:link
-   ```
-3. Kompilasi aset frontend dan jalankan server lokal:
-   ```bash
-   npm run build
-   php artisan serve
-   ```
-4. Untuk memproses antrean notifikasi kontak secara asynchronous:
-   ```bash
-   php artisan queue:work
-   ```
+```bash
+composer install
+npm install
+php artisan migrate
+php artisan db:seed
+php artisan storage:link
+npm run build
+php artisan serve
+```
 
-## Pengujian Otomatis
+Run queue worker for asynchronous contact notifications:
 
-Jalankan seluruh rangkaian pengujian PHPUnit:
+```bash
+php artisan queue:work
+```
+
+Run the full automated PHPUnit suite:
 
 ```bash
 php artisan test

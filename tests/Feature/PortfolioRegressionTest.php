@@ -146,4 +146,81 @@ class PortfolioRegressionTest extends TestCase
             ->assertOk()
             ->assertSee(route('post.educations.update', $education), false);
     }
+
+    public function test_projects_catalog_filters_by_type_and_category_and_labels_planned_work(): void
+    {
+        $web = Category::create(['name' => 'Web Development', 'slug' => 'web-development']);
+        $mobile = Category::create(['name' => 'Mobile App', 'slug' => 'mobile-app']);
+
+        Project::create([
+            'title' => 'SteamRent',
+            'description' => 'Game rental web application built with PHP and MySQL.',
+            'status' => 'published',
+            'project_type' => 'actual',
+            'is_featured' => true,
+            'technology' => 'PHP',
+            'category_id' => $web->id,
+            'repository_url' => 'https://github.com/istmaa/steamrent-game-rental',
+        ]);
+
+        Project::create([
+            'title' => 'TP Laboratory Android App',
+            'description' => 'Currently in the planning stage; implementation has not started.',
+            'status' => 'published',
+            'project_type' => 'planned',
+            'is_featured' => true,
+            'technology' => 'Kotlin',
+            'category_id' => $mobile->id,
+        ]);
+
+        Project::create([
+            'title' => 'Demo Sample Inventory',
+            'description' => 'Practice demo project for pagination testing.',
+            'status' => 'published',
+            'project_type' => 'sample',
+            'technology' => 'Laravel',
+            'category_id' => $web->id,
+        ]);
+
+        $this->get(route('projects.index', ['type' => 'actual']))
+            ->assertOk()
+            ->assertSee('SteamRent')
+            ->assertSee('TP Laboratory Android App')
+            ->assertSee('In Planning')
+            ->assertDontSee('Demo Sample Inventory');
+
+        $this->get(route('projects.index', ['type' => 'sample']))
+            ->assertOk()
+            ->assertSee('Demo Sample Inventory')
+            ->assertDontSee('SteamRent');
+
+        $this->get(route('projects.index', ['category' => 'mobile-app']))
+            ->assertOk()
+            ->assertSee('TP Laboratory Android App')
+            ->assertDontSee('SteamRent');
+    }
+
+    public function test_admin_can_save_project_type_featured_and_external_urls(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)->post(route('projects.store'), [
+            'title' => 'HQ Backend Service',
+            'description' => 'REST API service built with Laravel for academic coursework.',
+            'status' => 'published',
+            'project_type' => 'actual',
+            'is_featured' => '1',
+            'technology' => 'Laravel',
+            'repository_url' => 'https://github.com/istmaa/PPW2-Portofolio',
+            'live_url' => 'https://haqi-steamrent.trpl25.com',
+        ])->assertRedirect(route('projects.index'));
+
+        $this->assertDatabaseHas('projects', [
+            'title' => 'HQ Backend Service',
+            'project_type' => 'actual',
+            'is_featured' => true,
+            'repository_url' => 'https://github.com/istmaa/PPW2-Portofolio',
+            'live_url' => 'https://haqi-steamrent.trpl25.com',
+        ]);
+    }
 }
