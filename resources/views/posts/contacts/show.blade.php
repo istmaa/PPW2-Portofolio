@@ -3,14 +3,22 @@
 @section('title', 'Detail Pesan')
 
 @section('content')
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ route('post.dashboard') }}">Dashboard</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ route('post.contacts') }}">Pesan Masuk</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ $contact->subject ?: '(Tanpa Subjek)' }}</span>
+    </nav>
 
     <div class="page-header page-header-action">
         <div>
             <h1 class="page-title">{{ $contact->subject ?: '(Tanpa Subjek)' }}</h1>
-            <p class="page-subtitle">Detail pesan masuk dari {{ $contact->name }}.</p>
+            <p class="page-subtitle">Pesan dari {{ $contact->name }} ({{ $contact->email }}).</p>
         </div>
-        <div style="display: flex; gap: 0.5rem; align-items: center;">
-            <a href="{{ route('post.contacts') }}" class="btn btn-secondary">Kembali ke Messages</a>
+        <div class="header-actions">
+            <a href="mailto:{{ $contact->email }}?subject={{ rawurlencode('Re: ' . ($contact->subject ?: 'Pesan Portofolio')) }}" class="btn btn-primary">Balas via Email</a>
+            <a href="{{ route('post.contacts') }}" class="btn btn-secondary">Kembali ke Pesan Masuk</a>
         </div>
     </div>
 
@@ -45,9 +53,8 @@
         </ul>
 
         <div>
-            <h2 class="card-title" style="font-size: 0.95rem; margin-bottom: 0.5rem;">Isi Pesan</h2>
+            <h2 class="card-title" style="font-size: 1rem; margin-bottom: 0.65rem;">Isi Pesan</h2>
             <div class="contact-message-body">{{ $contact->message }}</div>
         </div>
     </div>
-
 @endsection

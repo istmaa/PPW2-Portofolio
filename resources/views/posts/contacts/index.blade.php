@@ -1,17 +1,21 @@
 @extends('layouts.app')
 
-@section('title', 'Messages - Admin Contacts')
+@section('title', 'Pesan Masuk')
 
 @section('content')
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ route('post.dashboard') }}">Dashboard</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Pesan Masuk</span>
+    </nav>
 
     <div class="page-header page-header-action">
         <div>
-            <h1 class="page-title">Messages</h1>
-            <p class="page-subtitle">Daftar pesan yang masuk melalui halaman kontak.</p>
+            <h1 class="page-title">Pesan Masuk</h1>
+            <p class="page-subtitle">Daftar pesan yang dikirim pengunjung melalui halaman kontak.</p>
         </div>
-        <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-            <a href="{{ route('post.dashboard') }}" class="btn btn-secondary">Dashboard</a>
-            <a href="{{ route('contact') }}" class="btn btn-secondary">Form Kontak</a>
+        <div class="header-actions">
+            <a href="{{ route('contact') }}" class="btn btn-secondary">Lihat Form Kontak</a>
         </div>
     </div>
 
@@ -26,9 +30,9 @@
 
     @if ($contacts->isEmpty())
         <div class="card empty-state">
-            <h3 style="font-size: 1.15rem; margin-bottom: 0.35rem; color: var(--color-text-main);">Belum ada pesan masuk</h3>
-            <p class="card-text" style="color: var(--color-text-muted);">
-                Pesan yang dikirim melalui halaman <code>/contact</code> akan muncul di sini.
+            <h2>Belum ada pesan masuk</h2>
+            <p class="card-text">
+                Pesan yang dikirim melalui halaman <code>/contact</code> akan tercatat otomatis di daftar ini.
             </p>
         </div>
     @else
@@ -59,9 +63,7 @@
                                         <span class="admin-project-desc">{{ $contact->email }}</span>
                                     </div>
                                 </td>
-                                <td>
-                                    <span>{{ $contact->subject ?: '(Tanpa Subjek)' }}</span>
-                                </td>
+                                <td>{{ $contact->subject ?: '(Tanpa Subjek)' }}</td>
                                 <td class="col-date">
                                     <span class="project-date">{{ $contact->created_at->format('d M Y, H:i') }}</span>
                                 </td>
@@ -73,9 +75,7 @@
                                     @endif
                                 </td>
                                 <td class="col-actions">
-                                    <a href="{{ route('post.contacts.show', $contact) }}" class="btn btn-secondary btn-sm">
-                                        Buka
-                                    </a>
+                                    <a href="{{ route('post.contacts.show', $contact) }}" class="btn btn-secondary btn-sm">Buka</a>
                                 </td>
                             </tr>
                         @endforeach
@@ -93,5 +93,4 @@
             {{ $contacts->links() }}
         </div>
     @endif
-
 @endsection
