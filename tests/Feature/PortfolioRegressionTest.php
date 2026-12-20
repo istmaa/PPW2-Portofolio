@@ -1,0 +1,149 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Category;
+use App\Models\Education;
+use App\Models\Experience;
+use App\Models\Project;
+use App\Models\User;
+use Database\Seeders\ProjectSampleSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class PortfolioRegressionTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_public_pages_hide_admin_action_buttons_from_guests_and_show_contact_link(): void
+    {
+        $project = Project::create([
+            'title' => 'Proyek Publik Terverifikasi',
+            'description' => 'Deskripsi proyek publik untuk pengujian tombol admin.',
+            'status' => 'published',
+            'technology' => 'Laravel',
+        ]);
+
+        $indexResponse = $this->get(route('projects.index'));
+        $indexResponse->assertOk()
+            ->assertSee(route('contact'))
+            ->assertDontSee('Tambah Project')
+            ->assertDontSee(route('projects.trash'));
+
+        $showResponse = $this->get(route('projects.show', $project));
+        $showResponse->assertOk()
+            ->assertSee('Proyek Publik Terverifikasi')
+            ->assertDontSee('Edit Project')
+            ->assertDontSee('Hapus Project');
+    }
+
+    public function test_draft_project_detail_returns_404_for_non_admins_and_200_for_admin(): void
+    {
+        $draft = Project::create([
+            'title' => 'Proyek Draft Rahasia',
+            'description' => 'Masih dalam tahap penyusunan internal.',
+            'status' => 'draft',
+        ]);
+
+        $user = User::factory()->create(['role' => 'user']);
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->get(route('projects.show', $draft))->assertNotFound();
+        $this->actingAs($user)->get(route('projects.show', $draft))->assertNotFound();
+        $this->actingAs($admin)->get(route('projects.show', $draft))
+            ->assertOk()
+            ->assertSee('Proyek Draft Rahasia');
+    }
+
+    public function test_admin_can_create_and_update_project_with_category(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $web = Category::create(['name' => 'Web Development', 'slug' => 'web-development']);
+        $backend = Category::create(['name' => 'Backend & Services', 'slug' => 'backend-services']);
+
+        $this->actingAs($admin)->post(route('projects.store'), [
+            'title' => 'Layanan Inventaris Kampus',
+            'description' => 'Aplikasi pengelolaan data perangkat praktikum laboratorium.',
+            'status' => 'published',
+            'category_id' => $web->id,
+            'technology' => 'Laravel',
+        ])->assertRedirect(route('projects.index'));
+
+        $project = Project::where('title', 'Layanan Inventaris Kampus')->firstOrFail();
+        $this->assertSame($web->id, $project->category_id);
+
+        $this->actingAs($admin)->put(route('projects.update', $project), [
+            'title' => 'Layanan Inventaris Kampus',
+            'description' => 'Aplikasi pengelolaan data perangkat praktikum laboratorium.',
+            'status' => 'published',
+            'category_id' => $backend->id,
+            'technology' => 'Laravel',
+        ])->assertRedirect(route('projects.show', $project));
+
+        $project->refresh();
+        $this->assertSame($backend->id, $project->category_id);
+    }
+
+    public function test_project_sample_seeder_is_idempotent_across_repeated_runs(): void
+    {
+        $this->seed(ProjectSampleSeeder::class);
+        $this->seed(ProjectSampleSeeder::class);
+
+        $this->assertSame(25, Project::count());
+        $this->assertSame(25, Project::distinct('title')->count('title'));
+        $this->assertSame(25, Project::whereNotNull('category_id')->count());
+    }
+
+    public function test_homepage_displays_real_published_projects_and_excludes_drafts(): void
+    {
+        Project::create([
+            'title' => 'Aplikasi Katalog Publik',
+            'description' => 'Proyek yang siap tampil di halaman beranda.',
+            'status' => 'published',
+            'technology' => 'Laravel',
+            'project_date' => '2026-05-01',
+        ]);
+
+        Project::create([
+            'title' => 'Catatan Draft Internal',
+            'description' => 'Tidak boleh muncul di halaman beranda.',
+            'status' => 'draft',
+            'technology' => 'PHP',
+            'project_date' => '2026-05-02',
+        ]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Aplikasi Katalog Publik')
+            ->assertDontSee('Catatan Draft Internal');
+    }
+
+    public function test_admin_experiences_and_educations_views_render_inline_edit_forms(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $experience = Experience::create([
+            'role' => 'Asisten Lab',
+            'organization' => 'UGM',
+            'period' => '2025 - 2026',
+            'description' => 'Mendampingi praktikum pemrograman web.',
+            'sort_order' => 1,
+        ]);
+
+        $education = Education::create([
+            'institution' => 'Universitas Gadjah Mada',
+            'program' => 'D4 TRPL',
+            'period' => '2024 - Sekarang',
+            'description' => 'Program studi rekayasa perangkat lunak.',
+            'sort_order' => 1,
+        ]);
+
+        $this->actingAs($admin)->get(route('post.experiences.index'))
+            ->assertOk()
+            ->assertSee(route('post.experiences.update', $experience), false);
+
+        $this->actingAs($admin)->get(route('post.educations.index'))
+            ->assertOk()
+            ->assertSee(route('post.educations.update', $education), false);
+    }
+}
