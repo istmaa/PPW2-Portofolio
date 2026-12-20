@@ -3,84 +3,82 @@
 @section('title', 'Dashboard Admin')
 
 @section('content')
-
     <div class="page-header page-header-action">
         <div>
             <h1 class="page-title">Dashboard Admin</h1>
-            <p class="page-subtitle">Ringkasan data proyek, kategori, pesan masuk, cache, dan antrean queue.</p>
+            <p class="page-subtitle">Ringkasan data proyek, kategori API, pesan masuk, status cache, dan antrean queue.</p>
         </div>
-        <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-            <a href="{{ route('post.projects') }}" class="btn btn-secondary">Manage Projects</a>
-            <a href="{{ route('post.contacts') }}" class="btn btn-primary">Lihat Messages</a>
+        <div class="header-actions">
+            <a href="{{ route('post.projects') }}" class="btn btn-secondary">Kelola Proyek</a>
+            <a href="{{ route('post.contacts') }}" class="btn btn-primary">Lihat Pesan</a>
         </div>
     </div>
 
     @if (session('success'))
-        <div class="alert alert-success">
-            <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-            </svg>
+        <div class="alert alert-success" role="status">
             <span>{{ session('success') }}</span>
         </div>
     @endif
 
-    <div class="stat-grid">
-        <x-stat-card
-            title="Total Projects"
-            :value="$totalProjects"
-            subtitle="Seluruh data proyek"
-            color="blue"
-            :href="route('post.projects')"
-        />
+    <section aria-label="Statistik utama">
+        <div class="stat-grid">
+            <x-stat-card
+                title="Total Projects"
+                :value="$totalProjects"
+                subtitle="Seluruh data proyek"
+                color="blue"
+                :href="route('post.projects')"
+            />
 
-        <x-stat-card
-            title="Published"
-            :value="$publishedProjects"
-            subtitle="Tampil di halaman publik"
-            color="green"
-            :href="route('post.projects', ['status' => 'published'])"
-        />
+            <x-stat-card
+                title="Published"
+                :value="$publishedProjects"
+                subtitle="Tampil di halaman publik"
+                color="green"
+                :href="route('post.projects', ['status' => 'published'])"
+            />
 
-        <x-stat-card
-            title="Draft"
-            :value="$draftProjects"
-            subtitle="Belum dipublikasikan"
-            color="amber"
-            :href="route('post.projects', ['status' => 'draft'])"
-        />
+            <x-stat-card
+                title="Draft"
+                :value="$draftProjects"
+                subtitle="Belum dipublikasikan"
+                color="amber"
+                :href="route('post.projects', ['status' => 'draft'])"
+            />
 
-        <x-stat-card
-            title="Categories"
-            :value="$totalCategories"
-            subtitle="Kategori proyek API"
-            color="slate"
-        />
+            <x-stat-card
+                title="Categories"
+                :value="$totalCategories"
+                subtitle="Kategori proyek API"
+                color="slate"
+            />
 
-        <x-stat-card
-            title="Messages"
-            :value="$totalMessages"
-            subtitle="Total pesan masuk"
-            color="indigo"
-            :href="route('post.contacts')"
-        />
+            <x-stat-card
+                title="Messages"
+                :value="$totalMessages"
+                subtitle="Total pesan masuk"
+                color="indigo"
+                :href="route('post.contacts')"
+            />
 
-        <x-stat-card
-            title="Unread Messages"
-            :value="$unreadMessages"
-            subtitle="Pesan belum dibaca"
-            color="rose"
-            :href="route('post.contacts')"
-        />
-    </div>
+            <x-stat-card
+                title="Unread Messages"
+                :value="$unreadMessages"
+                subtitle="Pesan belum dibaca"
+                color="rose"
+                :href="route('post.contacts')"
+            />
+        </div>
+    </section>
 
-    <div class="monitoring-grid">
+    <section class="monitoring-grid" aria-label="Monitoring cache dan queue">
         <div class="monitoring-card">
             <div class="monitoring-card-header">
                 <div>
                     <h2 class="card-title" style="margin-bottom: 0.15rem;">Monitoring Cache</h2>
-                    <p class="card-text" style="font-size: 0.84rem;">Status key cache portofolio melalui <code>Cache::has()</code>.</p>
+                    <p class="card-text" style="font-size: 0.85rem;">Status key cache portofolio melalui <code>Cache::has()</code>.</p>
                 </div>
-                <form action="{{ route('post.cache.clear') }}" method="POST" style="margin: 0;">
+                <form action="{{ route('post.cache.clear') }}" method="POST" style="margin: 0;" data-loading-text="Membersihkan...">
                     @csrf
                     <input type="hidden" name="key" value="all">
                     <button type="submit" class="btn btn-secondary btn-sm">Bersihkan Semua</button>
@@ -128,8 +126,8 @@
             </div>
 
             <div class="monitoring-card-footer">
-                <a href="{{ route('post.experiences.index') }}" class="btn btn-secondary btn-sm">Kelola Experiences</a>
-                <a href="{{ route('post.educations.index') }}" class="btn btn-secondary btn-sm">Kelola Educations</a>
+                <a href="{{ route('post.experiences.index') }}" class="btn btn-secondary btn-sm">Kelola Pengalaman</a>
+                <a href="{{ route('post.educations.index') }}" class="btn btn-secondary btn-sm">Kelola Pendidikan</a>
             </div>
         </div>
 
@@ -137,7 +135,7 @@
             <div class="monitoring-card-header">
                 <div>
                     <h2 class="card-title" style="margin-bottom: 0.15rem;">Monitoring Queue</h2>
-                    <p class="card-text" style="font-size: 0.84rem;">Jumlah antrean aktual dari tabel <code>jobs</code> dan <code>failed_jobs</code>.</p>
+                    <p class="card-text" style="font-size: 0.85rem;">Jumlah antrean aktual dari tabel <code>jobs</code> dan <code>failed_jobs</code>.</p>
                 </div>
                 <span class="tag">{{ config('queue.default') }}</span>
             </div>
@@ -157,28 +155,29 @@
             </div>
 
             <div class="monitoring-card-footer" style="justify-content: space-between;">
-                <span class="card-text" style="font-size: 0.8rem;">
+                <span class="card-text" style="font-size: 0.82rem;">
                     Worker: <code>php artisan queue:work</code>
                 </span>
-                <span class="card-text" style="font-size: 0.8rem;">
+                <span class="card-text" style="font-size: 0.82rem;">
                     Failed: <code>php artisan queue:failed</code>
                 </span>
             </div>
         </div>
-    </div>
+    </section>
 
-    <div class="admin-table-card" style="margin-top: 1.75rem;">
+    <section class="admin-table-card" style="margin-top: 1.75rem;" aria-labelledby="recent-contacts-heading">
         <div class="admin-table-card-header">
             <div>
-                <h2 class="card-title" style="margin-bottom: 0.15rem;">Pesan Terbaru</h2>
-                <p class="card-text" style="font-size: 0.85rem;">Lima pesan terakhir yang dikirim melalui formulir kontak.</p>
+                <h2 id="recent-contacts-heading" class="card-title" style="margin-bottom: 0.15rem;">Pesan Terbaru</h2>
+                <p class="card-text" style="font-size: 0.86rem;">Lima pesan terakhir yang dikirim melalui halaman kontak.</p>
             </div>
             <a href="{{ route('post.contacts') }}" class="btn btn-secondary btn-sm">Semua Pesan</a>
         </div>
 
         @if ($recentContacts->isEmpty())
-            <div style="padding: 1.35rem;">
-                <p class="card-text" style="color: var(--color-text-muted);">Belum ada pesan masuk.</p>
+            <div class="empty-state">
+                <h3>Belum ada pesan masuk</h3>
+                <p class="card-text">Pesan baru yang dikirim pengunjung melalui halaman kontak akan muncul di sini.</p>
             </div>
         @else
             <div class="admin-table-wrapper">
@@ -194,10 +193,12 @@
                     </thead>
                     <tbody>
                         @foreach ($recentContacts as $contact)
-                            <tr>
+                            <tr class="{{ ! $contact->is_read ? 'row-unread' : '' }}">
                                 <td>
                                     <div class="admin-project-info">
-                                        <span class="admin-project-title">{{ $contact->name }}</span>
+                                        <a href="{{ route('post.contacts.show', $contact) }}" class="admin-project-title">
+                                            {{ $contact->name }}
+                                        </a>
                                         <span class="admin-project-desc">{{ $contact->email }}</span>
                                     </div>
                                 </td>
@@ -221,6 +222,5 @@
                 </table>
             </div>
         @endif
-    </div>
-
+    </section>
 @endsection
