@@ -1,58 +1,65 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portofolio Web Laravel (PPW2)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website portofolio pribadi dan panel administrasi berbasis Laravel yang dikembangkan oleh **Haydar Istma Ulhaq** (D4 Teknologi Rekayasa Perangkat Lunak, Universitas Gadjah Mada) sepanjang Praktikum Pemrograman Web 2.
 
-## About Laravel
+## Ringkasan Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Halaman Publik
+- **Beranda (`/`)**: Ringkasan profil akademik, fokus pengembangan, proyek terbaru dari database, dan tautan kontak.
+- **Tentang (`/about`)**: Latar belakang studi, daftar teknologi, serta riwayat pengalaman yang di-cache menggunakan `Cache::remember()`.
+- **Pendidikan (`/education`)**: Timeline riwayat pendidikan formal dari database yang juga memanfaatkan caching.
+- **Katalog Proyek (`/projects`)**: Pencarian judul/deskripsi, filter teknologi, pengurutan berdasarkan tanggal (`newest` / `oldest`), pilihan jumlah per halaman (`5`, `10`, `25`), pagination dengan `withQueryString()`, dan halaman detail beserta galeri gambar.
+- **Kontak (`/contact`)**: Formulir pengiriman pesan dengan validasi input, rate limiting (`3` permintaan per menit per IP), serta pengiriman notifikasi asynchronous melalui Laravel Queue.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Panel Admin (`/post/*`)
+Dilindungi middleware `auth` dan `admin` (`EnsureAdmin` berdasarkan kolom `users.role`):
+- **Dashboard Admin (`/post/dashboard`)**: Statistik proyek (total, published, draft), kategori, pesan masuk dan belum dibaca, widget **Monitoring Cache** (`Cache::has()` + tombol bersihkan cache), widget **Monitoring Queue** (`jobs` dan `failed_jobs`), serta ringkasan pesan terbaru.
+- **Kelola Proyek (`/post/projects`)**: Pencarian, filter status dan teknologi, tambah/edit proyek lengkap dengan kategori, unggah dan penggantian thumbnail, pengelolaan galeri multi-gambar, serta soft delete, restore, dan hapus permanen di `/projects/trash`.
+- **Pesan Masuk (`/post/contacts`)**: Daftar pesan terpaginasi dengan penandaan otomatis `is_read = true` saat pesan dibuka.
+- **Kelola Pengalaman & Pendidikan (`/post/experiences`, `/post/educations`)**: Tambah, edit langsung, dan hapus data yang otomatis melakukan cache invalidation (`Cache::forget()`).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### REST API & Rate Limiting
+- `GET /api/projects`: Daftar proyek `published` terpaginasi (`ProjectResource`) dengan dukungan query `?search=` dan `?category=<slug>`.
+- `GET /api/projects/{project:slug}`: Detail satu proyek dalam format JSON (mengembalikan 404 JSON jika tidak ditemukan atau masih `draft`).
+- `GET /api/categories`: Daftar kategori beserta `projects_count` melalui `withCount('projects')` (`CategoryResource`).
+- Rate limiter `portfolio-api`: maksimal `60` request per menit per IP (mengembalikan HTTP `429 Too Many Requests` saat terlampaui).
 
-## Learning Laravel
+## Teknologi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP `^8.3` & Laravel `13`
+- Blade Templates & Tailwind CSS `v4` (Vite)
+- MySQL (database utama, cache, dan queue)
+- PHPUnit untuk automated feature testing
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Menjalankan Proyek Secara Lokal
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+1. Salin konfigurasi environment dan siapkan key aplikasi:
+   ```bash
+   cp .env.example .env
+   composer install
+   npm install
+   php artisan key:generate
+   ```
+2. Atur koneksi database pada `.env`, jalankan migrasi, seeder, dan storage symlink:
+   ```bash
+   php artisan migrate
+   php artisan db:seed
+   php artisan storage:link
+   ```
+3. Kompilasi aset frontend dan jalankan server lokal:
+   ```bash
+   npm run build
+   php artisan serve
+   ```
+4. Untuk memproses antrean notifikasi kontak secara asynchronous:
+   ```bash
+   php artisan queue:work
+   ```
 
-## Agentic Development
+## Pengujian Otomatis
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Jalankan seluruh rangkaian pengujian PHPUnit:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan test
 ```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
