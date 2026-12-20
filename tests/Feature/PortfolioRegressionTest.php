@@ -224,7 +224,7 @@ class PortfolioRegressionTest extends TestCase
         ]);
     }
 
-    public function test_project_cover_url_and_illustrative_disclosure_work_for_bundled_and_uploaded_assets(): void
+    public function test_project_cover_url_and_responsive_concept_disclosure_work_for_bundled_and_uploaded_assets(): void
     {
         $realScreenshot = Project::create([
             'title' => 'SteamRent',
@@ -234,12 +234,12 @@ class PortfolioRegressionTest extends TestCase
             'thumbnail' => 'images/projects/steam-rent.jpg',
         ]);
 
-        $illustrative = Project::create([
-            'title' => 'Fakultas Sihir UGM',
-            'description' => 'Game RPG turn-based bertema akademi sihir menggunakan Java.',
+        $plannedMobileConcept = Project::create([
+            'title' => 'TP Laboratory Research Group Android App',
+            'description' => 'Rencana aplikasi Android adaptasi website TP Laboratory.',
             'status' => 'published',
-            'project_type' => 'actual',
-            'thumbnail' => 'images/projects/fakultas-sihir-ugm.jpg',
+            'project_type' => 'planned',
+            'thumbnail' => 'images/projects/tp-laboratory-research-group-android-app.jpg',
         ]);
 
         $uploaded = Project::create([
@@ -251,30 +251,45 @@ class PortfolioRegressionTest extends TestCase
         ]);
 
         $this->assertSame(asset('images/projects/steam-rent.jpg'), $realScreenshot->thumbnailUrl());
-        $this->assertFalse($realScreenshot->isIllustrativeCover());
+        $this->assertFalse($realScreenshot->isResponsiveConceptCover());
 
-        $this->assertSame(asset('images/projects/fakultas-sihir-ugm.jpg'), $illustrative->thumbnailUrl());
-        $this->assertTrue($illustrative->isIllustrativeCover());
+        $this->assertSame(asset('images/projects/tp-laboratory-research-group-android-app.jpg'), $plannedMobileConcept->thumbnailUrl());
+        $this->assertTrue($plannedMobileConcept->isResponsiveConceptCover());
 
         $this->assertSame(asset('storage/projects/thumbnails/example.png'), $uploaded->thumbnailUrl());
-        $this->assertFalse($uploaded->isIllustrativeCover());
+        $this->assertFalse($uploaded->isResponsiveConceptCover());
 
         $this->get(route('projects.show', $realScreenshot))
             ->assertOk()
             ->assertSee('Tangkapan layar antarmuka asli proyek.');
 
-        $this->get(route('projects.show', $illustrative))
+        $this->get(route('projects.show', $plannedMobileConcept))
             ->assertOk()
-            ->assertSee('Ilustrasi sampul konseptual');
+            ->assertSee('viewport responsif mobile');
     }
 
-    public function test_homepage_uses_indonesian_content_with_english_interface_labels(): void
+    public function test_homepage_uses_hq_brand_haqi_greeting_and_full_stack_direction(): void
     {
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Halo, aku Haydar.')
+            ->assertSee('Halo, aku Haqi.')
+            ->assertSee('FULL STACK DEVELOPER')
             ->assertSee('Selected Projects')
-            ->assertSee('Technical Skills')
-            ->assertSee('Download CV');
+            ->assertSee('Frontend Development')
+            ->assertSee('Backend Development')
+            ->assertSee('Database Management')
+            ->assertSee('Tools &amp; Technologies', false)
+            ->assertSee('Download CV')
+            ->assertDontSee('HQ.');
+    }
+
+    public function test_admin_workspace_bar_omits_redundant_settings_link_while_keeping_profile_route(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)->get(route('post.dashboard'))
+            ->assertOk()
+            ->assertDontSee('>Settings<', false)
+            ->assertSee(route('profile.show'));
     }
 }
