@@ -18,6 +18,8 @@ class ProjectController extends Controller
 
         $search = $request->input('search');
         $technology = $request->input('technology');
+        $category = $request->input('category');
+        $type = $request->input('type');
         $sort = $request->input('sort');
 
         $technologies = Project::published()
@@ -26,11 +28,15 @@ class ProjectController extends Controller
             ->orderBy('technology')
             ->pluck('technology');
 
+        $categories = Category::orderBy('name')->get(['id', 'name', 'slug']);
+
         $projects = Project::published()
             ->with(['images', 'category'])
             ->filter([
                 'search' => $search,
                 'technology' => $technology,
+                'category' => $category,
+                'type' => $type,
             ])
             ->sortBy($sort)
             ->paginate($perPage)
@@ -43,8 +49,11 @@ class ProjectController extends Controller
             'perPage',
             'search',
             'technology',
+            'category',
+            'type',
             'sort',
             'technologies',
+            'categories',
             'totalResults'
         ));
     }
@@ -101,11 +110,18 @@ class ProjectController extends Controller
             'title' => 'required|string|min:5',
             'description' => 'required|string|min:10',
             'status' => 'required|in:draft,published',
+            'project_type' => 'nullable|in:actual,planned,sample',
+            'is_featured' => 'nullable|boolean',
             'category_id' => 'nullable|exists:categories,id',
             'technology' => 'nullable|string|max:50',
             'project_date' => 'nullable|date',
+            'repository_url' => 'nullable|url|max:255',
+            'live_url' => 'nullable|url|max:255',
             'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048|dimensions:min_width=400,min_height=300',
         ]);
+
+        $validated['project_type'] = $validated['project_type'] ?? 'sample';
+        $validated['is_featured'] = $request->boolean('is_featured');
 
         if ($request->hasFile('thumbnail')) {
             $validated['thumbnail'] = $request->file('thumbnail')->store('projects/thumbnails', 'public');
@@ -141,11 +157,20 @@ class ProjectController extends Controller
             'title' => 'required|string|min:5',
             'description' => 'required|string|min:10',
             'status' => 'required|in:draft,published',
+            'project_type' => 'nullable|in:actual,planned,sample',
+            'is_featured' => 'nullable|boolean',
             'category_id' => 'nullable|exists:categories,id',
             'technology' => 'nullable|string|max:50',
             'project_date' => 'nullable|date',
+            'repository_url' => 'nullable|url|max:255',
+            'live_url' => 'nullable|url|max:255',
             'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048|dimensions:min_width=400,min_height=300',
         ]);
+
+        $validated['project_type'] = $validated['project_type'] ?? $project->project_type ?? 'sample';
+        $validated['is_featured'] = $request->has('is_featured')
+            ? $request->boolean('is_featured')
+            : $project->is_featured;
 
         if ($request->hasFile('thumbnail')) {
             $newThumbnail = $request->file('thumbnail')->store('projects/thumbnails', 'public');
