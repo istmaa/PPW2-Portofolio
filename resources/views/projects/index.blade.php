@@ -160,12 +160,16 @@
                                 loading="lazy"
                             >
                         @else
-                            <div class="project-plate {{ $isReal ? 'project-plate-dark' : '' }}">
+                            <div class="project-plate {{ $isReal ? 'project-plate-dark' : $project->plateThemeClass() }}">
                                 <div class="project-plate-top">
                                     <span class="project-plate-index">{{ str_pad((string) $runningNumber, 2, '0', STR_PAD_LEFT) }}</span>
-                                    <span class="project-plate-cat">{{ $project->category?->name ?? ($project->technology ?: 'Project') }}</span>
+                                    <span class="project-plate-cat">{{ $project->category?->name ?? 'Practice & Demo' }}</span>
                                 </div>
                                 <div class="project-plate-title">{{ $project->title }}</div>
+                                <div class="project-plate-foot">
+                                    <span class="project-plate-stack">{{ $project->technology ?: 'Demo' }}</span>
+                                    <span class="project-plate-cat">{{ $project->typeLabel() }}</span>
+                                </div>
                             </div>
                         @endif
                     </a>

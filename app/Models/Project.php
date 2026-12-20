@@ -133,25 +133,29 @@ class Project extends Model
         return asset('storage/' . $this->thumbnail);
     }
 
-    public function isIllustrativeCover(): bool
+    public function isResponsiveConceptCover(): bool
     {
-        if (! $this->thumbnail || ! str_starts_with($this->thumbnail, 'images/projects/')) {
-            return false;
-        }
-
-        return ! in_array($this->thumbnail, [
-            'images/projects/steam-rent.jpg',
-            'images/projects/website-portfolio.jpg',
-        ], true);
+        return $this->project_type === 'planned'
+            && $this->thumbnail === 'images/projects/tp-laboratory-research-group-android-app.jpg';
     }
 
     public function coverAltText(): string
     {
-        if ($this->isIllustrativeCover()) {
-            return 'Ilustrasi sampul untuk ' . $this->title;
+        if ($this->isResponsiveConceptCover()) {
+            return 'Tangkapan layar tampilan responsif mobile website TP Laboratory Research Group sebagai konsep adaptasi aplikasi Android';
         }
 
-        return 'Tangkapan layar ' . $this->title;
+        return 'Tangkapan layar asli ' . $this->title;
+    }
+
+    public function plateThemeClass(): string
+    {
+        return match ($this->category?->slug) {
+            'mobile-app' => 'project-plate-mobile',
+            'backend-services' => 'project-plate-backend',
+            'iot-automation' => 'project-plate-iot',
+            default => 'project-plate-web',
+        };
     }
 
     public function category(): BelongsTo

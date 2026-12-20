@@ -70,10 +70,8 @@
                 class="project-detail-thumb"
             >
             <figcaption class="cover-caption">
-                @if ($project->project_type === 'planned')
-                    Ilustrasi konsep tahap perencanaan (bukan tangkapan layar aplikasi jadi; implementasi belum dimulai).
-                @elseif ($project->isIllustrativeCover())
-                    Ilustrasi sampul konseptual untuk representasi tema proyek (bukan tangkapan layar antarmuka aplikasi jadi).
+                @if ($project->isResponsiveConceptCover())
+                    Tangkapan layar asli website TP Laboratory Research Group pada viewport responsif mobile (konsep adaptasi aplikasi Android; status In Planning, implementasi belum dimulai).
                 @else
                     Tangkapan layar antarmuka asli proyek.
                 @endif

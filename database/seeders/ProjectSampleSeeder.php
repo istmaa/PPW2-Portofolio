@@ -36,7 +36,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Laravel',
                 'category' => 'web-development',
                 'project_date' => '2026-01-10',
-                'thumbnail' => 'images/projects/sistem-informasi-akademik-kampus.jpg',
             ],
             [
                 'title' => 'E-Commerce UMKM Batik Tradisional',
@@ -44,7 +43,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Laravel',
                 'category' => 'web-development',
                 'project_date' => '2026-01-15',
-                'thumbnail' => 'images/projects/e-commerce-umkm-batik-tradisional.jpg',
             ],
             [
                 'title' => 'Aplikasi Manajemen Inventaris Gudang',
@@ -52,7 +50,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Laravel',
                 'category' => 'web-development',
                 'project_date' => '2026-01-20',
-                'thumbnail' => 'images/projects/aplikasi-manajemen-inventaris-gudang.jpg',
             ],
             [
                 'title' => 'Portal Berita Mahasiswa Terkini',
@@ -60,7 +57,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Laravel',
                 'category' => 'web-development',
                 'project_date' => '2026-01-25',
-                'thumbnail' => 'images/projects/portal-berita-mahasiswa-terkini.svg',
             ],
             [
                 'title' => 'Sistem Pemesanan Tiket Bioskop Online',
@@ -68,7 +64,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Vue.js',
                 'category' => 'web-development',
                 'project_date' => '2026-01-30',
-                'thumbnail' => 'images/projects/sistem-pemesanan-tiket-bioskop-online.jpg',
             ],
             [
                 'title' => 'Aplikasi Kasir Point of Sale Restoran',
@@ -76,7 +71,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Flutter',
                 'category' => 'mobile-app',
                 'project_date' => '2026-02-04',
-                'thumbnail' => 'images/projects/aplikasi-kasir-point-of-sale-restoran.jpg',
             ],
             [
                 'title' => 'Dashboard Monitoring Kualitas Udara IoT',
@@ -84,7 +78,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Python',
                 'category' => 'iot-automation',
                 'project_date' => '2026-02-09',
-                'thumbnail' => 'images/projects/dashboard-monitoring-kualitas-udara-iot.jpg',
             ],
             [
                 'title' => 'Platform Kursus Online Web Development',
@@ -92,7 +85,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'React',
                 'category' => 'web-development',
                 'project_date' => '2026-02-14',
-                'thumbnail' => 'images/projects/platform-kursus-online-web-development.jpg',
             ],
             [
                 'title' => 'Sistem Pengarsipan Surat Digital Kantor',
@@ -100,7 +92,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Laravel',
                 'category' => 'web-development',
                 'project_date' => '2026-02-19',
-                'thumbnail' => 'images/projects/sistem-pengarsipan-surat-digital-kantor.jpg',
             ],
             [
                 'title' => 'Aplikasi Pelacakan Pengeluaran Harian',
@@ -108,7 +99,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Flutter',
                 'category' => 'mobile-app',
                 'project_date' => '2026-02-24',
-                'thumbnail' => 'images/projects/aplikasi-pelacakan-pengeluaran-harian.jpg',
             ],
             [
                 'title' => 'Sistem Rekomendasi Tempat Wisata Daerah',
@@ -116,7 +106,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Node.js',
                 'category' => 'backend-services',
                 'project_date' => '2026-03-01',
-                'thumbnail' => 'images/projects/sistem-rekomendasi-tempat-wisata-daerah.jpg',
             ],
             [
                 'title' => 'Aplikasi Booking Servis Kendaraan Bermotor',
@@ -124,7 +113,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Kotlin',
                 'category' => 'mobile-app',
                 'project_date' => '2026-03-06',
-                'thumbnail' => 'images/projects/aplikasi-booking-servis-kendaraan-bermotor.svg',
             ],
             [
                 'title' => 'Sistem Informasi Manajemen Rumah Sakit',
@@ -132,7 +120,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Laravel',
                 'category' => 'web-development',
                 'project_date' => '2026-03-11',
-                'thumbnail' => 'images/projects/sistem-informasi-manajemen-rumah-sakit.jpg',
             ],
             [
                 'title' => 'Portal Lowongan Magang Mahasiswa',
@@ -140,7 +127,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'React',
                 'category' => 'web-development',
                 'project_date' => '2026-03-16',
-                'thumbnail' => 'images/projects/portal-lowongan-magang-mahasiswa.svg',
             ],
             [
                 'title' => 'Aplikasi Pengingat Jadwal Kuliah dan Tugas',
@@ -148,7 +134,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Kotlin',
                 'category' => 'mobile-app',
                 'project_date' => '2026-03-21',
-                'thumbnail' => 'images/projects/aplikasi-pengingat-jadwal-kuliah-dan-tugas.svg',
             ],
             [
                 'title' => 'Sistem Lelang Barang Antik Daring',
@@ -156,7 +141,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Node.js',
                 'category' => 'backend-services',
                 'project_date' => '2026-03-26',
-                'thumbnail' => 'images/projects/sistem-lelang-barang-antik-daring.svg',
             ],
             [
                 'title' => 'Aplikasi Absensi Karyawan Berbasis Geolocation',
@@ -164,7 +148,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Flutter',
                 'category' => 'mobile-app',
                 'project_date' => '2026-03-31',
-                'thumbnail' => 'images/projects/aplikasi-absensi-karyawan-berbasis-geolocation.jpg',
             ],
             [
                 'title' => 'Platform Forum Diskusi Tanya Jawab Teknis',
@@ -172,7 +155,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'React',
                 'category' => 'web-development',
                 'project_date' => '2026-04-05',
-                'thumbnail' => 'images/projects/platform-forum-diskusi-tanya-jawab-teknis.svg',
             ],
             [
                 'title' => 'Sistem Manajemen Perpustakaan Digital',
@@ -180,7 +162,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Laravel',
                 'category' => 'web-development',
                 'project_date' => '2026-04-10',
-                'thumbnail' => 'images/projects/sistem-manajemen-perpustakaan-digital.svg',
             ],
             [
                 'title' => 'Aplikasi Pemantau Nutrisi dan Pola Makan',
@@ -188,7 +169,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Flutter',
                 'category' => 'mobile-app',
                 'project_date' => '2026-04-15',
-                'thumbnail' => 'images/projects/aplikasi-pemantau-nutrisi-dan-pola-makan.svg',
             ],
             [
                 'title' => 'Sistem Manajemen Pengaduan Fasilitas Publik',
@@ -196,7 +176,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Laravel',
                 'category' => 'web-development',
                 'project_date' => '2026-04-20',
-                'thumbnail' => 'images/projects/sistem-manajemen-pengaduan-fasilitas-publik.svg',
             ],
             [
                 'title' => 'Aplikasi Rental Sewa Mobil dan Motor',
@@ -204,7 +183,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Vue.js',
                 'category' => 'web-development',
                 'project_date' => '2026-04-25',
-                'thumbnail' => 'images/projects/aplikasi-rental-sewa-mobil-dan-motor.svg',
             ],
             [
                 'title' => 'Sistem Voting Pemilihan Ketua Himpunan',
@@ -212,7 +190,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Laravel',
                 'category' => 'web-development',
                 'project_date' => '2026-04-30',
-                'thumbnail' => 'images/projects/sistem-voting-pemilihan-ketua-himpunan.svg',
             ],
             [
                 'title' => 'Bot Notifikasi Tugas Otomatis Telegram',
@@ -220,7 +197,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'Python',
                 'category' => 'iot-automation',
                 'project_date' => '2026-05-05',
-                'thumbnail' => 'images/projects/bot-notifikasi-tugas-otomatis-telegram.svg',
             ],
             [
                 'title' => 'Aplikasi Manajemen Proyek Tim Mahasiswa',
@@ -228,7 +204,6 @@ class ProjectSampleSeeder extends Seeder
                 'technology' => 'React',
                 'category' => 'web-development',
                 'project_date' => '2026-05-10',
-                'thumbnail' => 'images/projects/aplikasi-manajemen-proyek-tim-mahasiswa.svg',
             ],
         ];
 
@@ -243,7 +218,6 @@ class ProjectSampleSeeder extends Seeder
                     'technology' => $sample['technology'],
                     'category_id' => $categories[$sample['category']],
                     'project_date' => $sample['project_date'],
-                    'thumbnail' => $sample['thumbnail'],
                 ]
             );
         }
