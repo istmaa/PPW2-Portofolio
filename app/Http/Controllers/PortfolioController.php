@@ -24,6 +24,7 @@ class PortfolioController extends Controller
                 $query->where('is_featured', true)
                     ->orWhereIn('project_type', ['actual', 'planned']);
             })
+            ->orderByDesc('is_featured')
             ->orderByRaw("CASE WHEN project_type = 'actual' THEN 0 WHEN project_type = 'planned' THEN 1 ELSE 2 END")
             ->orderByDesc('project_date')
             ->take(5)

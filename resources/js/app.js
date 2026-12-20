@@ -77,7 +77,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             const willOpen = panel.hidden;
             panel.hidden = !willOpen;
-            button.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            document.querySelectorAll(`[data-edit-toggle="${targetId}"]`).forEach((ctrl) => {
+                ctrl.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            });
             if (willOpen) {
                 const firstInput = panel.querySelector('input, textarea, select');
                 if (firstInput) {
