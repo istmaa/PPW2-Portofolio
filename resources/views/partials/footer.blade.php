@@ -1,10 +1,17 @@
-<footer class="site-footer">
+<footer class="site-footer surface-dark">
     <div class="footer-container">
-        <p>&copy; {{ date('Y') }} Haydar Istma Ulhaq. D4 Teknologi Rekayasa Perangkat Lunak, Universitas Gadjah Mada.</p>
-        <nav class="footer-links" aria-label="Tautan footer">
-            <a href="{{ route('projects.index') }}">Proyek</a>
-            <a href="{{ route('about') }}">Tentang</a>
-            <a href="{{ route('contact') }}">Kontak</a>
+        <div class="footer-brand-wrap">
+            <a href="{{ route('home') }}" class="footer-brand">HQ<span>.</span></a>
+            <p>&copy; {{ date('Y') }} Haydar Istma Ulhaq &middot; Yogyakarta, Indonesia</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="{{ route('projects.index') }}">Projects</a>
+            <a href="{{ route('about') }}">About</a>
+            <a href="{{ route('education') }}">Education</a>
+            <a href="{{ route('contact') }}">Contact</a>
+            <a href="https://github.com/istmaa" target="_blank" rel="noopener">GitHub</a>
+            <a href="{{ asset('files/Haydar-Istma-Ulhaq-CV.pdf') }}" target="_blank" rel="noopener">CV</a>
         </nav>
     </div>
 </footer>

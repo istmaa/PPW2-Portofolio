@@ -1,4 +1,7 @@
+document.documentElement.classList.add('js-ready');
+
 document.addEventListener('DOMContentLoaded', () => {
+    // 1. Accessible mobile navigation drawer
     const toggle = document.querySelector('[data-nav-toggle]');
     const drawer = document.querySelector('[data-nav-drawer]');
 
@@ -10,8 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         toggle.addEventListener('click', () => {
-            const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-            setOpen(!isOpen);
+            setOpen(toggle.getAttribute('aria-expanded') !== 'true');
         });
 
         document.addEventListener('keydown', (event) => {
@@ -22,13 +24,37 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         window.addEventListener('resize', () => {
-            if (window.innerWidth > 820 && toggle.getAttribute('aria-expanded') === 'true') {
+            if (window.innerWidth > 860 && toggle.getAttribute('aria-expanded') === 'true') {
                 setOpen(false);
             }
         });
     }
 
-    // Prevent accidental double submissions and surface a visible loading state.
+    // 2. Subtle one-shot scroll reveal respecting prefers-reduced-motion
+    const revealItems = document.querySelectorAll('[data-reveal]');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (revealItems.length > 0) {
+        if (prefersReduced || !('IntersectionObserver' in window)) {
+            revealItems.forEach((el) => el.classList.add('is-visible'));
+        } else {
+            const observer = new IntersectionObserver(
+                (entries, obs) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+            );
+
+            revealItems.forEach((el) => observer.observe(el));
+        }
+    }
+
+    // 3. Form submission loading state to prevent double submits
     document.querySelectorAll('form[data-loading-text]').forEach((form) => {
         form.addEventListener('submit', () => {
             const submitButton = form.querySelector('button[type="submit"]');
@@ -41,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Inline toggle for edit panels in Admin Experiences and Educations.
+    // 4. Inline edit row toggle for Admin Experience and Education tables
     document.querySelectorAll('[data-edit-toggle]').forEach((button) => {
         button.addEventListener('click', () => {
             const targetId = button.getAttribute('data-edit-toggle');

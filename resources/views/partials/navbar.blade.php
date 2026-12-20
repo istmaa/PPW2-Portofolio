@@ -1,6 +1,10 @@
-<header class="site-header">
+@php
+    $isDarkHeader = request()->routeIs('home');
+@endphp
+
+<header class="site-header {{ $isDarkHeader ? 'site-header-dark surface-dark' : '' }}">
     <div class="nav-container">
-        <a href="{{ route('home') }}" class="site-brand">Haydar Istma Ulhaq</a>
+        <a href="{{ route('home') }}" class="site-brand" aria-label="HQ. Home">HQ<span class="site-brand-dot">.</span></a>
 
         <button
             type="button"
@@ -15,13 +19,12 @@
             </svg>
         </button>
 
-        <nav class="nav-desktop" aria-label="Navigasi utama">
+        <nav class="nav-desktop" aria-label="Primary navigation">
             <div class="nav-group">
-                <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}">Beranda</a>
-                <a href="{{ route('about') }}" class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}">Tentang</a>
-                <a href="{{ route('education') }}" class="nav-link {{ request()->routeIs('education') ? 'active' : '' }}">Pendidikan</a>
-                <a href="{{ route('projects.index') }}" class="nav-link {{ request()->routeIs('projects.*') ? 'active' : '' }}">Proyek</a>
-                <a href="{{ route('contact') }}" class="nav-link {{ request()->routeIs('contact*') ? 'active' : '' }}">Kontak</a>
+                <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
+                <a href="{{ route('about') }}" class="nav-link {{ request()->routeIs('about', 'education') ? 'active' : '' }}">About</a>
+                <a href="{{ route('projects.index') }}" class="nav-link {{ request()->routeIs('projects.*') ? 'active' : '' }}">Projects</a>
+                <a href="{{ route('contact') }}" class="nav-link {{ request()->routeIs('contact*') ? 'active' : '' }}">Contact</a>
             </div>
 
             <div class="nav-group-auth">
@@ -43,24 +46,23 @@
         </nav>
     </div>
 
-    <nav id="mobile-nav-drawer" class="nav-mobile-drawer" data-nav-drawer aria-label="Navigasi mobile" hidden>
+    <nav id="mobile-nav-drawer" class="nav-mobile-drawer" data-nav-drawer aria-label="Mobile navigation" hidden>
         <div class="nav-mobile-list">
-            <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}">Beranda</a>
-            <a href="{{ route('about') }}" class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}">Tentang</a>
-            <a href="{{ route('education') }}" class="nav-link {{ request()->routeIs('education') ? 'active' : '' }}">Pendidikan</a>
-            <a href="{{ route('projects.index') }}" class="nav-link {{ request()->routeIs('projects.*') ? 'active' : '' }}">Proyek</a>
-            <a href="{{ route('contact') }}" class="nav-link {{ request()->routeIs('contact*') ? 'active' : '' }}">Kontak</a>
+            <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
+            <a href="{{ route('about') }}" class="nav-link {{ request()->routeIs('about', 'education') ? 'active' : '' }}">About</a>
+            <a href="{{ route('projects.index') }}" class="nav-link {{ request()->routeIs('projects.*') ? 'active' : '' }}">Projects</a>
+            <a href="{{ route('contact') }}" class="nav-link {{ request()->routeIs('contact*') ? 'active' : '' }}">Contact</a>
 
             <div class="nav-mobile-divider" role="separator"></div>
 
             @auth
                 @if (Auth::user()->role === 'admin')
-                    <a href="{{ route('post.dashboard') }}" class="nav-link {{ request()->routeIs('post.dashboard') ? 'active' : '' }}">Dashboard Admin</a>
-                    <a href="{{ route('post.projects') }}" class="nav-link {{ request()->routeIs('post.projects') ? 'active' : '' }}">Kelola Proyek</a>
-                    <a href="{{ route('post.contacts') }}" class="nav-link {{ request()->routeIs('post.contacts*') ? 'active' : '' }}">Pesan Masuk</a>
+                    <a href="{{ route('post.dashboard') }}" class="nav-link {{ request()->routeIs('post.dashboard') ? 'active' : '' }}">Dashboard</a>
+                    <a href="{{ route('post.projects') }}" class="nav-link {{ request()->routeIs('post.projects') ? 'active' : '' }}">Manage Projects</a>
+                    <a href="{{ route('post.contacts') }}" class="nav-link {{ request()->routeIs('post.contacts*') ? 'active' : '' }}">Messages</a>
                 @endif
                 <a href="{{ route('profile.show') }}" class="nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}">
-                    Profil ({{ Auth::user()->name }})
+                    {{ Auth::user()->name }}
                 </a>
                 <form method="POST" action="{{ route('logout') }}" class="nav-logout-form">
                     @csrf

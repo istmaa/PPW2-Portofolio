@@ -1,14 +1,15 @@
-<nav class="admin-subnav" aria-label="Navigasi panel admin">
-    <div class="admin-subnav-inner">
-        <div class="admin-subnav-links">
-            <span class="admin-subnav-label">Panel Admin</span>
-            <a href="{{ route('post.dashboard') }}" class="admin-subnav-link {{ request()->routeIs('post.dashboard') ? 'active' : '' }}">Dashboard</a>
-            <a href="{{ route('post.projects') }}" class="admin-subnav-link {{ request()->routeIs('post.projects', 'projects.create', 'projects.edit') ? 'active' : '' }}">Kelola Proyek</a>
-            <a href="{{ route('post.contacts') }}" class="admin-subnav-link {{ request()->routeIs('post.contacts*') ? 'active' : '' }}">Pesan Masuk</a>
-            <a href="{{ route('post.experiences.index') }}" class="admin-subnav-link {{ request()->routeIs('post.experiences.*') ? 'active' : '' }}">Pengalaman</a>
-            <a href="{{ route('post.educations.index') }}" class="admin-subnav-link {{ request()->routeIs('post.educations.*') ? 'active' : '' }}">Pendidikan</a>
-            <a href="{{ route('projects.trash') }}" class="admin-subnav-link {{ request()->routeIs('projects.trash') ? 'active' : '' }}">Trash</a>
+<nav class="admin-bar surface-dark" aria-label="Admin workspace navigation">
+    <div class="admin-bar-inner">
+        <div class="admin-bar-links">
+            <span class="admin-bar-tag">HQ Admin</span>
+            <a href="{{ route('post.dashboard') }}" class="admin-bar-link {{ request()->routeIs('post.dashboard') ? 'active' : '' }}">Dashboard</a>
+            <a href="{{ route('post.projects') }}" class="admin-bar-link {{ request()->routeIs('post.projects', 'projects.create', 'projects.edit') ? 'active' : '' }}">Projects</a>
+            <a href="{{ route('post.contacts') }}" class="admin-bar-link {{ request()->routeIs('post.contacts*') ? 'active' : '' }}">Messages</a>
+            <a href="{{ route('post.experiences.index') }}" class="admin-bar-link {{ request()->routeIs('post.experiences.*') ? 'active' : '' }}">Experience</a>
+            <a href="{{ route('post.educations.index') }}" class="admin-bar-link {{ request()->routeIs('post.educations.*') ? 'active' : '' }}">Education</a>
+            <a href="{{ route('projects.trash') }}" class="admin-bar-link {{ request()->routeIs('projects.trash') ? 'active' : '' }}">Trash</a>
+            <a href="{{ route('profile.show') }}" class="admin-bar-link {{ request()->routeIs('profile.*') ? 'active' : '' }}">Settings</a>
         </div>
-        <a href="{{ route('projects.create') }}" class="btn btn-primary btn-sm">Tambah Project</a>
+        <a href="{{ route('projects.create') }}" class="btn btn-lime btn-sm">+ New Project</a>
     </div>
 </nav>
